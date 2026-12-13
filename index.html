@@ -725,7 +725,16 @@ lock:'<svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34"><path 
 
 /* ---------- sonido y voz ---------- */
 let AC=null;
-function ensureAC(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+function ensureAC(){try{if(!AC||AC.state==="closed")AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running"){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){}return AC}
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+const SIL="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+let HA=null;try{HA=new Audio();HA.setAttribute("playsinline","");HA.preload="auto"}catch(e){}let HAok=false,HAbusy=false;
+function unlockAudio(){ensureAC();
+  try{const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}catch(e){}
+  if(HA&&!HAok&&!HAbusy){try{HA.src=SIL;const r=HA.play();if(r&&r.then)r.then(()=>{HAok=true}).catch(()=>{});else HAok=true}catch(e){}}}
+["touchend","click","keydown","pointerup"].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+const wake=()=>{if(document.visibilityState!=="hidden"&&AC&&AC.state!=="running")ensureAC()};
+document.addEventListener("visibilitychange",wake);window.addEventListener("pageshow",wake);window.addEventListener("focus",wake);
 function tone(seq){
   if(!S.snd||!ensureAC())return;
   try{let t0=AC.currentTime+.01;seq.forEach(([f,d,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.16,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.03);t0+=d*.55})}catch(e){}
@@ -742,24 +751,31 @@ function loadClips(l){
   if(CLIPS[l])return CLIPS[l].p;const o={d:null,p:null};CLIPS[l]=o;
   o.p=fetch("a-"+l+".json").then(r=>r.ok?r.json():null).then(d=>{o.d=d}).catch(()=>{o.d=null});return o.p;
 }
-function clipBuf(text,l){
-  const rb=recBuf(text,l);if(rb&&AC)return rb;
-  const set=CLIPS[l]&&CLIPS[l].d;if(!set||!AC)return Promise.resolve(null);
-  const k=fnv(String(text)),b64=set[k];if(!b64)return Promise.resolve(null);
-  const ck=l+k;if(BUF.has(ck))return Promise.resolve(BUF.get(ck));
+function clipB64(text,l){const set=CLIPS[l]&&CLIPS[l].d;return set?set[fnv(String(text))]||null:null}
+function presetBuf(text,l){
+  const b64=clipB64(text,l);if(!b64||!AC)return Promise.resolve(null);
+  const ck=l+fnv(String(text));if(BUF.has(ck))return Promise.resolve(BUF.get(ck));
   return new Promise(res=>{try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     const done=b=>{if(b){BUF.set(ck,b);if(BUF.size>70)BUF.delete(BUF.keys().next().value)}res(b||null)};
     const pr=AC.decodeAudioData(u.buffer,done,()=>res(null));if(pr&&pr.catch)pr.catch(()=>res(null))}catch(e){res(null)}});
 }
+function clipBuf(text,l){const rb=AC?recBuf(text,l):null;return rb?rb.then(b=>b||presetBuf(text,l)):presetBuf(text,l)}
+function playBuf(b){return new Promise(res=>{try{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);let end=false;const fin=()=>{if(!end){end=true;res()}};s.onended=fin;curSrc=s;s.start();setTimeout(fin,b.duration*1000+400)}catch(e){res()}})}
+function playHA(b64){return new Promise(res=>{let end=false;const fin=ok=>{if(!end){end=true;HAbusy=false;res(ok)}};
+  if(!HA)return fin(false);try{HAbusy=true;HA.onended=()=>fin(true);HA.onerror=()=>fin(false);HA.src="data:audio/mpeg;base64,"+b64;const r=HA.play();if(r&&r.then)r.then(()=>{HAok=true}).catch(()=>fin(false));setTimeout(()=>fin(true),9000)}catch(e){fin(false)}})}
 function ttsSay(tx,l){return new Promise(res=>{if(!("speechSynthesis" in window))return res();try{const u=new SpeechSynthesisUtterance(String(tx));u.lang=CODE[l];const v=voiceFor(l);if(v)u.voice=v;u.rate=.92;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,7000)}catch(e){res()}})}
-function stopSay(){sayTok++;try{if(curSrc)curSrc.stop()}catch(e){}curSrc=null;try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}}
+function stopSay(){sayTok++;try{if(curSrc)curSrc.stop()}catch(e){}curSrc=null;try{if(HAbusy){HA.pause();HAbusy=false}}catch(e){}try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}}
 async function say(list){
   stopSay();if(!S.voice||!list||!list.length)return;const tok=sayTok;ensureAC();
   await Promise.race([Promise.all([...new Set(list.map(x=>x[1]))].map(loadClips)),sleep(2500)]);
+  if(AC&&AC.state!=="running"){try{await Promise.race([AC.resume(),sleep(400)])}catch(e){}}
   for(const [tx,l] of list){
-    if(tok!==sayTok)return;const b=await clipBuf(tx,l);if(tok!==sayTok)return;
-    if(b){await new Promise(res=>{try{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.onended=res;curSrc=s;s.start()}catch(e){res()}});if(tok!==sayTok)return;await sleep(110)}
-    else await ttsSay(tx,l);
+    if(tok!==sayTok)return;
+    const live=AC&&AC.state==="running";
+    if(live){const b=await clipBuf(tx,l);if(tok!==sayTok)return;if(b){await playBuf(b);if(tok!==sayTok)return;await sleep(110);continue}}
+    const b64=clipB64(tx,l);
+    if(b64){const ok=await playHA(b64);if(tok!==sayTok)return;if(ok){await sleep(110);continue}}
+    await ttsSay(tx,l);
   }
 }
 
@@ -770,7 +786,8 @@ function recOpen(){return new Promise(res=>{try{const r=indexedDB.open("clubpelu
 async function recInit(){recDB=await recOpen();if(!recDB)return;try{const rq=recDB.transaction("clips","readonly").objectStore("clips").openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){RECMAP.set(c.key,c.value);c.continue()}else if(view==="rec")renderRec()}}catch(e){}}
 function recPut(k,ab){RECMAP.set(k,ab);BUF.delete("r"+k);try{recDB.transaction("clips","readwrite").objectStore("clips").put(ab,k)}catch(e){}}
 function recDel(k){RECMAP.delete(k);BUF.delete("r"+k);try{recDB.transaction("clips","readwrite").objectStore("clips").delete(k)}catch(e){}}
-function recBuf(text,l){const rk=l+fnv(String(text));if(!RECMAP.has(rk))return null;if(BUF.has("r"+rk))return Promise.resolve(BUF.get("r"+rk));return decodeAB(RECMAP.get(rk).slice(0)).then(b=>{if(b)BUF.set("r"+rk,b);return b})}
+function audible(b){try{if(!b||b.duration<.25)return false;const d=b.getChannelData(0);let pk=0;for(let i=0;i<d.length;i+=8){const v=d[i]<0?-d[i]:d[i];if(v>pk)pk=v}return pk>.02}catch(e){return false}}
+function recBuf(text,l){const rk=l+fnv(String(text));if(!RECMAP.has(rk))return null;if(BUF.has("r"+rk))return Promise.resolve(BUF.get("r"+rk));return decodeAB(RECMAP.get(rk).slice(0)).then(b=>{if(!audible(b))return null;BUF.set("r"+rk,b);return b})}
 function toWav(buf){
   const ch=buf.numberOfChannels,len=buf.length,sr=buf.sampleRate,m=new Float32Array(len);
   for(let c=0;c<ch;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)m[i]+=d[i]/ch}
@@ -1280,6 +1297,7 @@ try{document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" sty
 recInit();loadClips(S.lang);loadClips("en");
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 renderStart();
+
 </script>
 </body>
 </html>
