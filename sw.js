@@ -2,7 +2,7 @@
    - index.html: primero la red (si tarda más de 4 s, la copia guardada), así cada versión nueva se ve a la primera.
    - Voces: caché propia que sobrevive a las versiones; solo se borra un archivo de voz cuando cambia su contenido.
    - Resto (iconos, fuentes, manifiesto): copia guardada. No se guarda nada de otros sitios. */
-const VER="8344d339c6",SHELL="club-shell-"+VER,VOICE="club-voz",VOICES=["a-es.11b2ac351e.json", "a-ca.dbc1f57722.json", "a-en.8651408e0c.json"];
+const VER="211b18d07e",SHELL="club-shell-"+VER,VOICE="club-voz",VOICES=["a-es.8dcebe585c.json", "a-ca.c5e276456e.json", "a-en.d3e6a65d8b.json"];
 const CORE=["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png","fonts/andika-latin-400-normal.woff2","fonts/andika-latin-700-normal.woff2","fonts/fredoka-latin-500-normal.woff2","fonts/fredoka-latin-700-normal.woff2"];
 const last=u=>u.pathname.split("/").pop();
 self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
