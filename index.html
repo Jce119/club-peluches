@@ -258,6 +258,7 @@ ol.steps{margin:6px 0 4px;padding-left:26px;display:flex;flex-direction:column;g
 .szb i{display:block;border-radius:50%;box-sizing:border-box}.szb.on{outline:4px solid var(--ink);outline-offset:-2px}
 #ctl .ctools+.ctools{margin-top:8px}.chint{text-align:center;margin-top:6px}.credit{text-align:center;opacity:.7;margin-top:14px}
 .ctile.more{justify-content:center}
+.prow.glit .sw{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}.prow.glit .sw.on{box-shadow:0 0 0 4px var(--sun)}
 @media (max-width:480px){#ctl .ctools{flex-wrap:nowrap;gap:5px}#ctl .ctools .sp{display:none}#ctl .tool{flex:1 1 0;min-width:0;flex-direction:column;gap:0;padding:4px 2px;font-size:12px;line-height:1.1;text-align:center}#ctl .tool span{font-size:22px}.szb{width:48px;height:48px}}
 .cth{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#fff}
 .cth img,.cfill,.cfill>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -403,7 +404,7 @@ rec_live:{es:"Grabando",ca:"Gravant",en:"Recording"},
 rec_quiet:{es:"No se ha oído nada. Acerca la tablet, habla un poco más alto y vuelve a grabar.",ca:"No s'ha sentit res. Acosta la tauleta, parla una mica més fort i torna a gravar.",en:"Nothing was heard. Hold the tablet closer, speak a little louder and record again."},
 t_fill:{es:"Rellenar",ca:"Omplir",en:"Fill"},t_pencil:{es:"Lápiz",ca:"Llapis",en:"Pencil"},t_marker:{es:"Rotulador",ca:"Retolador",en:"Marker"},t_eraser:{es:"Goma",ca:"Goma",en:"Eraser"},undo:{es:"Deshacer",ca:"Desfer",en:"Undo"},allcol:{es:"Todos los colores",ca:"Tots els colors",en:"All colours"},recent:{es:"Usados",ca:"Fets servir",en:"Used"},
 paint:{es:"Pintar",ca:"Pintar",en:"Painting"},paint_info:{es:"Elige un dibujo y píntalo rellenando o con el lápiz. Cada nivel que superes por primera vez abre un dibujo nuevo.",ca:"Tria un dibuix i pinta'l omplint o amb el llapis. Cada nivell que superis per primera vegada obre un dibuix nou.",en:"Choose a drawing and paint it by filling or with the pencil. Every level you pass for the first time opens a new drawing."},
-t_clip:{es:"Sin salirse",ca:"Sense sortir-se",en:"Stay inside"},t_zoom:{es:"Lupa",ca:"Lupa",en:"Zoom"},t_zoomout:{es:"Ver todo",ca:"Veure-ho tot",en:"See it all"},t_move:{es:"Mover",ca:"Moure",en:"Move"},t_size:{es:"Tamaño",ca:"Mida",en:"Size"},
+glitter:{es:"Brillantina",ca:"Purpurina",en:"Glitter"},t_clip:{es:"Sin salirse",ca:"Sense sortir-se",en:"Stay inside"},t_zoom:{es:"Lupa",ca:"Lupa",en:"Zoom"},t_zoomout:{es:"Ver todo",ca:"Veure-ho tot",en:"See it all"},t_move:{es:"Mover",ca:"Moure",en:"Move"},t_size:{es:"Tamaño",ca:"Mida",en:"Size"},
 h_clipp:{es:"Sin salirse: solo pinta dentro de la zona donde empiezas el trazo.",ca:"Sense sortir-se: només pinta dins de la zona on comences el traç.",en:"Stay inside: you only paint inside the area where the stroke starts."},
 h_clipe:{es:"Goma sin salirse: empieza a borrar justo en la parte que se ha salido; solo se borra esa zona y lo de dentro de la línea queda intacto.",ca:"Goma sense sortir-se: comença a esborrar just a la part que ha sortit; només s'esborra aquella zona i el de dins de la línia queda intacte.",en:"Stay-inside eraser: start rubbing on the bit that went over the line; only that area is erased and the inside stays as it is."},
 h_zoom:{es:"Toca la parte del dibujo que quieres ver de cerca.",ca:"Toca la part del dibuix que vols veure de prop.",en:"Tap the part of the drawing you want to see up close."},
@@ -874,7 +875,7 @@ function norm(r){
   const dest={};if(isObj(s.dest))for(const id in s.dest)if(TIERS[id]&&Array.isArray(s.dest[id]))dest[id]=[...new Set(s.dest[id].map(v=>v|0).filter(v=>v>0))];s.dest=dest;
   const tro={};if(isObj(s.tro))for(const id in s.tro)if(TIERS[id])tro[id]=Math.max(0,Math.min(4,s.tro[id]|0));s.tro=tro;
   s.cdone=[...new Set((Array.isArray(s.cdone)?s.cdone:[]).map(v=>v|0).filter(v=>v>=0&&v<COLL.length))];
-  s.rcol=(Array.isArray(s.rcol)?s.rcol:[]).filter(c=>typeof c==="string"&&HEX.test(c)).map(c=>c.toUpperCase()).slice(0,8);
+  s.rcol=(Array.isArray(s.rcol)?s.rcol:[]).filter(c=>typeof c==="string"&&(HEX.test(c)||/^G[1-8]$/.test(c))).map(c=>c.toUpperCase()).slice(0,8);
   s.dun=Math.max(0,Math.min(999,s.dun|0));
   s.day=typeof s.day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.day)?s.day:"";s.streak=Math.max(0,s.streak|0);
   s.unl=Math.max(0,Math.floor(+s.unl)||0);
@@ -1560,23 +1561,35 @@ async function pdbInit(){PDB.db=await pdbOpen();if(!PDB.db)return;try{const rq=P
 function pdbPut(k,blob){const old=PDB.urls.get(k);if(old)try{URL.revokeObjectURL(old)}catch(e){}if(blob)PDB.urls.set(k,URL.createObjectURL(blob));else PDB.urls.delete(k);try{const st=PDB.db.transaction("p","readwrite").objectStore("p");blob?st.put(blob,k):st.delete(k)}catch(e){}}
 const PW=1600,PH=1200,CTOOLS=[["fill","🪣","t_fill"],["pencil","✏️","t_pencil"],["marker","🖍️","t_marker"],["eraser","🧽","t_eraser"]];
 const CSZ={pencil:[4,9,16,26],marker:[14,26,44,70],eraser:[18,40,80,140]};
+/* brillantina: color base con destellos, como una baldosa de 128 px que se repite (siempre igual, así relleno y trazo encajan) */
+const GLIT={G1:["#E9B93A","Oro"],G2:["#B9C2CF","Plata"],G3:["#F06AA8","Rosa"],G4:["#9B6BE0","Lila"],G5:["#3F8EF0","Azul"],G6:["#3CC08A","Verde"],G7:["#E5484D","Rojo"],G8:["#F4F0FF","Arcoíris"]},GT={};
+function glitTile(id){if(GT[id])return GT[id];const N=128,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),img=x.createImageData(N,N),d=img.data,[r,g,b]=cRgb(GLIT[id][0]),rb=id==="G8";
+  let sd=id.charCodeAt(1)*7919;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  for(let p=0;p<N*N;p++){const v=(rnd()-.5)*46;d[p*4]=Math.max(0,Math.min(255,r+v));d[p*4+1]=Math.max(0,Math.min(255,g+v));d[p*4+2]=Math.max(0,Math.min(255,b+v));d[p*4+3]=255}
+  const RB=[[255,80,120],[255,190,40],[90,200,90],[60,160,255],[170,100,255]];
+  const dot=(cx,cy,rad,cr,cg,cb,a)=>{for(let dy=-rad;dy<=rad;dy++)for(let dx=-rad;dx<=rad;dx++){if(dx*dx+dy*dy>rad*rad+1)continue;const xx=(cx+dx+N)%N,yy=(cy+dy+N)%N,o=(yy*N+xx)*4,f=a*(1-Math.sqrt(dx*dx+dy*dy)/(rad+1)*.6);d[o]+= (cr-d[o])*f;d[o+1]+=(cg-d[o+1])*f;d[o+2]+=(cb-d[o+2])*f}};
+  for(let k=0;k<170;k++){const cx=rnd()*N|0,cy=rnd()*N|0,rad=1+(rnd()*2.6|0);if(rb){const q=RB[rnd()*5|0];dot(cx,cy,rad,q[0],q[1],q[2],.95)}else if(rnd()<.62)dot(cx,cy,rad,255,255,255,.85);else dot(cx,cy,rad,r*.45,g*.45,b*.45,.7)}
+  for(let k=0;k<9;k++){const cx=rnd()*N|0,cy=rnd()*N|0;for(let l=-5;l<=5;l++){const f=1-Math.abs(l)/6;dot(cx+l,cy,0,255,255,255,f);dot(cx,cy+l,0,255,255,255,f)}}
+  x.putImageData(img,0,0);GT[id]={c,data:x.getImageData(0,0,N,N).data,url:c.toDataURL()};return GT[id]}
+const isGl=c=>!!GLIT[c],colCss=c=>isGl(c)?`url(${glitTile(c).url}) center/64px`:c;
+function paintStyle(ctx,ox,oy){if(!isGl(pcol))return pcol;const pt=ctx.createPattern(glitTile(pcol).c,"repeat");try{if(ox||oy)pt.setTransform(new DOMMatrix().translate(-ox,-oy))}catch(e){}return pt}
 let CP=null,ctool="fill",cprev="fill",pcol="#E5484D",moreCol=false,hueSel=200,cclip=true;const csz={pencil:1,marker:1,eraser:1};
 const CNEU=["#FFFFFF","#E6E6E6","#BDBDBD","#8F8F8F","#5E5E5E","#2B2B2B","#111111"],CSKIN=["#FDE7D6","#F7CBA8","#E3AD84","#C88B5F","#9B6541","#5E3A24"];
 function cHsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return "#"+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
 const cShades=h=>[94,86,76,66,56,46,36,26].map(l=>cHsl(h,l>85?75:88,l));
 const cRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function palHTML(){const sw=c=>`<button class="sw ${c.toUpperCase()===pcol.toUpperCase()?"on":""}" style="background:${c}" data-a="pcol" data-v="${c}" aria-label="${t("color")} ${c}"></button>`;
-  let h=`<div class="prow"><span class="cur" style="background:${pcol}" aria-hidden="true"></span>${PAL12.map(sw).join("")}<button class="tool ${moreCol?"on":""}" data-a="cmore">🌈 ${t("allcol")}</button></div>`;
+function palHTML(){const sw=c=>`<button class="sw ${c.toUpperCase()===pcol.toUpperCase()?"on":""}" style="background:${colCss(c)}" data-a="pcol" data-v="${c}" aria-label="${isGl(c)?t("glitter")+" "+GLIT[c][1]:t("color")+" "+c}"></button>`;
+  let h=`<div class="prow"><span class="cur" style="background:${colCss(pcol)}" aria-hidden="true"></span>${PAL12.map(sw).join("")}<button class="tool ${moreCol?"on":""}" data-a="cmore">🌈 ${t("allcol")}</button></div><div class="prow glit"><span class="pl2">✨ ${t("glitter")}</span>${Object.keys(GLIT).map(sw).join("")}</div>`;
   if(moreCol)h+=`<div class="hue" id="hue"><i id="huek" style="left:${hueSel/3.6}%"></i></div><div class="prow" id="shr">${cShades(hueSel).map(sw).join("")}</div><div class="prow">${CNEU.map(sw).join("")}<span class="gap"></span>${CSKIN.map(sw).join("")}</div>`;
   if(S.rcol.length)h+=`<div class="prow"><span class="pl2">${t("recent")}</span>${S.rcol.map(sw).join("")}</div>`;return h}
 function drawPal(){const p=document.getElementById("pal");if(!p)return;p.innerHTML=palHTML();const hue=document.getElementById("hue");if(!hue)return;
   const set=e=>{const r=hue.getBoundingClientRect();hueSel=Math.round(Math.max(0,Math.min(359,(e.clientX-r.left)/r.width*360)));const k=document.getElementById("huek");if(k)k.style.left=hueSel/3.6+"%";const s=document.getElementById("shr");if(s)s.innerHTML=cShades(hueSel).map(c=>`<button class="sw" style="background:${c}" data-a="pcol" data-v="${c}" aria-label="${t("color")} ${c}"></button>`).join("")};
   hue.addEventListener("pointerdown",e=>{e.preventDefault();try{hue.setPointerCapture(e.pointerId)}catch(_){ }set(e);hue.onpointermove=ev=>set(ev)});hue.addEventListener("pointerup",()=>{hue.onpointermove=null});hue.addEventListener("pointercancel",()=>{hue.onpointermove=null})}
-function pickCol(c){if(!/^#[0-9A-Fa-f]{6}$/.test(c))return;pcol=c.toUpperCase();S.rcol=[pcol,...S.rcol.filter(x=>x!==pcol)].slice(0,8);save();if(ctool==="eraser"||ctool==="lupa"||ctool==="move")ctool=ctool==="eraser"?"fill":cprev;drawTools();drawPal()}
+function pickCol(c){if(!/^#[0-9A-Fa-f]{6}$/.test(c)&&!isGl(c))return;pcol=c.toUpperCase();S.rcol=[pcol,...S.rcol.filter(x=>x!==pcol)].slice(0,8);save();if(ctool==="eraser"||ctool==="lupa"||ctool==="move")ctool=ctool==="eraser"?"fill":cprev;drawTools();drawPal()}
 /* barra de herramientas: tamaño (lápiz, rotulador, goma), "sin salirse", lupa y mover */
 function toolsHTML(){const z=CP&&CP.z>1,b=(on,a,v,ic,lab)=>`<button class="tool ${on?"on":""}" data-a="${a}"${v?` data-v="${v}"`:""}><span>${ic}</span>${lab}</button>`;
   let h=`<div class="ctools">${CTOOLS.map(([id,ic,lab])=>b(ctool===id,"ctool",id,ic,t(lab))).join("")}</div><div class="ctools">${b(cclip,"cclip","","🛡️",t("t_clip"))}${b(ctool==="lupa"||z,"czoom","","🔍",t(z?"t_zoomout":"t_zoom"))}${z?b(ctool==="move","ctool","move","✋",t("t_move")):""}<span class="sp"></span><button class="tool" data-a="cundo"><span>↶</span>${t("undo")}</button><button class="tool" data-a="cclear" data-v="${CP?CP.i:""}"><span>🗑️</span>${t("clear")}</button></div>`;
-  if(CSZ[ctool])h+=`<div class="csz">${CSZ[ctool].map((w,k)=>`<button class="szb ${csz[ctool]===k?"on":""}" data-a="csz" data-v="${k}" aria-label="${t("t_size")} ${k+1}"><i style="width:${[7,12,19,28][k]}px;height:${[7,12,19,28][k]}px;background:${ctool==="eraser"?"#fff;border:2px solid #2B2350":pcol}"></i></button>`).join("")}</div>`;
+  if(CSZ[ctool])h+=`<div class="csz">${CSZ[ctool].map((w,k)=>`<button class="szb ${csz[ctool]===k?"on":""}" data-a="csz" data-v="${k}" aria-label="${t("t_size")} ${k+1}"><i style="width:${[7,12,19,28][k]}px;height:${[7,12,19,28][k]}px;background:${ctool==="eraser"?"#fff;border:2px solid #2B2350":colCss(pcol)}"></i></button>`).join("")}</div>`;
   const hint=ctool==="lupa"?"h_zoom":ctool==="move"?"h_move":cclip&&ctool==="eraser"?"h_clipe":cclip&&CSZ[ctool]?"h_clipp":"";
   return h+(hint?`<div class="pnote chint">${t(hint)}</div>`:"")}
 function drawTools(){const c=document.getElementById("ctl");if(c)c.innerHTML=toolsHTML()}
@@ -1614,11 +1627,11 @@ function setupPaint(i){
   /* un tramo del trazo; con zona, se dibuja en un lienzo pequeño, se recorta con la máscara de la zona y se pega */
   function seg(ev,a,c,b,dot){
     const w=width(ev),er=ctool==="eraser",draw=(ctx,ox,oy)=>{ctx.lineWidth=w;ctx.beginPath();if(dot){ctx.arc(b[0]-ox,b[1]-oy,w/2,0,Math.PI*2);ctx.fill()}else{ctx.moveTo(a[0]-ox,a[1]-oy);ctx.quadraticCurveTo(c[0]-ox,c[1]-oy,b[0]-ox,b[1]-oy);ctx.stroke()}};
-    if(!cp.zm){x.globalCompositeOperation=er?"destination-out":"source-over";x.strokeStyle=x.fillStyle=pcol;draw(x,0,0);x.globalCompositeOperation="source-over";return}
+    if(!cp.zm){x.globalCompositeOperation=er?"destination-out":"source-over";x.strokeStyle=x.fillStyle=er?"#000":paintStyle(x,0,0);draw(x,0,0);x.globalCompositeOperation="source-over";return}
     const pad=w/2+3,x0=Math.max(0,Math.floor(Math.min(a[0],c[0],b[0])-pad)),y0=Math.max(0,Math.floor(Math.min(a[1],c[1],b[1])-pad)),x1=Math.min(PW,Math.ceil(Math.max(a[0],c[0],b[0])+pad)),y1=Math.min(PH,Math.ceil(Math.max(a[1],c[1],b[1])+pad)),W=x1-x0,H=y1-y0;
     if(W<=0||H<=0)return;
     if(!CTMP)CTMP=document.createElement("canvas");if(CTMP.width<W||CTMP.height<H){CTMP.width=Math.max(CTMP.width,W,256);CTMP.height=Math.max(CTMP.height,H,256)}
-    const tx=CTMP.getContext("2d");tx.globalCompositeOperation="source-over";tx.clearRect(0,0,W,H);tx.lineCap="round";tx.lineJoin="round";tx.strokeStyle=tx.fillStyle=er?"#000":pcol;draw(tx,x0,y0);
+    const tx=CTMP.getContext("2d");tx.globalCompositeOperation="source-over";tx.clearRect(0,0,W,H);tx.lineCap="round";tx.lineJoin="round";tx.strokeStyle=tx.fillStyle=er?"#000":paintStyle(tx,x0,y0);draw(tx,x0,y0);
     tx.globalCompositeOperation="destination-in";tx.drawImage(cp.zm,x0,y0,W,H,0,0,W,H);tx.globalCompositeOperation="source-over";
     x.globalCompositeOperation=er?"destination-out":"source-over";x.drawImage(CTMP,0,0,W,H,x0,y0,W,H);x.globalCompositeOperation="source-over"}
   function zoneCanvas(m){const c=document.createElement("canvas");c.width=PW;c.height=PH;const cx=c.getContext("2d"),img=cx.createImageData(PW,PH),d=img.data;for(let p=0;p<m.length;p++)if(m[p])d[p*4+3]=255;cx.putImageData(img,0,0);return c}
@@ -1662,8 +1675,9 @@ function zoneMask(cp,fx,fy){
   for(let it=0;it<3;it++){const add=[];for(let p=W;p<W*H-W;p++)if(!m[p]&&wall[p]&&(m[p-1]===1||m[p+1]===1||m[p-W]===1||m[p+W]===1))add.push(p);for(const p of add)m[p]=1}
   return m}
 function cFlood(cp,fx,fy,col){const m=zoneMask(cp,fx,fy);if(!m)return false;
-  const W=PW,H=PH,img=cp.x.getImageData(0,0,W,H),d=img.data,[r,g,b]=cRgb(col);
-  for(let p=0;p<W*H;p++)if(m[p]){const o=p*4;d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255}
+  const W=PW,H=PH,img=cp.x.getImageData(0,0,W,H),d=img.data;
+  if(isGl(col)){const td=glitTile(col).data;for(let p=0;p<W*H;p++)if(m[p]){const o=p*4,q=(((p/W|0)&127)*128+((p%W)&127))*4;d[o]=td[q];d[o+1]=td[q+1];d[o+2]=td[q+2];d[o+3]=255}}
+  else{const [r,g,b]=cRgb(col);for(let p=0;p<W*H;p++)if(m[p]){const o=p*4;d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255}}
   cp.x.putImageData(img,0,0);return true}
 function b64ab(ab){const u=new Uint8Array(ab);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 function abb64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}

@@ -122,7 +122,7 @@ rec_live:{es:"Grabando",ca:"Gravant",en:"Recording"},
 rec_quiet:{es:"No se ha oído nada. Acerca la tablet, habla un poco más alto y vuelve a grabar.",ca:"No s'ha sentit res. Acosta la tauleta, parla una mica més fort i torna a gravar.",en:"Nothing was heard. Hold the tablet closer, speak a little louder and record again."},
 t_fill:{es:"Rellenar",ca:"Omplir",en:"Fill"},t_pencil:{es:"Lápiz",ca:"Llapis",en:"Pencil"},t_marker:{es:"Rotulador",ca:"Retolador",en:"Marker"},t_eraser:{es:"Goma",ca:"Goma",en:"Eraser"},undo:{es:"Deshacer",ca:"Desfer",en:"Undo"},allcol:{es:"Todos los colores",ca:"Tots els colors",en:"All colours"},recent:{es:"Usados",ca:"Fets servir",en:"Used"},
 paint:{es:"Pintar",ca:"Pintar",en:"Painting"},paint_info:{es:"Elige un dibujo y píntalo rellenando o con el lápiz. Cada nivel que superes por primera vez abre un dibujo nuevo.",ca:"Tria un dibuix i pinta'l omplint o amb el llapis. Cada nivell que superis per primera vegada obre un dibuix nou.",en:"Choose a drawing and paint it by filling or with the pencil. Every level you pass for the first time opens a new drawing."},
-t_clip:{es:"Sin salirse",ca:"Sense sortir-se",en:"Stay inside"},t_zoom:{es:"Lupa",ca:"Lupa",en:"Zoom"},t_zoomout:{es:"Ver todo",ca:"Veure-ho tot",en:"See it all"},t_move:{es:"Mover",ca:"Moure",en:"Move"},t_size:{es:"Tamaño",ca:"Mida",en:"Size"},
+glitter:{es:"Brillantina",ca:"Purpurina",en:"Glitter"},t_clip:{es:"Sin salirse",ca:"Sense sortir-se",en:"Stay inside"},t_zoom:{es:"Lupa",ca:"Lupa",en:"Zoom"},t_zoomout:{es:"Ver todo",ca:"Veure-ho tot",en:"See it all"},t_move:{es:"Mover",ca:"Moure",en:"Move"},t_size:{es:"Tamaño",ca:"Mida",en:"Size"},
 h_clipp:{es:"Sin salirse: solo pinta dentro de la zona donde empiezas el trazo.",ca:"Sense sortir-se: només pinta dins de la zona on comences el traç.",en:"Stay inside: you only paint inside the area where the stroke starts."},
 h_clipe:{es:"Goma sin salirse: empieza a borrar justo en la parte que se ha salido; solo se borra esa zona y lo de dentro de la línea queda intacto.",ca:"Goma sense sortir-se: comença a esborrar just a la part que ha sortit; només s'esborra aquella zona i el de dins de la línia queda intacte.",en:"Stay-inside eraser: start rubbing on the bit that went over the line; only that area is erased and the inside stays as it is."},
 h_zoom:{es:"Toca la parte del dibujo que quieres ver de cerca.",ca:"Toca la part del dibuix que vols veure de prop.",en:"Tap the part of the drawing you want to see up close."},
@@ -202,7 +202,7 @@ function norm(r){
   const dest={};if(isObj(s.dest))for(const id in s.dest)if(TIERS[id]&&Array.isArray(s.dest[id]))dest[id]=[...new Set(s.dest[id].map(v=>v|0).filter(v=>v>0))];s.dest=dest;
   const tro={};if(isObj(s.tro))for(const id in s.tro)if(TIERS[id])tro[id]=Math.max(0,Math.min(4,s.tro[id]|0));s.tro=tro;
   s.cdone=[...new Set((Array.isArray(s.cdone)?s.cdone:[]).map(v=>v|0).filter(v=>v>=0&&v<COLL.length))];
-  s.rcol=(Array.isArray(s.rcol)?s.rcol:[]).filter(c=>typeof c==="string"&&HEX.test(c)).map(c=>c.toUpperCase()).slice(0,8);
+  s.rcol=(Array.isArray(s.rcol)?s.rcol:[]).filter(c=>typeof c==="string"&&(HEX.test(c)||/^G[1-8]$/.test(c))).map(c=>c.toUpperCase()).slice(0,8);
   s.dun=Math.max(0,Math.min(999,s.dun|0));
   s.day=typeof s.day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.day)?s.day:"";s.streak=Math.max(0,s.streak|0);
   s.unl=Math.max(0,Math.floor(+s.unl)||0);
