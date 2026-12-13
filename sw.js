@@ -3,7 +3,7 @@
    - Voces: caché propia que sobrevive a las versiones; solo se borra un archivo de voz cuando cambia su contenido.
    - Dibujos para pintar (dib/): caché propia, se guarda cada lámina la primera vez que se ve.
    - Resto (iconos, fuentes, manifiesto): copia guardada. No se guarda nada de otros sitios. */
-const VER="01defbcbe1",SHELL="club-shell-"+VER,VOICE="club-voz",DIBC="club-dib",VOICES=["a-es.36d9b232ea.json", "a-ca.ee1bea0911.json", "a-en.392bf5c7c7.json"];
+const VER="61ff051278",SHELL="club-shell-"+VER,VOICE="club-voz",DIBC="club-dib",VOICES=["a-es.a6647ae6b5.json", "a-ca.759d9cf960.json", "a-en.8d14ddd076.json"];
 const CORE=["./","index.html","manifest.webmanifest","icon-180.png","icon-512.png","fonts/andika-latin-400-normal.woff2","fonts/andika-latin-700-normal.woff2","fonts/fredoka-latin-500-normal.woff2","fonts/fredoka-latin-700-normal.woff2"];
 const last=u=>u.pathname.split("/").pop();
 self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

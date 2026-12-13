@@ -13,7 +13,7 @@ hello:{es:"¡Hola! ¡Qué ganas de jugar contigo!",ca:"Hola! Quines ganes de jug
 count:{es:"Contar",ca:"Comptar",en:"Count"},add:{es:"Sumar",ca:"Sumar",en:"Add"},sub:{es:"Restar",ca:"Restar",en:"Take away"},cmp:{es:"Más o menos",ca:"Més o menys",en:"More or fewer"},ten:{es:"¿Cuántos faltan?",ca:"Quants en falten?",en:"How many more?"},
 pat:{es:"Series",ca:"Sèries",en:"Patterns"},line:{es:"La rana",ca:"La granota",en:"Frog line"},money:{es:"Monedas",ca:"Monedes",en:"Money"},clock:{es:"El reloj",ca:"El rellotge",en:"The clock"},
 first:{es:"Letras",ca:"Lletres",en:"Letters"},readw:{es:"Leo palabras",ca:"Llegeixo paraules",en:"I read words"},syl:{es:"Sílabas",ca:"Síl·labes",en:"Word pieces"},
-trace:{es:"Repasar",ca:"Resseguir",en:"Trace"},lig:{es:"Letra ligada",ca:"Lletra lligada",en:"Joined letters"},ligp:{es:"Palabras en ligada",ca:"Paraules en lligada",en:"Joined words"},may:{es:"Mayúsculas",ca:"Majúscules",en:"Capital letters"},spell:{es:"Escribo palabras",ca:"Escric paraules",en:"I write words"},
+trace:{es:"Escribir números",ca:"Escriure nombres",en:"Writing numbers"},lig:{es:"Letra ligada",ca:"Lletra lligada",en:"Joined letters"},ligp:{es:"Palabras en ligada",ca:"Paraules en lligada",en:"Joined words"},may:{es:"Mayúsculas",ca:"Majúscules",en:"Capital letters"},spell:{es:"Escribo palabras",ca:"Escric paraules",en:"I write words"},
 listen:{es:"Escucha",ca:"Escolta",en:"Listen"},
 q_count:{es:"¿Cuántos hay?",ca:"Quants n'hi ha?",en:"How many are there?"},
 q_series:{es:"¿Qué número falta?",ca:"Quin nombre falta?",en:"Which number is missing?"},
@@ -38,6 +38,11 @@ q_sudo:{es:"¿Qué dibujo va en el interrogante? No se puede repetir en su fila 
 q_odd:{es:"¿Cuál sobra? Busca el que no es del mismo grupo.",ca:"Quin sobra? Busca el que no és del mateix grup.",en:"Which one doesn't belong? Find the one from a different group."},
 q_heavy:{es:"Mira la balanza. ¿Qué pesa más?",ca:"Mira la balança. Què pesa més?",en:"Look at the scale. Which is heavier?"},q_light:{es:"Mira la balanza. ¿Qué pesa menos?",ca:"Mira la balança. Què pesa menys?",en:"Look at the scale. Which is lighter?"},
 q_heavy3:{es:"Mira las dos balanzas. ¿Cuál pesa más de todos?",ca:"Mira les dues balances. Quin pesa més de tots?",en:"Look at both scales. Which is the heaviest of all?"},q_light3:{es:"Mira las dos balanzas. ¿Cuál pesa menos de todos?",ca:"Mira les dues balances. Quin pesa menys de tots?",en:"Look at both scales. Which is the lightest of all?"},
+q_num:{es:"Escribe el número. Empieza en el punto verde y sigue las flechas.",ca:"Escriu el nombre. Comença al punt verd i segueix les fletxes.",en:"Write the number. Start at the green dot and follow the arrows."},
+q_numf:{es:"Escribe el número sin flechas. Empieza en el punto verde.",ca:"Escriu el nombre sense fletxes. Comença al punt verd.",en:"Write the number without arrows. Start at the green dot."},
+help_look:{es:"Mira la ayuda y cuenta conmigo.",ca:"Mira l'ajuda i compta amb mi.",en:"Look at the help and count with me."},
+help_less:{es:"Te ayudo un poco. Piensa otra vez.",ca:"T'ajudo una mica. Pensa-hi una altra vegada.",en:"Here's a little help. Think again."},
+help_show:{es:"Mira, es esta. Tócala y seguimos.",ca:"Mira, és aquesta. Toca-la i seguim.",en:"Look, it's this one. Tap it and let's go on."},
 q_lig:{es:"Escribe la letra ligada. Empieza en el punto verde y sigue las flechas.",ca:"Escriu la lletra lligada. Comença al punt verd i segueix les fletxes.",en:"Write the joined letter. Start at the green dot and follow the arrows."},
 q_ligf:{es:"Ahora sin flechas. Empieza en el punto verde.",ca:"Ara sense fletxes. Comença al punt verd.",en:"Now without arrows. Start at the green dot."},
 q_ligs:{es:"Escribe la sílaba en letra ligada, sin levantar el lápiz.",ca:"Escriu la síl·laba en lletra lligada, sense aixecar el llapis.",en:"Write the syllable in joined letters without lifting your pencil."},
@@ -146,7 +151,7 @@ dib_v:{es:"¡Tienes un dibujo nuevo para pintar!",ca:"Tens un dibuix nou per pin
 more_v:{es:"¡Y además, monedas!",ca:"I a més, monedes!",en:"And coins too!"}
 };
 for(const n of [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,100])T["q_ten"+n]={es:`¿Cuántos faltan para llegar a ${n}?`,ca:`Quants en falten per arribar a ${n}?`,en:`How many more to make ${n}?`};
-const VOZ=["tr_start","tr_path","dib_v","paint_v","coll_done_v","sobre_v","tro_v","daily_v","dest_v","hello","girlP","dogP","duoP","girlL","dogL","duoL","catP","bunnyP","bearP","catL","bunnyL","bearL","bear","dog","cat","bunny","doll","me","duo","math","read","write","eng","logic","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest","shop_v","need_v","bought_v"];
+const VOZ=["help_look","help_less","help_show","tr_start","tr_path","dib_v","paint_v","coll_done_v","sobre_v","tro_v","daily_v","dest_v","hello","girlP","dogP","duoP","girlL","dogL","duoL","catP","bunnyP","bearP","catL","bunnyL","bearL","bear","dog","cat","bunny","doll","me","duo","math","read","write","eng","logic","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest","shop_v","need_v","bought_v"];
 const PRAISE={es:["¡Genial!","¡Toma ya!","¡Eres crack!","¡Súper!","¡Así se hace!","¡Brutal!","¡Qué máquina!","¡Bravo!","¡Lo has clavado!","¡Chócala!","¡Fantástico!","¡Qué bien lo haces!","¡Eres una estrella!","¡Perfecto!","¡Sigue así!","¡Increíble!"],ca:["Genial!","Molt bé!","Ets crac!","Súper!","Així es fa!","Brutal!","Quina màquina!","Bravo!","L'has clavat!","Xoca-la!","Fantàstic!","Que bé que ho fas!","Ets una estrella!","Perfecte!","Continua així!","Increïble!"],en:["Awesome!","Yes!","You rock!","Super!","Way to go!","Amazing!","Brilliant!","Bravo!","Nailed it!","High five!","Fantastic!","You are so good at this!","You are a star!","Perfect!","Keep it up!","Incredible!"]};
 const W=[["🌞","sol","sol","sun"],["🌙","lu-na","llu-na","moon"],["🏠","ca-sa","ca-sa","house"],["🐱","ga-to","gat","cat"],["🐶","pe-rro","gos","dog"],["🐻","o-so","os","bear"],["🐟","pez","peix","fish"],["🦆","pa-to","à-nec","duck"],["🍎","man-za-na","po-ma","apple"],["🍌","plá-ta-no","plà-tan","banana"],["🥛","le-che","llet","milk"],["🍞","pan","pa","bread"],["🌳","ár-bol","ar-bre","tree"],["🌸","flor","flor","flower"],["⭐","es-tre-lla","es-tre-lla","star"],["🚗","co-che","cot-xe","car"],["🚂","tren","tren","train"],["⚽","pe-lo-ta","pi-lo-ta","ball"],["📕","li-bro","lli-bre","book"],["🪑","si-lla","ca-di-ra","chair"],["🛏️","ca-ma","llit","bed"],["👟","za-pa-to","sa-ba-ta","shoe"],["🐮","va-ca","va-ca","cow"],["🐴","ca-ba-llo","ca-vall","horse"],["🐭","ra-tón","ra-to-lí","mouse"],["🐸","ra-na","gra-no-ta","frog"],["🦋","ma-ri-po-sa","pa-pa-llo-na","butterfly"],["🐝","a-be-ja","a-be-lla","bee"],["☂️","pa-ra-guas","pa-rai-gua","umbrella"],["🎈","glo-bo","glo-bus","balloon"],["🍓","fre-sa","ma-dui-xa","strawberry"],["🧀","que-so","for-mat-ge","cheese"],["🥚","hue-vo","ou","egg"],["✋","ma-no","mà","hand"],["👁️","o-jo","ull","eye"],["🦷","dien-te","dent","tooth"],["🔑","lla-ve","clau","key"],["🚪","puer-ta","por-ta","door"],["🕐","re-loj","re-llot-ge","clock"],["🎁","re-ga-lo","re-gal","present"],["🐘","e-le-fan-te","e-le-fant","elephant"],["🦁","le-ón","lle-ó","lion"],["🐵","mo-no","mi-co","monkey"],["🍐","pe-ra","pe-ra","pear"],["🍇","u-va","ra-ïm","grapes"],["🚲","bi-ci","bi-ci","bike"],["⛵","bar-co","vai-xell","boat"],["✈️","a-vión","a-vi-ó","plane"],["🌧️","llu-via","plu-ja","rain"]].map(a=>({e:a[0],es:a[1],ca:a[2],en:a[3]}));
 const COL=[["red","#E5484D"],["blue","#3B82F6"],["green","#30A46C"],["yellow","#FFD23F"],["orange","#F76B15"],["pink","#FF7EB6"],["purple","#8E4EC6"],["black","#1F1F1F"],["white","#FFFFFF"],["brown","#8B5E3C"]];
@@ -174,9 +179,10 @@ const COLL=[
  {n:{es:"Comida rica",ca:"Menjar bo",en:"Yummy food"},s:["🍕","🍔","🌭","🥨","🧇","🍿","🥐","🥯","🌮","🍝"],x:"xfood"}
 ];
 const STICK=COLL.flatMap(c=>c.s);
-const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["lig","ligp","may","spell","trace"]},logic:{c:"#3B82C4",gl:"🧩",g:["sudo","odd","bal"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","e_num","e_col","e_anim","e_house","e_food","e_clo","e_body"]}};
-const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",lig:"ℓ a",ligp:"sol",may:"A B",sudo:"🍎 ?",odd:"🍎 🚗",bal:"⚖️",listen:"♪",e_num:"one 1",e_col:"red",e_anim:"🐱 cat",e_house:"🏠",e_food:"🍎",e_clo:"👕",e_body:"✋"};
+const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["lig","ligp","may","trace","spell"]},logic:{c:"#3B82C4",gl:"🧩",g:["sudo","odd","bal"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","e_num","e_col","e_anim","e_house","e_food","e_clo","e_body"]}};
+const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"1 2",spell:"_ _ _",lig:"ℓ a",ligp:"sol",may:"A B",sudo:"🍎 ?",odd:"🍎 🚗",bal:"⚖️",listen:"♪",e_num:"one 1",e_col:"red",e_anim:"🐱 cat",e_house:"🏠",e_food:"🍎",e_clo:"👕",e_body:"✋"};
 const TIERS={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:3,first:4,readw:5,syl:4,trace:4,spell:5,lig:6,ligp:4,may:6,sudo:4,odd:3,bal:4,listen:4,e_num:6,e_col:4,e_anim:5,e_house:5,e_food:5,e_clo:5,e_body:5};
+const LDEP=new Set(["first","readw","syl","spell","ligp"]);
 const PER=id=>TIERS[id]>=10?2:3;const MAXL={};for(const k in TIERS)MAXL[k]=TIERS[k]*PER(k);
 const tierOf=(id,l)=>Math.min(TIERS[id],Math.ceil(l/PER(id)));
 const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,lig:10,ligp:8,may:10,sudo:15,odd:15,bal:15,listen:15,e_num:15,e_col:15,e_anim:15,e_house:15,e_food:15,e_clo:15,e_body:15};
@@ -185,7 +191,7 @@ const CHARS=["girlP","duoP","dogP","catP","bunnyP","bearP","girlL","duoL","dogL"
 
 /* ---------- estado ---------- */
 const KEY="clubpeluches.v1";
-const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true,rcol:[],dun:0,ru:[],v18:true});
+const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true,rcol:[],dun:0,ru:[],v18:true,v19:true,seen:false});
 const isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
 const STSET=new Set(STICK),HEX=/^#[0-9a-fA-F]{6}$/;
 function cleanWear(m){const o={};if(isObj(m))for(const k of SLOTS)if(typeof m[k]==="string"&&ITEM[m[k]]&&ITEM[m[k]].slot===k)o[k]=m[k];return o}
@@ -210,8 +216,10 @@ function norm(r){
   s.st=[...new Set((Array.isArray(s.st)?s.st:[]).filter(e=>STSET.has(e)))];
   const place={};if(isObj(s.place))for(const k in s.place){if(!/^\d+$/.test(k)||!Array.isArray(s.place[k]))continue;place[k]=s.place[k].filter(p=>isObj(p)&&STSET.has(p.e)).slice(0,60).map(p=>({e:p.e,x:Math.max(0,Math.min(100,+p.x||50)),y:Math.max(0,Math.min(100,+p.y||50))}))}s.place=place;
   const colr={};if(isObj(s.colr))for(const k in s.colr){if(!/^\d+$/.test(k)||!isObj(s.colr[k]))continue;colr[k]={};for(const r2 in s.colr[k])if(/^\d+$/.test(r2)&&HEX.test(s.colr[k][r2]))colr[k][r2]=s.colr[k][r2]}s.colr=colr;
-  const gm={};if(isObj(s.g))for(const id in s.g){if(!TIERS[id]||!isObj(s.g[id]))continue;const g=s.g[id];gm[id]={done:(Array.isArray(g.done)?g.done:[]).slice(0,MAXL[id]).map(v=>Math.max(0,Math.min(3,v|0))),ok:Math.max(0,+g.ok||0),tot:Math.max(0,+g.tot||0),cur:isObj(g.cur)&&Number.isInteger(g.cur.l)&&Number.isInteger(g.cur.i)?{l:g.cur.l,i:g.cur.i,f:g.cur.f|0}:null}}s.g=gm;
-  const dest={};if(isObj(s.dest))for(const id in s.dest)if(TIERS[id]&&Array.isArray(s.dest[id]))dest[id]=[...new Set(s.dest[id].map(v=>v|0).filter(v=>v>0))];s.dest=dest;
+  /* progreso: clave "juego" o, en lectura y escritura, "juego@idioma" (cada idioma avanza por separado) */
+  const okKey=k=>{const [id,lg]=k.split("@");return !!TIERS[id]&&(lg===undefined||(LDEP.has(id)&&["es","ca","en"].includes(lg)))};
+  const gm={};if(isObj(s.g))for(const k in s.g){if(!okKey(k)||!isObj(s.g[k]))continue;const id=k.split("@")[0],g=s.g[k];gm[k]={done:(Array.isArray(g.done)?g.done:[]).slice(0,MAXL[id]).map(v=>Math.max(0,Math.min(3,v|0))),ok:Math.max(0,+g.ok||0),tot:Math.max(0,+g.tot||0),cur:isObj(g.cur)&&Number.isInteger(g.cur.l)&&Number.isInteger(g.cur.i)?{l:g.cur.l,i:g.cur.i,f:g.cur.f|0,nf:g.cur.nf|0,nn:g.cur.nn|0}:null}}s.g=gm;
+  const dest={};if(isObj(s.dest))for(const k in s.dest)if(okKey(k)&&Array.isArray(s.dest[k]))dest[k]=[...new Set(s.dest[k].map(v=>v|0).filter(v=>v>0))];s.dest=dest;
   const tro={};if(isObj(s.tro))for(const id in s.tro)if(TIERS[id])tro[id]=Math.max(0,Math.min(4,s.tro[id]|0));s.tro=tro;
   s.cdone=[...new Set((Array.isArray(s.cdone)?s.cdone:[]).map(v=>v|0).filter(v=>v>=0&&v<COLL.length))];
   s.rcol=(Array.isArray(s.rcol)?s.rcol:[]).filter(c=>typeof c==="string"&&(HEX.test(c)||/^G[1-8]$/.test(c))).map(c=>c.toUpperCase()).slice(0,8);
@@ -225,11 +233,15 @@ function norm(r){
   if(!r.v7){s.per=10;s.v7=true;for(const k in s.g)if(s.g[k])s.g[k].cur=null}
   if(!r.v17)s._m17=true;s.v17=true;
   s.ru=[...new Set((Array.isArray(s.ru)?s.ru:[]).filter(k=>typeof k==="string"&&/^[scp]\d{1,7}$/.test(k)))].slice(0,300);if(!r.v18)s._m18=true;s.v18=true;
+  /* v19: el progreso que había en lectura y escritura pasa al idioma en el que estaba jugando */
+  if(!r.v19){for(const id of LDEP){if(s.g[id]&&!s.g[id+"@"+s.lang]){s.g[id+"@"+s.lang]=s.g[id]}delete s.g[id];if(s.dest[id]&&!s.dest[id+"@"+s.lang])s.dest[id+"@"+s.lang]=s.dest[id];delete s.dest[id]}}s.v19=true;
+  s.seen=r.seen===true||Object.keys(s.g).length>0;
   return s}
 let S=DEF();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=norm(r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const gs=id=>{const g=S.g[id]||(S.g[id]={});if(!Array.isArray(g.done))g.done=[];g.ok=+g.ok||0;g.tot=+g.tot||0;return g};
+const gk=id=>LDEP.has(id)?id+"@"+S.lang:id;
+const gs=id=>{const k=gk(id),g=S.g[k]||(S.g[k]={});if(!Array.isArray(g.done))g.done=[];g.ok=+g.ok||0;g.tot=+g.tot||0;return g};
 const gStars=id=>gs(id).done.reduce((a,b)=>a+(b||0),0),gDone=id=>gs(id).done.filter(x=>x>0).length;
 const totalStars=()=>Object.keys(MAXL).reduce((a,id)=>a+gStars(id),0);
 const app=document.getElementById("app");
@@ -244,4 +256,4 @@ const parts=(w,l)=>l==="en"?[...w.en]:w[l].split("-");
 const base=ch=>ch.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));if(l!=="en")for(const c of "mpslntdbr")for(const v of "aeiou")add(c+v);if(l==="en"){for(let n=1;n<=100;n++)add(n);COL.forEach(c=>add(c[0]));for(const k in EV)EV[k].forEach(a=>add(a[1]))}}return out}
+function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));for(let n=0;n<10;n++)add(n);if(l!=="en")for(const c of "mpslntdbr")for(const v of "aeiou")add(c+v);if(l==="en"){for(let n=1;n<=100;n++)add(n);COL.forEach(c=>add(c[0]));for(const k in EV)EV[k].forEach(a=>add(a[1]))}}return out}

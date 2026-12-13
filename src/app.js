@@ -46,8 +46,8 @@ function playHA(b64){return new Promise(res=>{let end=false;const fin=ok=>{if(!e
   if(!HA)return fin(false);try{HAbusy=true;HA.onended=()=>fin(true);HA.onerror=()=>fin(false);HA.src="data:audio/mpeg;base64,"+b64;const r=HA.play();if(r&&r.then)r.then(()=>{HAok=true}).catch(()=>fin(false));setTimeout(()=>fin(true),9000)}catch(e){fin(false)}})}
 function ttsSay(tx,l){return new Promise(res=>{if(!("speechSynthesis" in window))return res();try{const u=new SpeechSynthesisUtterance(String(tx));u.lang=CODE[l];const v=voiceFor(l);if(v)u.voice=v;u.rate=.92;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,7000)}catch(e){res()}})}
 function stopSay(){sayTok++;try{if(curSrc)curSrc.stop()}catch(e){}curSrc=null;try{if(HAbusy){HA.pause();HAbusy=false}}catch(e){}try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}}
-async function say(list){
-  stopSay();if(!S.voice||!list||!list.length)return;const tok=sayTok;ensureAC();
+async function say(list,force){
+  stopSay();if((!S.voice&&!force)||!list||!list.length)return;const tok=sayTok;ensureAC();
   await Promise.race([Promise.all([...new Set(list.map(x=>x[1]))].map(loadClips)),sleep(2500)]);
   if(AC&&AC.state!=="running"){try{await Promise.race([AC.resume(),sleep(400)])}catch(e){}}
   for(const [tx,l] of list){
@@ -145,10 +145,9 @@ const worldOf=id=>Object.keys(WORLDS).find(w=>WORLDS[w].g.includes(id));
 function langPills(){return ["ca","es","en"].map(l=>`<button class="pill ${S.lang===l?"on":""}" data-a="lang" data-v="${l}">${l==="ca"?"Català":l==="es"?"Castellano":"English"}</button>`).join("")}
 function renderStart(){
   view="start";document.documentElement.lang=S.lang;
-  let h=`<div class="row"><h1>${t("pick")}</h1><span class="sp"></span>${langPills()}</div><div class="chars">`;
+  let h=`<div class="row"><h1>${t("pick")}</h1><span class="sp"></span>${langPills()}</div><div class="row" style="justify-content:center;margin-bottom:10px"><label for="nm" style="font-family:var(--disp)">${t("p_name")}</label><input type="text" id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}"><button class="big" data-a="go">${t("play")}</button></div><div class="chars">`;
   CHARS.forEach(c=>{h+=`<button class="st char ${S.ch.type===c?"on":""}" data-a="char" data-v="${c}">${plush(Object.assign({},S.ch,{type:c,wear:S.wearBy[kindOf(c)],petWear:S.wearBy.p}))}<span>${t(c)}</span></button>`});
   h+="</div>";
-  h+=`<div class="row" style="justify-content:center"><label for="nm" style="font-family:var(--disp)">${t("p_name")}</label><input type="text" id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}"><button class="big" data-a="go">${t("play")}</button></div>`;
   app.innerHTML=h;
 }
 const COIN='<i class="cn"></i>';
@@ -604,11 +603,11 @@ const RIDS=RPICS.map(a=>"p"+a[0]),REW=[];for(let i=0;i<12;i++)REW.push("s"+i,RID
 const REWSET=new Set(REW);
 const PAL12=["#E5484D","#FF8A3D","#FFD23F","#7CCB5B","#2FA46B","#4FB3E8","#3B6FD9","#8E4EC6","#FF8FB8","#8B5E3C","#2B2350","#FFFFFF"];
 const destReached=(id,k)=>{const g=gs(id);for(let l=(k-1)*4+1;l<=k*4;l++)if(!(g.done[l-1]>0))return false;return true};
-const destClaimed=(id,k)=>(S.dest[id]||[]).includes(k);
+const destClaimed=(id,k)=>(S.dest[gk(id)]||[]).includes(k);
 function claimDest(id,k){
   if(!destReached(id,k)){SND.no();return}
   if(destClaimed(id,k)){renderCorner();return}
-  (S.dest[id]=S.dest[id]||[]).push(k);
+  (S.dest[gk(id)]=S.dest[gk(id)]||[]).push(k);
   const pk=drawStickers(3);const rew=REW.find(k=>!S.ru.includes(k))||null;if(rew){S.ru.push(rew);S.unl=S.ru.length}
   const bonus=rew?0:40;S.coins+=bonus;save();
   const nm=rew?rewName(rew):"";
@@ -829,8 +828,8 @@ add(l){
     case 19:{const u=R(1,8),v=R(1,9-u),d=R(1,7),e=R(1,8-d);a=d*10+u;b=e*10+v;break}
     default:{const d=R(1,8);a=d*10+R(1,9);b=R(1,9-d)*10}
   }
-  const big=a+b>10;
-  return{...Q(ob?"q_add":"q_calc"),key:"a"+a+"+"+b,vis:(ob?objs(a,"🍎",{sm:big})+'<span class="op">+</span>'+objs(b,"🍐",{from:a,sm:big}):"")+eq(`${a} + ${b} = ?`),opts:numOpts(a+b,l<=2?3:4,1),ans:a+b,hint:ob}},
+  const big=a+b>10,help=ob?"":a+b<=20?objs(Math.max(a,b),"🍎",{sm:big})+'<span class="op">+</span>'+objs(Math.min(a,b),"🍐",{from:Math.max(a,b),sm:big}):eq(`${a-a%10} + ${b-b%10} = ${a-a%10+b-b%10}`)+eq(`${a%10} + ${b%10} = ${a%10+b%10}`);
+  return{...Q(ob?"q_add":"q_calc"),key:"a"+a+"+"+b,vis:(ob?objs(a,"🍎",{sm:big})+'<span class="op">+</span>'+objs(b,"🍐",{from:a,sm:big}):"")+eq(`${a} + ${b} = ?`),opts:numOpts(a+b,l<=2?3:4,1),ans:a+b,hint:ob,help}},
 sub(l){
   let a,b,ob=false;
   switch(l){
@@ -851,7 +850,8 @@ sub(l){
     case 15:{const d=R(2,9);a=d*10;b=R(1,d-1)*10;break}
     default:{const u=R(2,9),v=R(1,u),d=R(3,9),e=R(1,d-1);a=d*10+u;b=e*10+v}
   }
-  return{...Q(ob?"q_sub":"q_calc"),key:"s"+a+"-"+b,vis:(ob?objs(a,pick(FRUIT),{cross:b}):"")+eq(`${a} − ${b} = ?`),opts:numOpts(a-b,l<=2?3:4,0),ans:a-b,hint:ob}},
+  const help=ob?"":a<=20?objs(a,"🍎",{cross:b,sm:a>10}):eq(`${a-a%10} − ${b-b%10} = ${a-a%10-(b-b%10)}`)+eq(`${a%10} − ${b%10} = ${a%10-b%10}`);
+  return{...Q(ob?"q_sub":"q_calc"),key:"s"+a+"-"+b,vis:(ob?objs(a,pick(FRUIT),{cross:b}):"")+eq(`${a} − ${b} = ?`),opts:numOpts(a-b,l<=2?3:4,0),ans:a-b,hint:ob,help}},
 cmp(l){
   const mx=[5,5,10,10,20,100,100][l-1],k=l===7?3:2,ob=l<=3;let v;do{const s=new Set();while(s.size<k)s.add(R(1,mx));v=[...s]}while(l===1&&Math.abs(v[0]-v[1])<2);
   const less=l>=3&&Math.random()<.5,e=pick(FRUIT);
@@ -859,7 +859,7 @@ cmp(l){
 ten(l){
   if(l===11){const n=R(1,9)*10;return{...Q("q_ten100"),key:"t100_"+n,vis:eq(`${n} + ? = 100`),opts:stepOpts(100-n,10,1),ans:100-n}}
   const [lo,hi,e]=[[3,5,0],[4,6,0],[5,8,0],[6,10,0],[10,10,0],[5,10,1],[10,10,1],[11,15,0],[15,20,0],[11,20,1]][l-1],T10=R(lo,hi),n=R(Math.max(1,T10-9),T10-1);
-  return{...Q("q_ten"+T10),key:"t"+T10+"_"+n,vis:e?eq(`${n} + ? = ${T10}`):frame(T10,n),opts:numOpts(T10-n,l<=2?3:4,1),ans:T10-n,hint:!e}},
+  return{...Q("q_ten"+T10),key:"t"+T10+"_"+n,vis:e?eq(`${n} + ? = ${T10}`):frame(T10,n),opts:numOpts(T10-n,l<=2?3:4,1),ans:T10-n,hint:!e,help:e?frame(T10,n):""}},
 pat(l){
   if(l===5){const st=pick([2,5,10,3]),a=st*R(0,4)+(st===3?1:0),seq=[0,1,2,3,4].map(i=>a+i*st);return{...Q("q_pat"),key:"pn"+a+"_"+st,vis:eq(seq.slice(0,4).join(" · ")+" · ?"),opts:numOpts(seq[4],4,0),ans:seq[4]}}
   const sh=shuffle(["🔴","🟦","⭐","💚","🔶","🟣"]),[A,B,C]=sh,unit=l===1?[A,B]:l===2?[A,B,C]:l===3?pick([[A,A,B],[A,B,B]]):pick([[A,A,B,B],[A,B,A,C],[A,B,B,C]]);
@@ -908,9 +908,8 @@ spell(l){
   const extra=l===5?shuffle([...ABC].filter(c=>!let_.includes(c))).slice(0,2):[];
   return{kind:"order",text:t("q_spell"),say:[[t("q_spell"),L],[wd,L]],short:[[wd,L]],key:"p"+wd,vis:`<div class="pic">${w.e}</div>`,pieces:let_,extra,ghost:l<=2,after:[[wd,L]]}},
 trace(l){
-  if(l===4){const L=S.lang,w=pick(W.filter(x=>txt(x,L).length<=3)),g=cs(txt(w,L));return{kind:"trace",...Q("q_traceW"),key:"g"+g,glyph:g,after:[[txt(w,L),L]]}}
-  const dig=l===1&&Math.random()<.5;let g=dig?pick([..."1234567890"]):pick([...(l===1?"aeiou":"lmpstndcrbfgjvz")]);if(!dig)g=l===3?(S.up?g.toLowerCase():g.toUpperCase()):cs(g);
-  return{kind:"trace",...Q(dig?"q_traceN":"q_trace"),key:"g"+g,glyph:g}},
+  if(l<=3){const c=pick([..."0123456789"]);return{kind:"path",...Q(l===1?"q_num":"q_numf"),key:"nu"+c+l,strokes:composeMay(c,DIGD),mode:l===1?0:l===2?1:2,one:1,after:[[c,S.lang]]}}
+  const n=String(R(10,99));return{kind:"path",...Q("q_num"),key:"nu"+n,strokes:composeMay(n,DIGD),mode:1}},
 listen(l){
   const w=pick(W),L=S.lang;
   if(l===4)return{...Q("q_en"),key:"le"+w.en,vis:`<div class="pic">${w.e}</div>`,opts:wordOpts(w,3,"en"),ans:w.e,after:[[w.en,"en"]]};
@@ -937,13 +936,14 @@ e_anim(l){return genVocab("e_anim",l)},e_house(l){return genVocab("e_house",l)},
 /* ---------- motor de juego ---------- */
 function startLevel(id,l){
   const g=gs(id),n=lenOf(id),c=g.cur&&g.cur.l===l&&g.cur.i<n?g.cur:{l,i:0,f:0};
-  G={id,l,n,i:c.i,first:c.f,i0:c.i,last:"",lastQ:"",lock:false,tries:0,item:null,run:0,earned:0};curWorld=worldOf(id);
+  G={id,l,n,i:c.i,first:c.f,nf:c.nf|0,nn:c.nn|0,i0:c.i,last:"",lastQ:"",lock:false,tries:0,item:null,run:0,earned:0};curWorld=worldOf(id);
   if(!sessionT0)sessionT0=Date.now();nextItem();
 }
 const trkPos=i=>(5+86*i/G.n)+"%";
 function nextItem(){
   if(G.i>=G.n)return endLevel();
-  const tr=tierOf(G.id,G.l),fst=(G.l-1)%PER(G.id)===0,lv=tr>1&&((fst&&G.i<Math.ceil(G.n/4))||Math.random()<.15)?tr-1:tr;let it,k=0;do{it=GEN[G.id](lv)}while(it.key===G.last&&++k<8);
+  const tr=tierOf(G.id,G.l),fst=(G.l-1)%PER(G.id)===0,lv=tr>1&&((fst&&G.i<Math.ceil(G.n/5))||Math.random()<.1)?tr-1:tr;let it,k=0;do{it=GEN[G.id](lv)}while(it.key===G.last&&++k<8);
+  it.rev=lv<tr;it.aud=!it.vis&&it.kind!=="path"&&!!(it.short&&it.short.length);G.help=0;
   const full=G.i===G.i0||it.text!==G.lastQ;G.item=it;G.last=it.key;G.lastQ=it.text;G.tries=0;G.lock=false;view="game";
   let h=`<div class="row"><button class="ic" data-a="map" data-v="${G.id}" aria-label="${t("tomap")}">${IC.back}</button><span class="badge lv">${t("level")} ${G.l}</span><span class="badge" id="cnt">${G.i+1}/${G.n}</span><span class="sp"></span><span class="badge" id="sc">${COIN} ${S.coins}</span><button class="ic" data-a="rep" aria-label="${t("listen")}">${IC.spk}</button></div>`;
   h+=`<div class="trk"><i id="bar" style="width:${trkPos(G.i)}"></i><span class="tme" id="tme" style="left:${trkPos(G.i)}">${plush(me())}</span><span class="goal" id="goal">💰</span></div>`;
@@ -960,12 +960,14 @@ function nextItem(){
   }
   app.innerHTML=h+"</div>";G.pos=0;
   TP=null;if(it.kind==="trace")setupTrace(it.glyph);if(it.kind==="path")setupPath(it);
-  say(full?it.say:(it.short||[]));
+  if(!S.voice&&it.aud)say(it.short,true);else say(full?it.say:(it.short||[]));
 }
 function good(el){
   const g=gs(G.id),ft=G.tries===0,gain=ft?2:1;G.lock=true;
   if(ft){G.first++;G.run++}else G.run=0;
-  S.coins+=gain;G.earned+=gain;g.cur={l:G.l,i:G.i+1,f:G.first};save();
+  if(!G.item.rev){G.nn++;if(ft)G.nf++}
+  S.coins+=gain;G.earned+=gain;g.cur={l:G.l,i:G.i+1,f:G.first,nf:G.nf,nn:G.nn};save();
+  if(G.i+1>=G.n)finishLevel();
   const box=(el||document.getElementById("stage")||app).getBoundingClientRect();burst(box.left+box.width/2,box.top+box.height/2,40);SND.ok();
   const tm=document.getElementById("tme"),bar=document.getElementById("bar"),sc=document.getElementById("sc");
   if(tm){tm.style.left=trkPos(G.i+1);const p=tm.querySelector("svg");if(p)p.classList.add("hop")}
@@ -976,25 +978,40 @@ function good(el){
   say([[pr,S.lang],...(G.item.after||[])]);
   const m=G;setTimeout(()=>{if(G!==m||view!=="game")return;G.i++;nextItem()},(G.item.after?1700:1000));
 }
+/* fallos: 1º señalar dónde mirar · 2º guiar un paso (ayuda visual o quitar una respuesta que no es) · 3º enseñar la buena */
 function bad(el,msg){
   G.tries++;SND.no();if(el){el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad")}
-  const st=document.getElementById("stage");
-  if(G.item.hint&&st&&!st.classList.contains("hint")){st.classList.add("hint");say([[t("hintc"),S.lang]])}
-  else if(G.tries===1||msg)say([[t(msg||"oops"),S.lang]]);
+  const st=document.getElementById("stage"),it=G.item;
+  if(msg||!it||it.kind==="path"||it.kind==="trace"||!st){if(G.tries===1||msg)say([[t(msg||"oops"),S.lang]]);return}
+  const optBtns=()=>[...document.querySelectorAll('[data-a="opt"]')].filter(b=>!b.classList.contains("gone"));
+  const isAns=b=>it.opts[+b.dataset.i].v===it.ans;
+  if(G.tries===1){if(it.hint&&!st.classList.contains("hint")){st.classList.add("hint");say([[t("hintc"),S.lang]])}else say([[t("oops"),S.lang]]);return}
+  if(G.tries===2){
+    if(it.help){const q=st.querySelector(".q");if(q&&!st.querySelector(".help")){q.insertAdjacentHTML("afterend",`<div class="help vis">${it.help}</div>`);st.classList.add("hint")}say([[t("help_look"),S.lang]]);return}
+    if(it.kind==="order"){const s2=document.querySelectorAll(".slot")[G.pos];if(s2&&!s2.textContent){s2.textContent=cs(it.pieces[G.pos]);s2.classList.add("ghost")}say([[t("help_less"),S.lang]]);return}
+    const wrong=optBtns().filter(b=>!isAns(b));if(wrong.length>1){const x=pick(wrong);x.classList.add("gone");x.disabled=true;say([[t("help_less"),S.lang]])}else say([[t("oops"),S.lang]]);return}
+  if(it.kind==="order"){const nx=[...document.querySelectorAll('[data-a="piece"]')].find(b=>!b.classList.contains("gone")&&b.dataset.v===it.pieces[G.pos]);if(nx)nx.classList.add("reveal")}
+  else{const ok=optBtns().find(isAns);if(ok)ok.classList.add("reveal")}
+  say([[t("help_show"),S.lang]]);
 }
-function endLevel(){
-  const g=gs(G.id),n=G.n,f=G.first,stars=f>=n*.9?3:f>=n*.7?2:f>=n*.5?1:0,prev=g.done[G.l-1]||0,bonus=stars*5;
+/* cierre del nivel: se guarda en el momento del último acierto (aunque salga enseguida). Las estrellas se calculan solo
+   con las preguntas nuevas del nivel (las de repaso no cuentan): 70 % a la primera para pasar, 80 % dos, 90 % tres. */
+function finishLevel(){
+  if(G.res)return G.res;
+  const g=gs(G.id),n=G.n,f=G.first,r=G.nn?G.nf/G.nn:f/n,stars=r>=.9?3:r>=.8?2:r>=.7?1:0,prev=g.done[G.l-1]||0,bonus=stars*5;
   g.tot+=n;g.ok+=f;g.cur=null;S.coins+=bonus;
-  let pk=null,tro=0,nd=null;if(stars){if(!prev){const before=pOpen().size;S.dun=(S.dun|0)+1;if(pOpen().size>before)nd=PORD[before]}g.done[G.l-1]=Math.max(prev,stars);if(stars===3)pk=drawStickers(1)}
+  let pk=null,tro=0,nd=null;if(stars){if(!prev){const before=pOpen().size;S.dun=(S.dun|0)+1;if(pOpen().size>before)nd=PORD[before]}g.done[G.l-1]=Math.max(prev,stars);if(stars===3&&prev<3)pk=drawStickers(1)}
   {const nt=trOf(G.id);if(nt>(S.tro[G.id]|0)){S.tro[G.id]=nt;tro=nt;S.coins+=TROC[nt]}}
-  save();view="end";
+  save();return G.res={n,f,stars,prev,bonus,pk,tro,nd}}
+function endLevel(){
+  const {n,f,stars,prev,bonus,pk,tro,nd}=finishLevel();view="end";
   const rest=S.limit>0&&sessionT0&&Date.now()-sessionT0>=S.limit*60000,hasNext=stars&&G.l<MAXL[G.id];
   let h=`<div class="st stage end"><div class="stars3">${[1,2,3].map(k=>`<span class="${k<=stars?"f":""}" style="animation-delay:${k*.25}s">★</span>`).join("")}</div>${plush(me(),"hop")}<h1>${esc(t(stars?"lvl_pass":"lvl_fail"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${G.l}</span><span class="badge">${f}/${n}</span><span class="badge big2">+${G.earned+bonus} ${COIN}</span></div>${pk?`<div class="packres">${pk.res.map(stCard).join("")}</div>${pk.done.map(collBanner).join("")}`:""}${tro?`<div class="trob"><span class="ti">${TROPH[tro]}</span><span>${esc(t("tro_new",{n:t("tro"+tro)}))}</span><span class="badge">+${TROC[tro]} ${COIN}</span></div>`:""}${nd?`<button class="trob" data-a="cpage" data-v="${nd}"><span class="ti">🖍️</span><span>${esc(t("dib_new",{n:PG(nd).n[S.lang]}))}</span></button>`:""}`;
   if(rest){h+=`<div class="q">${esc(t("rest"))}</div><div class="row" style="justify-content:center"><button class="big" data-a="home">${t("home")}</button></div>`;sessionT0=0}
   else h+=`<div class="row" style="justify-content:center">${hasNext?`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l+1}">${t("next")}</button>`:`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`}${hasNext?`<button class="pill" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`:""}<button class="pill" data-a="map" data-v="${G.id}">${t("tomap")}</button><button class="pill" data-a="shop">🛍️ ${t("shop")}</button></div>`;
   app.innerHTML=h+"</div>";
   if(stars){SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,45),i*220))}
-  say([[t(stars?"lvl_pass":"lvl_fail"),S.lang],...(stars?[[t("gift"),S.lang]]:[]),...(tro?[[t("tro_v"),S.lang]]:[]),...(nd>=0?[[t("dib_v"),S.lang]]:[]),...(pk&&pk.done.length?[[t("coll_done_v"),S.lang]]:[]),...(rest?[[t("rest"),S.lang]]:[])]);
+  say([[t(stars?"lvl_pass":"lvl_fail"),S.lang],...(stars?[[t("gift"),S.lang]]:[]),...(tro?[[t("tro_v"),S.lang]]:[]),...(nd?[[t("dib_v"),S.lang]]:[]),...(pk&&pk.done.length?[[t("coll_done_v"),S.lang]]:[]),...(rest?[[t("rest"),S.lang]]:[])]);
 }
 
 /* ---------- repasar letras ---------- */
@@ -1030,6 +1047,7 @@ function checkTrace(){
 
 /* Trazos de letra ligada (modelo escolar español de Playwrite España, OFL) y de mayúsculas de palo. Unidades: altura de la x = 100, línea base y=0, y hacia abajo. a = avance, b = trazos del cuerpo en orden, e = puntos, tildes, acentos y palito de la t (se hacen al final). */
 const LIGD={"a":{"a":116,"b":[[85,-87,76,-89,71,-91,62,-93,50,-94,45,-93,37,-90,29,-82,26,-79,23,-72,20,-64,20,-61,20,-58,20,-37,23,-25,28,-16,34,-10,43,-7,50,-7,57,-7,66,-11,70,-14,76,-21,85,-25,85,-87,85,-25,87,-12,88,-9,91,-7,96,-6,105,-7,108,-9,111,-12]],"e":[]},"b":{"a":124,"b":[[-9,-6,-1,-8,4,-10,12,-16,19,-23,23,-29,29,-31,31,-33,31,-49,33,-58,30,-60,30,-158,31,-170,34,-180,36,-183,40,-186,45,-187,49,-187,53,-186,57,-183,59,-181,61,-173,62,-159,60,-132,57,-113,53,-93,47,-74,42,-63,33,-58,31,-49,30,-32,33,-30,35,-22,39,-16,45,-10,50,-7,59,-6,69,-7,76,-9,83,-13,89,-20,95,-29,99,-40,101,-52,102,-73,100,-73,100,-75,99,-84,97,-88,91,-95,88,-97,85,-98,78,-96,74,-93,73,-87,74,-82,79,-77,84,-74,91,-73,102,-73,103,-74,109,-74,113,-76,124,-82]],"e":[]},"c":{"a":97,"b":[[81,-82,72,-90,62,-93,47,-93,37,-90,30,-84,25,-77,23,-73,20,-61,19,-45,20,-32,26,-20,33,-12,41,-8,52,-6,56,-6,65,-7,74,-12,78,-14,84,-21]],"e":[]},"d":{"a":117,"b":[[86,-87,75,-89,73,-91,63,-93,50,-94,40,-91,33,-87,29,-82,25,-77,22,-71,20,-64,19,-52,19,-43,20,-32,23,-25,27,-18,33,-12,40,-8,43,-7,50,-7,57,-7,65,-10,72,-15,76,-21,85,-25,86,-185,85,-27,86,-22,86,-17,88,-10,93,-7,97,-6,105,-7,108,-9,111,-12]],"e":[]},"e":{"a":83,"b":[[-9,-6,2,-7,12,-10,26,-17,30,-20,33,-21,45,-32,53,-41,56,-47,60,-56,62,-64,62,-73,61,-80,59,-86,53,-91,47,-93,38,-94,32,-93,28,-91,25,-87,19,-78,18,-73,17,-59,18,-47,21,-38,27,-27,27,-23,30,-20,33,-20,35,-18,36,-16,41,-12,47,-8,55,-7,62,-7,69,-9,76,-13,85,-21]],"e":[]},"f":{"a":75,"b":[[-10,-6,-1,-8,5,-11,13,-16,20,-24,30,-27,30,-28,31,-46,33,-55,31,-58,31,-166,33,-174,35,-180,39,-185,43,-187,49,-187,53,-186,55,-185,59,-181,61,-176,62,-168,62,-146,61,-141,61,-131,59,-123,58,-114,53,-93,51,-87,50,-81,42,-61,41,-60,33,-56,31,-46,31,-30,30,-28,31,-27,31,-5,30,6,31,52,29,67,27,73,22,81,16,86,10,87,1,87,-2,85,-7,79,-9,72,-9,60,-7,47,0,35,7,24,20,10,30,7,31,-5,41,-8,52,-16,62,-23,63,-24]],"e":[]},"g":{"a":116,"b":[[85,-87,74,-89,69,-92,60,-94,50,-94,45,-93,37,-90,32,-86,26,-79,22,-71,20,-58,19,-43,20,-32,24,-22,28,-16,31,-13,38,-8,47,-7,57,-7,63,-9,67,-12,72,-16,75,-21,85,-25,85,-87,85,51,83,65,81,72,76,79,71,84,65,87,53,87,48,86,44,83,41,80,39,77,37,67,39,53,45,41,52,32,63,22,73,14,78,13,85,11,85,2,97,0,107,-6,112,-8]],"e":[]},"h":{"a":126,"b":[[-11,-6,-3,-8,3,-12,8,-17,13,-25,20,-38,29,-43,30,-48,30,-66,32,-73,40,-77,47,-87,49,-90,51,-102,56,-118,61,-140,61,-148,62,-152,62,-168,61,-176,58,-182,53,-186,46,-187,41,-186,36,-182,33,-175,31,-165,30,-74,32,-73,32,-72,30,-66,30,-48,29,-45,29,-43,30,-42,30,-9,30,-42,29,-43,29,-45,30,-48,30,-66,32,-73,41,-78,46,-85,49,-90,49,-92,49,-91,50,-90,68,-94,75,-94,80,-93,84,-91,89,-87,93,-80,95,-69,95,-21,96,-14,98,-11,101,-7,104,-7,113,-7,119,-10]],"e":[]},"i":{"a":56,"b":[[25,-92,25,-21,26,-14,27,-11,30,-8,33,-7,43,-7,47,-9,50,-12]],"e":[]},"j":{"a":59,"b":[[29,-92,29,55,27,67,26,73,22,80,18,84,12,87,3,87,-3,85,-7,80,-10,75,-11,66,-8,51,-3,38,4,28,17,15,29,11,29,2,40,0,54,-9]],"e":[]},"k":{"a":105,"b":[[-11,-6,-3,-8,3,-12,8,-17,14,-26,20,-38,29,-43,30,-48,30,-64,32,-70,33,-72,41,-75,47,-85,49,-87,48,-88,49,-97,51,-101,56,-117,61,-140,61,-148,62,-152,62,-168,61,-176,58,-183,53,-186,46,-187,40,-186,36,-182,33,-175,31,-165,30,-73,32,-71,30,-64,30,-48,29,-45,29,-43,30,-42,30,-9,30,-42,29,-43,29,-45,30,-48,30,-64,32,-70,33,-72,41,-75,49,-87,56,-88,62,-92,70,-93,74,-93,78,-93,83,-88,84,-86,85,-77,84,-73,81,-67,77,-62,67,-56,58,-52,49,-50,46,-47,42,-48,46,-47,47,-41,58,-27,68,-16,76,-9,84,-7,94,-7,99,-10,105,-15]],"e":[]},"l":{"a":73,"b":[[-9,-6,-1,-8,4,-10,12,-16,20,-25,29,-28,30,-29,30,-47,33,-57,33,-58,30,-60,31,-166,32,-174,34,-180,37,-184,40,-186,45,-187,52,-187,55,-185,59,-181,60,-176,61,-173,62,-161,60,-132,55,-103,47,-74,42,-63,33,-58,32,-56,30,-47,30,-32,29,-28,30,-27,31,-14,32,-11,36,-7,39,-7,48,-7,53,-9,55,-12]],"e":[]},"m":{"a":184,"b":[[-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,10,-93,19,-93,22,-91,26,-87,28,-81,29,-74,30,-73,30,-8,30,-73,38,-77,41,-82,47,-87,53,-92,63,-94,71,-94,75,-93,81,-91,87,-84,90,-79,90,-76,92,-74,92,-8,92,-74,99,-78,108,-87,114,-91,125,-94,133,-94,138,-93,144,-90,148,-86,152,-79,153,-73,153,-21,154,-14,156,-11,159,-7,162,-7,167,-7,174,-8,179,-12]],"e":[]},"n":{"a":125,"b":[[-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,7,-93,16,-93,22,-92,26,-87,28,-81,29,-74,30,-73,30,-8,30,-73,38,-77,40,-80,46,-86,52,-90,55,-92,65,-94,73,-94,81,-92,86,-89,89,-85,92,-79,93,-73,94,-21,95,-14,96,-12,99,-8,101,-7,107,-7,115,-8,117,-10,120,-13]],"e":[]},"ñ":{"a":125,"b":[[-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,7,-93,16,-93,22,-92,26,-87,28,-81,29,-74,30,-73,30,-8,30,-73,38,-77,40,-80,46,-86,52,-90,55,-92,65,-94,73,-94,81,-92,86,-89,89,-85,92,-79,93,-73,94,-21,95,-14,96,-12,99,-8,101,-7,107,-7,115,-8,117,-10,120,-13]],"e":[[90,-145,88,-137,86,-134,83,-132,79,-131,73,-131,69,-133,55,-143,50,-145,45,-145,41,-144,38,-141,36,-137,34,-131,35,-130]]},"o":{"a":110,"b":[[36,-80,35,-80,27,-78,24,-73,21,-67,20,-61,19,-53,19,-46,20,-35,25,-23,28,-19,35,-12,44,-7,53,-6,57,-6,66,-7,71,-10,76,-13,81,-18,85,-25,88,-33,90,-44,90,-56,88,-65,88,-69,87,-71,86,-71,83,-68,64,-65,56,-65,47,-67,42,-69,38,-73,37,-79,36,-80,36,-81,39,-87,42,-91,50,-93,58,-94,66,-93,71,-90,76,-87,81,-81,83,-78,84,-74,86,-72,90,-75,95,-77,107,-86]],"e":[]},"p":{"a":118,"b":[[26,-93,26,-75,27,-75,26,-71,26,85,26,-71,27,-75,35,-79,42,-87,47,-89,54,-93,61,-94,69,-94,75,-93,80,-90,86,-84,89,-77,90,-70,90,-53,89,-51,88,-45,86,-32,85,-26,86,-16,87,-13,92,-8,98,-7,108,-7,112,-9,115,-12]],"e":[]},"q":{"a":120,"b":[[79,-89,75,-89,73,-91,63,-93,50,-94,41,-92,33,-87,27,-80,22,-71,20,-58,19,-43,20,-32,23,-25,27,-18,33,-12,35,-10,43,-7,50,-7,58,-7,68,-12,74,-18,76,-21,85,-25,86,-87,79,-89,86,-87,86,86]],"e":[]},"r":{"a":106,"b":[[-10,-6,0,-8,3,-11,10,-19,16,-31,21,-47,25,-73,25,-82,26,-85,26,-88,22,-98,22,-100,22,-98,26,-88,26,-85,38,-86,51,-90,62,-92,70,-91,75,-87,77,-77,77,-61,75,-31,75,-18,76,-12,80,-8,83,-7,93,-7,95,-8,100,-12]],"e":[]},"s":{"a":102,"b":[[-10,-6,-2,-8,5,-12,10,-18,17,-29,21,-38,27,-53,33,-75,37,-78,36,-93,40,-100,36,-93,37,-78,42,-76,49,-69,68,-55,73,-50,77,-46,80,-40,81,-28,80,-22,78,-15,73,-10,66,-7,61,-6,50,-6,41,-8,33,-12]],"e":[]},"t":{"a":72,"b":[[30,-132,30,-26,31,-17,33,-12,36,-8,42,-7,47,-7,54,-8,59,-11,63,-15]],"e":[[10,-90,59,-90]]},"u":{"a":120,"b":[[25,-91,25,-29,27,-20,30,-14,33,-12,39,-8,45,-7,54,-7,62,-8,69,-11,73,-14,79,-22,88,-26,88,-91,88,-26,89,-25,89,-14,91,-10,94,-7,98,-6,101,-6,109,-8,114,-12]],"e":[]},"v":{"a":112,"b":[[1,-89,-1,-87,-4,-81,-4,-79,-5,-74,-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,7,-93,16,-93,22,-92,26,-87,28,-81,29,-73,29,-40,30,-33,32,-23,35,-17,40,-11,46,-8,54,-6,63,-7,72,-9,74,-11,81,-18,86,-27,88,-35,90,-43,90,-73,88,-74,87,-83,84,-90,80,-95,76,-97,69,-97,67,-96,64,-94,63,-93,62,-87,64,-81,67,-78,70,-76,77,-73,91,-73,92,-74,100,-75,112,-81,113,-83,114,-85]],"e":[]},"w":{"a":165,"b":[[2,-89,0,-87,-3,-81,-4,-72,-3,-80,0,-87,4,-91,7,-93,11,-93,20,-93,24,-91,27,-87,29,-81,30,-73,30,-38,31,-30,33,-19,36,-13,40,-9,43,-7,48,-6,56,-6,61,-7,69,-10,74,-15,79,-22,86,-26,86,-91,85,-27,88,-23,89,-19,91,-15,96,-9,100,-7,107,-6,120,-7,128,-12,133,-17,138,-25,140,-32,142,-41,143,-54,143,-73,141,-74,140,-83,139,-87,135,-93,132,-96,129,-97,122,-97,120,-96,117,-94,116,-93,115,-87,117,-80,122,-76,130,-73,141,-73,143,-73,145,-74,153,-75,158,-77,166,-82]],"e":[]},"x":{"a":119,"b":[[16,-68,17,-69,20,-80,24,-87,29,-92,31,-93,37,-94,43,-94,50,-92,56,-86,60,-78,62,-71,66,-68,66,-62,65,-34,61,-32,59,-30,56,-21,53,-15,49,-11,42,-7,37,-6,30,-7,26,-8,22,-11,18,-16,15,-20],[113,-73,114,-75,110,-85,108,-88,103,-93,100,-94,93,-94,87,-93,84,-91,77,-83,73,-77,73,-73,66,-68,65,-34,69,-31,72,-22,77,-13,82,-9,88,-7,94,-6,100,-7,104,-8,112,-15,114,-20]],"e":[]},"y":{"a":119,"b":[[25,-92,25,-35,26,-26,27,-20,29,-16,33,-12,39,-8,45,-7,54,-7,64,-9,69,-11,73,-15,79,-22,88,-26,88,-92,88,51,87,62,85,70,82,76,79,80,73,84,67,87,57,87,53,86,48,84,43,78,41,73,40,66,41,57,43,52,46,45,51,36,54,32,65,22,77,13,88,11,88,3,100,0,109,-6,115,-8]],"e":[]},"z":{"a":92,"b":[[19,-90,69,-91,71,-90,77,-92,70,-90,68,-80,25,-20,23,-11,24,-10,78,-9]],"e":[]},"á":{"a":116,"b":[[85,-87,76,-89,71,-91,62,-93,50,-94,45,-93,37,-90,29,-82,26,-79,23,-72,20,-64,20,-61,20,-58,20,-37,23,-25,28,-16,34,-10,43,-7,50,-7,57,-7,66,-11,70,-14,76,-21,85,-25,85,-87,85,-25,87,-12,88,-9,91,-7,96,-6,105,-7,108,-9,111,-12]],"e":[[71,-153,49,-124]]},"à":{"a":116,"b":[[85,-87,76,-89,71,-91,62,-93,50,-94,45,-93,37,-90,29,-82,26,-79,23,-72,20,-64,20,-61,20,-58,20,-37,23,-25,28,-16,34,-10,43,-7,50,-7,57,-7,66,-11,70,-14,76,-21,85,-25,85,-87,85,-25,87,-12,88,-9,91,-7,96,-6,105,-7,108,-9,111,-12]],"e":[[43,-154,42,-152,63,-124]]},"é":{"a":83,"b":[[-9,-6,2,-7,12,-10,26,-17,30,-20,33,-21,45,-32,53,-41,56,-47,60,-56,62,-64,62,-73,61,-80,59,-86,53,-91,47,-93,38,-94,32,-93,28,-91,25,-87,19,-78,18,-73,17,-59,18,-47,21,-38,27,-27,27,-23,30,-20,33,-20,35,-18,36,-16,41,-12,47,-8,55,-7,62,-7,69,-9,76,-13,85,-21]],"e":[[54,-153,33,-124]]},"è":{"a":83,"b":[[-9,-6,2,-7,12,-10,26,-17,30,-20,33,-21,45,-32,53,-41,56,-47,60,-56,62,-64,62,-73,61,-80,59,-86,53,-91,47,-93,38,-94,32,-93,28,-91,25,-87,19,-78,18,-73,17,-59,18,-47,21,-38,27,-27,27,-23,30,-20,33,-20,35,-18,36,-16,41,-12,47,-8,55,-7,62,-7,69,-9,76,-13,85,-21]],"e":[[27,-154,26,-152,47,-124]]},"í":{"a":56,"b":[[25,-91,25,-21,26,-14,27,-11,30,-8,33,-7,43,-7,47,-9,50,-12]],"e":[[40,-153,18,-124]]},"ï":{"a":56,"b":[[25,-91,25,-21,26,-14,27,-11,30,-8,33,-7,43,-7,47,-9,50,-12]],"e":[]},"ó":{"a":110,"b":[[70,-91,66,-93,58,-94,48,-93,42,-91,39,-87,36,-80,28,-78,26,-76,21,-67,20,-61,19,-53,20,-41,22,-29,28,-19,35,-12,40,-9,48,-7,57,-6,66,-7,74,-12,81,-18,85,-24,88,-32,90,-44,90,-56,88,-65,88,-69,86,-71,84,-74,83,-78,79,-84,74,-88,70,-91,74,-88,79,-84,82,-80,84,-74,86,-72,90,-75,93,-76,98,-79,109,-87,95,-77,90,-75,83,-68,64,-65,52,-65,47,-67,42,-69,38,-73,37,-79,36,-80]],"e":[[69,-153,47,-124]]},"ò":{"a":110,"b":[[70,-91,66,-93,58,-94,48,-93,42,-91,39,-87,36,-80,28,-78,26,-76,21,-67,20,-61,19,-53,20,-41,22,-29,28,-19,35,-12,40,-9,48,-7,57,-6,66,-7,74,-12,81,-18,85,-24,88,-32,90,-44,90,-56,88,-65,88,-69,86,-71,84,-74,83,-78,79,-84,74,-88,70,-91,74,-88,79,-84,82,-80,84,-74,86,-72,90,-75,93,-76,98,-79,109,-87,95,-77,90,-75,83,-68,64,-65,52,-65,47,-67,42,-69,38,-73,37,-79,36,-80]],"e":[[41,-154,41,-152,62,-124]]},"ú":{"a":120,"b":[[25,-91,25,-29,27,-20,30,-14,33,-12,39,-8,45,-7,54,-7,62,-8,69,-11,73,-14,79,-22,88,-26,88,-91,88,-26,89,-25,89,-14,91,-10,94,-7,98,-6,101,-6,109,-8,114,-12]],"e":[[71,-153,49,-124]]},"ü":{"a":120,"b":[[25,-91,25,-29,27,-20,30,-14,33,-12,39,-8,45,-7,54,-7,62,-8,69,-11,73,-14,79,-22,88,-26,88,-91,88,-26,89,-25,89,-14,91,-10,94,-7,98,-6,101,-6,109,-8,114,-12]],"e":[]}};
+const DIGD={"0":{"a":80,"b":[[40,-140,33,-138,26,-134,20,-127,15,-117,11,-105,8,-92,6,-77,6,-63,8,-48,11,-35,15,-23,20,-13,26,-6,33,-2,40,0,47,-2,54,-6,60,-13,65,-23,69,-35,72,-48,74,-63,74,-77,72,-92,69,-105,65,-117,60,-127,54,-134,47,-138,40,-140]],"e":[]},"1":{"a":60,"b":[[14,-104,46,-140,46,0]],"e":[]},"2":{"a":84,"b":[[9,-113,12,-120,16,-126,22,-131,28,-135,35,-137,43,-138,50,-137,57,-134,63,-130,69,-125,73,-119,75,-112,76,-104,75,-97,73,-90,8,0,80,0]],"e":[]},"3":{"a":80,"b":[[11,-120,15,-126,19,-131,25,-135,31,-138,38,-139,45,-139,51,-137,57,-134,63,-129,67,-124,70,-117,72,-111,72,-104,71,-97,68,-90,64,-84,59,-80,53,-76,47,-74,40,-73,40,-74,48,-73,55,-71,62,-66,68,-61,72,-54,75,-47,76,-39,75,-31,73,-23,69,-16,64,-10,58,-5,51,-2,43,0,35,0,28,-2,21,-6,15,-11,10,-17,6,-24]],"e":[]},"4":{"a":88,"b":[[58,-140,8,-46,84,-46],[62,-96,62,0]],"e":[]},"5":{"a":80,"b":[[20,-140,16,-82,20,-77,28,-80,36,-82,44,-82,51,-79,59,-76,65,-70,70,-64,74,-56,76,-48,76,-39,75,-31,71,-23,67,-16,61,-10,54,-6,47,-3,39,-2,31,-3,23,-5,16,-9,10,-15,5,-22],[20,-140,72,-140]],"e":[]},"6":{"a":82,"b":[[67,-127,59,-135,51,-139,43,-140,35,-137,27,-132,20,-123,14,-112,10,-98,8,-84,7,-68,8,-53,11,-38,16,-26,22,-15,29,-7,37,-2,45,0,45,0,52,-1,59,-3,65,-7,70,-12,75,-18,77,-25,79,-32,79,-40,77,-47,74,-54,70,-60,65,-65,59,-69,52,-71,45,-72,38,-71,31,-69,25,-65,19,-60,15,-54,12,-47,11,-39]],"e":[]},"7":{"a":80,"b":[[8,-140,76,-140,28,0]],"e":[]},"8":{"a":80,"b":[[70,-106,69,-113,67,-120,64,-126,60,-132,54,-136,48,-139,42,-140,36,-140,30,-138,24,-135,19,-130,15,-124,12,-118,10,-111,10,-104,11,-96,14,-90,17,-84,22,-79,28,-75,34,-73,40,-72,40,-72,47,-71,55,-69,61,-65,67,-60,71,-54,74,-47,76,-40,76,-32,74,-25,71,-18,67,-12,61,-7,55,-3,47,-1,40,0,33,-1,25,-3,19,-7,13,-12,9,-18,6,-25,4,-32,4,-40,6,-47,9,-54,13,-60,19,-65,25,-69,33,-71,40,-72,40,-72,47,-73,53,-75,59,-79,63,-85,67,-91,69,-98,70,-106]],"e":[]},"9":{"a":80,"b":[[74,-104,73,-111,71,-119,68,-125,63,-131,57,-135,51,-138,44,-140,36,-140,29,-138,23,-135,17,-131,12,-125,9,-119,7,-111,6,-104,7,-97,9,-89,12,-83,17,-77,23,-73,29,-70,36,-68,44,-68,51,-70,57,-73,63,-77,68,-83,71,-89,73,-97,74,-104,74,0]],"e":[]}};
 const MAYD={"A":{"a":100,"b":[[50,-140,5,0],[50,-140,95,0],[24,-48,76,-48]],"e":[]},"B":{"a":88,"b":[[10,-140,10,0],[10,-140,45,-140,45,-140,52,-139,59,-137,65,-134,70,-129,74,-123,77,-117,79,-110,79,-102,77,-95,74,-89,70,-83,65,-78,59,-75,52,-73,45,-72,14,-72,52,-72,52,-72,59,-71,67,-69,73,-65,79,-60,83,-54,86,-47,88,-40,88,-32,86,-25,83,-18,79,-12,73,-7,67,-3,59,-1,52,0,10,0]],"e":[]},"C":{"a":96,"b":[[94,-113,87,-124,78,-132,68,-138,58,-140,48,-139,38,-135,29,-128,21,-118,15,-106,10,-92,8,-78,8,-62,10,-48,15,-34,21,-22,29,-12,38,-5,48,-1,58,0,68,-2,78,-8,87,-16,94,-27]],"e":[]},"D":{"a":94,"b":[[10,-140,10,0],[10,-140,36,-140,36,-140,46,-138,56,-134,65,-127,73,-117,79,-105,84,-92,86,-77,86,-63,84,-48,79,-35,73,-23,65,-13,56,-6,46,-2,36,0,10,0]],"e":[]},"E":{"a":78,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70],[10,0,70,0]],"e":[]},"F":{"a":76,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70]],"e":[]},"G":{"a":104,"b":[[94,-113,87,-124,79,-132,69,-137,59,-140,49,-139,40,-136,31,-129,23,-120,16,-109,11,-96,9,-82,8,-68,9,-53,13,-39,18,-27,25,-16,33,-8,43,-3,53,0,63,-1,72,-4,81,-11,89,-20,96,-31,101,-44,103,-58,66,-58]],"e":[]},"H":{"a":96,"b":[[10,-140,10,0],[86,-140,86,0],[10,-70,86,-70]],"e":[]},"I":{"a":20,"b":[[10,-140,10,0]],"e":[]},"J":{"a":72,"b":[[62,-140,62,-34,62,-34,61,-28,60,-22,57,-16,53,-12,49,-8,44,-5,39,-4,33,-4,28,-5,23,-8,19,-12,15,-16,12,-22,11,-28,10,-34]],"e":[]},"K":{"a":86,"b":[[10,-140,10,0],[80,-140,12,-70,82,0]],"e":[]},"L":{"a":74,"b":[[10,-140,10,0,70,0]],"e":[]},"M":{"a":112,"b":[[10,-140,10,0],[10,-140,56,-58,102,-140,102,0]],"e":[]},"N":{"a":96,"b":[[10,-140,10,0],[10,-140,86,0,86,-140]],"e":[]},"Ñ":{"a":96,"b":[[10,-140,10,0],[10,-140,86,0,86,-140]],"e":[[24,-166,29,-171,33,-174,38,-174,42,-171,47,-166,52,-161,56,-158,61,-158,65,-161,70,-166]]},"O":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140]],"e":[]},"P":{"a":84,"b":[[10,-140,10,0],[10,-140,44,-140,44,-140,51,-139,58,-137,64,-134,69,-129,73,-123,76,-117,78,-110,78,-102,76,-95,73,-89,69,-83,64,-78,58,-75,51,-73,44,-72,10,-72]],"e":[]},"Q":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140],[60,-34,100,6]],"e":[]},"R":{"a":88,"b":[[10,-140,10,0],[10,-140,44,-140,44,-140,51,-139,58,-137,64,-134,69,-129,73,-123,76,-117,78,-110,78,-102,76,-95,73,-89,69,-83,64,-78,58,-75,51,-73,44,-72,12,-72,84,0]],"e":[]},"S":{"a":84,"b":[[76,-118,73,-124,68,-130,62,-135,56,-138,48,-140,41,-140,34,-138,27,-135,21,-131,16,-126,13,-119,11,-112,10,-105,11,-97,14,-90,18,-84,23,-79,30,-75,37,-73,44,-72,44,-72,52,-71,59,-69,66,-65,71,-60,76,-53,79,-46,80,-39,80,-31,78,-24,74,-17,70,-11,64,-6,57,-2,49,0,42,0,34,-1,27,-4,21,-9,15,-14,11,-21]],"e":[]},"T":{"a":92,"b":[[6,-140,86,-140],[46,-140,46,0]],"e":[]},"U":{"a":92,"b":[[10,-140,10,-42,10,-42,11,-33,13,-25,17,-17,22,-11,28,-6,35,-2,42,0,50,0,57,-2,64,-6,70,-11,75,-17,79,-25,81,-33,82,-42,82,-140]],"e":[]},"V":{"a":96,"b":[[6,-140,48,0,90,-140]],"e":[]},"W":{"a":136,"b":[[6,-140,36,0,68,-118,100,0,130,-140]],"e":[]},"X":{"a":90,"b":[[10,-140,82,0],[82,-140,10,0]],"e":[]},"Y":{"a":92,"b":[[6,-140,46,-70],[86,-140,46,-70,46,0]],"e":[]},"Z":{"a":90,"b":[[10,-140,82,-140,10,0,84,0]],"e":[]},"Á":{"a":100,"b":[[50,-140,5,0],[50,-140,95,0],[24,-48,76,-48]],"e":[[59,-182,43,-160]]},"É":{"a":78,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70],[10,0,70,0]],"e":[[48,-182,32,-160]]},"Í":{"a":20,"b":[[10,-140,10,0]],"e":[[19,-182,3,-160]]},"Ó":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140]],"e":[[61,-182,45,-160]]},"Ú":{"a":92,"b":[[10,-140,10,-42,10,-42,11,-33,13,-25,17,-17,22,-11,28,-6,35,-2,42,0,50,0,57,-2,64,-6,70,-11,75,-17,79,-25,81,-33,82,-42,82,-140]],"e":[[55,-182,39,-160]]},"À":{"a":100,"b":[[50,-140,5,0],[50,-140,95,0],[24,-48,76,-48]],"e":[[41,-182,57,-160]]},"È":{"a":78,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70],[10,0,70,0]],"e":[[30,-182,46,-160]]},"Ò":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140]],"e":[[43,-182,59,-160]]},"Ü":{"a":92,"b":[[10,-140,10,-42,10,-42,11,-33,13,-25,17,-17,22,-11,28,-6,35,-2,42,0,50,0,57,-2,64,-6,70,-11,75,-17,79,-25,81,-33,82,-42,82,-140]],"e":[[32,-166,32,-165],[60,-166,60,-165]]},"Ï":{"a":20,"b":[[10,-140,10,0]],"e":[[-4,-166,-4,-165],[24,-166,24,-165]]}};
 /* ---------- escribir con trazos: mayúsculas de palo y letra ligada ----------
    Cada ejercicio es una lista de trazos (en unidades: altura de la x = 100). El dedo o el lápiz tiene que empezar en el
@@ -1052,7 +1070,7 @@ function composeLig(word){
     g.e.forEach(s=>ext.push(mv(pathPts(s))));x=bb.x1+ox}
   if(run)out.push(run);return out.concat(ext)}
 /* mayúsculas: letra a letra, con su orden de trazos */
-function composeMay(word){const out=[];let x=0;for(const ch of word){const g=MAYD[ch];if(!g)return null;for(const s of g.b.concat(g.e))out.push(pathPts(s).map(([a,b])=>[a+x,b]));x+=g.a+24}return out}
+function composeMay(word,D){D=D||MAYD;const out=[];let x=0;for(const ch of word){const g=D[ch];if(!g)return null;for(const s of g.b.concat(g.e))out.push(pathPts(s).map(([a,b])=>[a+x,b]));x+=g.a+24}return out}
 const ligOK=w=>[...w].every(c=>LIGD[c]),mayOK=w=>[...w].every(c=>MAYD[c]);
 const L_T=["iuetl","caodgq","nmñprs","bvwfhk","jyzx"];
 const M_T=["ILTEFH","AVWMNKXYZ","OCGQSJU","DPBRÑ"];
@@ -1171,7 +1189,7 @@ app.addEventListener("click",e=>{
   if(a!=="opt"&&a!=="piece")SND.tap();
   if(a==="lang"){keepName();S.lang=v;save();loadClips(v);view==="panel"?renderPanel():renderStart();if(view!=="panel")say([[t("hello"),S.lang]])}
   else if(a==="char"){keepName();S.ch.type=v;save();renderStart();say([[t(v),S.lang]])}
-  else if(a==="go"){keepName();save();renderHome(true)}
+  else if(a==="go"){keepName();S.seen=true;save();renderHome(true)}
   else if(a==="start"){stopSay();renderStart()}
   else if(a==="home"){if(MR)recStop();stopSay();save();renderHome(false)}
   else if(a==="world")renderWorld(v);
@@ -1189,7 +1207,7 @@ app.addEventListener("click",e=>{
   else if(a==="ofwear"){const o=S.outfits[+v];if(o){S.wearBy={g:Object.assign({},o.g||{}),p:Object.assign({},o.p||{})};save();SND.ok();renderCloset()}}
   else if(a==="buy"){const it=ITEM[cSel];if(!it)return;if(S.coins>=it.price&&!S.own.includes(it.id)){S.coins-=it.price;S.own.push(it.id);S.wearBy[tabKind(cTab)][it.slot]=it.id;save();cSel=null;cMsg=t("inward",{n:it.n[S.lang]});renderCloset();SND.win();burst(innerWidth*.3,innerHeight*.4,60);say([[t("bought_v"),S.lang]])}else{SND.no();b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");say([[t("need_v"),S.lang]])}}
   else if(a==="per"){S.per=+v;for(const k in S.g)if(S.g[k])S.g[k].cur=null;save();renderPanel()}
-  else if(a==="rep"){if(G&&G.item)say(G.item.say)}
+  else if(a==="rep"){if(G&&G.item){if(!S.voice&&G.item.aud)say(G.item.short,true);else say(G.item.say)}}
   else if(a==="set"){S[b.dataset.k]=v==="1";save();renderPanel();if(b.dataset.k==="snd")SND.ok();if(b.dataset.k==="voice")say([[t("hello"),S.lang]])}
   else if(a==="limit"){S.limit=+v;sessionT0=0;save();renderPanel()}
   else if(a==="exp"){const x=document.getElementById("bk");try{x.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));x.focus();x.select()}catch(_){}}
@@ -1228,7 +1246,7 @@ app.addEventListener("click",e=>{
   else if(a==="cclear"){if(!CP||!v||!arm("clr"+v,b))return;try{CP.undo.push(CP.x.getImageData(0,0,PW,PH))}catch(e){}CP.x.clearRect(0,0,PW,PH);if(v[0]==="c")delete S.colr[+v.slice(1)];save();CP.dirtyFn();b.innerHTML="<span>🗑️</span>"+t("clear")}
   else if(a==="recexp"){recExport()}
   else if(a==="recimp"){const inp=document.getElementById("recfile");if(inp)inp.click()}
-  else if(a==="resetgame"){if(!TIERS[v]||!arm("g"+v,b))return;S.g[v]={};delete S.dest[v];save();if(view==="panel")renderPanel(t("gdone"));else renderMap(v)}
+  else if(a==="resetgame"){if(!TIERS[v]||!arm("g"+v,b))return;S.g[gk(v)]={};delete S.dest[gk(v)];save();if(view==="panel")renderPanel(t("gdone"));else renderMap(v)}
   else if(a==="tdemo"){demoPath()}
   else if(a==="clr"){if(TR&&G&&!G.lock){TR.c1.getContext("2d").clearRect(0,0,400,400);TR.warned=false;const n=document.getElementById("note");if(n)n.textContent=""}}
   else if(a==="opt"){if(!G||G.lock||b.classList.contains("bad"))return;const o=G.item.opts[+b.dataset.i];if(o.v===G.item.ans){b.classList.add("good");good(b)}else bad(b)}
@@ -1239,4 +1257,4 @@ try{document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" sty
 migrate();save();
 recInit();pdbInit();loadClips(S.lang);loadClips("en");
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
-renderStart();
+if(S.seen)renderHome();else renderStart();
