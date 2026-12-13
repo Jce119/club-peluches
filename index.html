@@ -273,7 +273,7 @@ const FRUIT=["🍎","🍓","🍊","🌸","⭐","🐞","🧁","🎈"];
 const STICK=["🌈","🦄","🚀","🎠","🍦","🧁","🎨","🪁","🐬","🦊","🐼","🐧","🦉","🐢","🐞","🌻","🍉","🍪","🎸","🥁","⛄","🏰","🎡","🧸","👑","🪐","🌵","🐙","🦕","🎂"];
 const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["trace","spell"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","colnum"]}};
 const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",listen:"♪",colnum:"red 7"};
-const MAXL={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:4,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,colnum:4};
+const MAXL={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:3,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,colnum:4};
 const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,listen:15,colnum:15};
 const lenOf=id=>Math.max(5,Math.round(LEN[id]*S.per/20));
 const CHARS=["girlP","duoP","dogP","catP","bunnyP","bearP","girlL","duoL","dogL","catL","bunnyL","bearL"];
@@ -619,7 +619,7 @@ function renderPanel(){
 /* ---------- generadores de ejercicios ---------- */
 function objs(n,e,o){o=o||{};let h='<div class="objs '+(o.sm||n>10?"sm":"")+'">';for(let i=0;i<n;i++){if(i%5===0)h+=(i?"</div>":"")+'<div class="r5">';const x=o.cross&&i>=n-o.cross;h+=`<span class="ob ${x?"x":""}">${e}<i>${i+1+(o.from||0)}</i></span>`}return h+(n?"</div>":"")+"</div>"}
 function frame(T10,n){let h='<div class="frame">',k=0;for(let i=0;i<T10;i++){if(i%5===0)h+=(i?"</div>":"")+'<div class="r5">';h+=i<n?'<span class="cell on"></span>':`<span class="cell"><i>${++k}</i></span>`}return h+"</div></div>"}
-function numOpts(ans,k,min){const s=new Set([ans]);for(const d of shuffle([-1,1,-2,2,3,-3,4,5])){if(s.size>=k)break;if(ans+d>=(min||0))s.add(ans+d)}return [...s].sort((a,b)=>a-b).map(v=>({h:String(v),v}))}
+function numOpts(ans,k,min,max){const s=new Set([ans]);for(const d of shuffle([-1,1,-2,2,3,-3,4,5,-4,-5])){if(s.size>=k)break;const v=ans+d;if(v>=(min||0)&&(max==null||v<=max))s.add(v)}return [...s].sort((a,b)=>a-b).map(v=>({h:String(v),v}))}
 const stepOpts=(ans,st,min)=>numOpts(ans/st,4,min||0).map(o=>({h:String(o.v*st),v:o.v*st}));
 const Q=k=>({text:t(k),say:[[t(k),S.lang]]});
 const eq=s=>`<div class="eq" style="flex-basis:100%;text-align:center">${s}</div>`;
@@ -656,7 +656,7 @@ add(l){
     case 16:{const s=R(11,18);a=R(Math.max(2,s-9),Math.min(9,s-2));b=s-a;break}
     case 17:{const o=R(0,7);a=R(1,8)*10+o;b=R(1,9-o);break}
     case 18:{const d=R(1,8);a=d*10;b=R(1,9-d)*10;break}
-    case 19:{const o=R(2,9);a=R(1,8)*10+o;b=R(10-o,9);break}
+    case 19:{const u=R(1,8),v=R(1,9-u),d=R(1,7),e=R(1,8-d);a=d*10+u;b=e*10+v;break}
     default:{const d=R(1,8);a=d*10+R(1,9);b=R(1,9-d)*10}
   }
   const big=a+b>10;
@@ -679,7 +679,7 @@ sub(l){
     case 13:a=R(11,18);b=R(a-9,9);break;
     case 14:{const o=R(2,9);a=R(2,8)*10+o;b=R(1,o);break}
     case 15:{const d=R(2,9);a=d*10;b=R(1,d-1)*10;break}
-    default:{const o=R(0,7);a=R(2,9)*10+o;b=R(o+1,9)}
+    default:{const u=R(2,9),v=R(1,u),d=R(3,9),e=R(1,d-1);a=d*10+u;b=e*10+v}
   }
   return{...Q(ob?"q_sub":"q_calc"),key:"s"+a+"-"+b,vis:(ob?objs(a,pick(FRUIT),{cross:b}):"")+eq(`${a} − ${b} = ?`),opts:numOpts(a-b,l<=2?3:4,0),ans:a-b,hint:ob}},
 cmp(l){
@@ -696,23 +696,22 @@ pat(l){
   const len=unit.length<=2?6:unit.length===3?7:9,seq=Array.from({length:len+1},(_,i)=>unit[i%unit.length]),set=[...new Set(unit)];if(set.length<3)set.push(sh[3]);
   return{...Q("q_pat"),key:"pt"+seq.join(""),vis:`<div class="pt">${seq.slice(0,len).map(e=>`<span>${e}</span>`).join("")}<span class="qm">?</span></div>`,opts:shuffle(set).map(e=>({h:e,v:e,c:"pic2"})),ans:seq[len]}},
 line(l){
-  const [mx,st,lab]=[[10,1,1],[20,1,1],[20,1,5],[100,10,50],[100,5,10]][l-1];let n;do{n=st*R(1,mx/st-1)}while(l>=3&&n%lab===0);
+  const [mx,lab]=[[10,1],[10,5],[20,2],[20,5],[20,10]][l-1];let n;do{n=R(1,mx-1)}while(l>1&&n%lab===0);
   const x=v=>30+v/mx*540;let s=`<svg class="nl" viewBox="0 0 600 132" role="img" aria-label="0 – ${mx}"><line x1="30" y1="80" x2="570" y2="80" stroke="#2B2350" stroke-width="4" stroke-linecap="round"/>`;
-  for(let v=0;v<=mx;v+=st){const big=v%lab===0;s+=`<line x1="${x(v)}" y1="${big?66:72}" x2="${x(v)}" y2="${big?94:88}" stroke="#2B2350" stroke-width="${big?4:2.5}"/>`;if(big&&v!==n)s+=`<text x="${x(v)}" y="120" text-anchor="middle" font-size="${mx===20&&lab===1?17:22}" font-weight="700" fill="#2B2350">${v}</text>`}
+  for(let v=0;v<=mx;v++){const big=v%lab===0;s+=`<line x1="${x(v)}" y1="${big?66:72}" x2="${x(v)}" y2="${big?94:88}" stroke="#2B2350" stroke-width="${big?4:2.500}"/>`;if(big&&v!==n)s+=`<text x="${x(v)}" y="120" text-anchor="middle" font-size="${mx===20&&lab<5?19:24}" font-weight="700" fill="#2B2350">${v}</text>`}
   s+=`<text x="${x(n)}" y="60" text-anchor="middle" font-size="42">🐸</text><text x="${x(n)}" y="124" text-anchor="middle" font-size="28" font-weight="700" fill="#FF6B8B">?</text></svg>`;
-  return{...Q("q_line"),key:"nl"+mx+"_"+n,vis:s,opts:l<4?numOpts(n,4,0):stepOpts(n,st,1),ans:n}},
+  return{...Q("q_line"),key:"nl"+mx+"_"+n,vis:s,opts:numOpts(n,l===1?3:4,0,mx),ans:n}},
 money(l){
   let ps=[];
   if(l===1)ps=Array(R(1,5)).fill(100);
-  else if(l===2){let tot=0;const k=R(2,5);for(let i=0;i<k;i++){const c=pick([100,200]);if(tot+c<=1000){ps.push(c);tot+=c}}}
-  else if(l===3){ps=Array(R(1,2)).fill(500);const k=R(1,3);for(let i=0;i<k;i++)ps.push(pick([100,200]))}
-  else if(l===4){let tot=0;const k=R(2,4);for(let i=0;i<k;i++){const c=pick([10,20,50]);if(tot+c<=100){ps.push(c);tot+=c}}}
-  else{ps=[pick([1000,2000])];const k=R(1,3);for(let i=0;i<k;i++)ps.push(pick([500,1000,100,200]))}
-  ps.sort((a,b)=>b-a);const cents=l===4,tot=ps.reduce((a,b)=>a+b,0)/(cents?1:100),u=cents?" cts":" €";
-  const o=cents?stepOpts(tot,10,1):numOpts(tot,l===1?3:4,1);
-  return{...Q("q_money"),key:"mo"+ps.join("_"),vis:`<div class="coins">${ps.map(c=>`<span class="coin ${COINS[c][1]}">${COINS[c][0]}</span>`).join("")}</div>`,opts:o.map(x=>({h:x.v+u,v:x.v,c:"wopt"})),ans:tot}},
+  else if(l===2)ps=Array(R(4,10)).fill(100);
+  else if(l===3){let tot=0;const k=R(2,5);for(let i=0;i<k;i++){const c=pick([100,200]);if(tot+c<=1000){ps.push(c);tot+=c}}}
+  else if(l===4){ps=[500];const k=R(1,3);for(let i=0;i<k;i++)ps.push(pick([100,200]))}
+  else{ps=[1000];let tot=1000;const k=R(1,3);for(let i=0;i<k;i++){const c=pick([500,100,200]);if(tot+c<=2000){ps.push(c);tot+=c}}}
+  ps.sort((a,b)=>b-a);const tot=ps.reduce((a,b)=>a+b,0)/100;
+  return{...Q("q_money"),key:"mo"+ps.join("_"),vis:`<div class="coins">${ps.map(c=>`<span class="coin ${COINS[c][1]}">${COINS[c][0]}</span>`).join("")}</div>`,opts:numOpts(tot,l===1?3:4,1).map(x=>({h:x.v+" €",v:x.v,c:"wopt"})),ans:tot}},
 clock(l){
-  const h=R(1,12),m=l===1?0:l===2?30:l===3?pick([0,30]):pick([15,45,15,45,30,0]),f=(a,b)=>a+":"+String(b).padStart(2,"0"),nx=k=>((h-1+k)%12)+1;
+  const h=R(1,12),m=l===1?0:l===2?30:pick([0,30]),f=(a,b)=>a+":"+String(b).padStart(2,"0"),nx=k=>((h-1+k)%12)+1;
   const ha=(h%12+m/60)*30,ma=m*6,pt=(ang,r)=>[(100+Math.sin(ang*Math.PI/180)*r).toFixed(1),(100-Math.cos(ang*Math.PI/180)*r).toFixed(1)];
   let s=`<svg class="ck" viewBox="0 0 200 200" role="img" aria-label="${f(h,m)}"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#7A5CFA" stroke-width="8"/>`;
   for(let i=1;i<=12;i++){const p=pt(i*30,72);s+=`<text x="${p[0]}" y="${+p[1]+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#2B2350">${i}</text>`}
