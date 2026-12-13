@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Club de los peluches</title>
-<meta name="claude:search" content="Juego educativo para niños de unos 6 años en catalán, castellano e inglés. El niño elige un peluche (oso, perro, gato, conejo, muñeca o uno hecho a su imagen) y juega a minijuegos de números, lectura, escritura e inglés con voz, niveles que se adaptan con estrellas, confeti y un álbum de pegatinas. Aspecto de fieltro con costuras, colores vivos y botones grandes. Kids learning game, math, reading, tracing letters.">
+<meta name="claude:search" content="Juego educativo para niños de unos 6 años en catalán, castellano e inglés. El niño elige un peluche (oso, perro, gato, conejo, muñeca o uno hecho a su imagen) y juega a minijuegos de números, lectura, escritura e inglés con voz, niveles que se adaptan con un circuito de niveles, estrellas, ropa para vestir al peluche y un álbum de pegatinas. Aspecto de fieltro con costuras, colores vivos y botones grandes. Kids learning game, math, reading, tracing letters.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -121,6 +121,46 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 .lvt{font-size:17px;background:rgba(255,255,255,.28);border-radius:999px;padding:3px 12px}
 .accb{width:72px;height:88px;border-radius:16px;background:#fff;border:3px solid rgba(43,35,80,.2);padding:2px;display:inline-grid;place-items:center;font-family:var(--disp);font-size:16px}
 .accb svg{width:100%;height:100%}.accb.on{border-color:var(--ink);box-shadow:0 0 0 4px var(--sun)}.accb.lock{border-style:dashed;opacity:.65}
+.pl{min-width:96px}.pnote{font-size:15px;opacity:.75}
+textarea{font:13px/1.3 ui-monospace,monospace;width:100%;border-radius:12px;border:3px solid rgba(43,35,80,.25);padding:8px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.mapbox{padding:18px 10px 30px}
+.map{position:relative;margin:0 auto;width:min(100%,520px)}
+.map .pth{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;font-family:var(--disp);font-size:32px;font-weight:700;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(43,35,80,.22);border:5px solid #fff}
+.node.lock{background:#C9CCDB;box-shadow:0 6px 0 #a9adc2}
+.node.cur{animation:pulse 1.4s infinite}
+.node.bad{animation:shake .4s}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.ns{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;font-size:20px;white-space:nowrap;letter-spacing:2px;line-height:1}
+.ns i{font-style:normal;color:#C9CCDB}.ns i.f{color:#F5A700}
+.mapch{position:absolute;width:94px;pointer-events:none}.mapch svg{width:100%;height:auto}
+.ward{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:16px;align-items:start}
+@media (max-width:680px){.ward{grid-template-columns:1fr}.bigpl svg{max-width:200px}}
+.bigpl{padding:18px;display:grid;place-items:center;position:sticky;top:8px}.bigpl svg{width:100%;height:auto}
+.wlist{padding:18px;display:flex;flex-direction:column;gap:8px}.wlist b{font-family:var(--disp)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;margin-bottom:8px}
+.item{aspect-ratio:1/1.15;border-radius:18px;background:#F6F4FF;border:3px solid rgba(43,35,80,.16);padding:2px;display:grid;place-items:center}
+.item svg{width:100%;height:100%}.item.on{border-color:var(--ink);box-shadow:0 0 0 4px var(--sun);background:#FFF7DB}
+.item.lock{border-style:dashed;font-size:30px;opacity:.55;background:none}
+.stars3{display:flex;gap:6px}.stars3 span{font-size:72px;line-height:1;color:#D7D9E6}.stars3 span.f{color:#F5A700;animation:pop .45s backwards}
+.stkb{font-size:26px;padding:4px 14px}
+.pt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:clamp(30px,6.5vw,50px);align-items:center}
+.pt .qm{width:1.3em;height:1.3em;border-radius:12px;border:3px dashed rgba(43,35,80,.4);display:grid;place-items:center;font-family:var(--disp);color:var(--pink)}
+.nl{width:min(100%,640px);height:auto;font-family:var(--body)}
+.ck{width:min(62vw,230px);height:auto;font-family:var(--body)}
+.coins{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.coin{display:grid;place-items:center;border-radius:50%;font-family:var(--disp);font-weight:700;color:#5A4500;border:5px solid #C99A1E;background:radial-gradient(circle at 35% 30%,#FFE680,#F1C232);width:70px;height:70px;font-size:20px;box-shadow:0 4px 0 rgba(43,35,80,.15)}
+.coin.e1{background:radial-gradient(circle,#F1C232 0 52%,#D9DCE3 54%);border-color:#A9ADC2;width:80px;height:80px}
+.coin.e2{background:radial-gradient(circle,#D9DCE3 0 52%,#F1C232 54%);border-color:#C99A1E;width:90px;height:90px;font-size:22px}
+.coin.c10{width:60px;height:60px}.coin.c50{width:78px;height:78px}
+.coin.b5,.coin.b10,.coin.b20{border-radius:10px;width:128px;height:70px;font-size:24px;color:#fff}
+.coin.b5{background:#7C9A8E;border-color:#5E7A6E}.coin.b10{background:#D8636B;border-color:#B4474F}.coin.b20{background:#4F86D9;border-color:#3567B4}
+.hero .ic svg{width:30px;height:30px}
+.nl{width:min(680px,84vw);flex:none}
+.objs.sm .ob{font-size:clamp(22px,4.4vw,40px)}
+.ob{font-size:clamp(28px,6.5vw,62px)}.op,.eq{font-size:clamp(30px,6vw,62px)}
+.opt{min-width:clamp(84px,11vw,116px);min-height:clamp(84px,11vw,116px)}
+.stage{gap:clamp(16px,3vh,30px)}
 </style>
 </head>
 <body>
@@ -128,71 +168,94 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <div id="app"><div class="st hero"><h1>Club de los peluches</h1></div></div>
 <script>
 "use strict";
-/* ---------- datos ---------- */
+/* ---------- textos (los que empiezan por q_ y los de VOZ tambien se locutan) ---------- */
 const T={
-level:{es:"Nivel",ca:"Nivell",en:"Level"},lvlup:{es:"¡Subes al nivel {n}!",ca:"Puges al nivell {n}!",en:"You are now level {n}!"},combo:{es:"¡{n} seguidas!",ca:"{n} seguides!",en:"{n} in a row!"},
-bravo:{es:"¡Ronda terminada!",ca:"Ronda acabada!",en:"Round finished!"},newacc:{es:"¡Nuevo adorno para tu peluche!",ca:"Nou guarniment per al teu peluix!",en:"A new accessory for your plushie!"},
-q_series:{es:"¿Qué número falta?",ca:"Quin nombre falta?",en:"Which number is missing?"},q_max:{es:"Toca el número más grande",ca:"Toca el nombre més gran",en:"Tap the biggest number"},q_min:{es:"Toca el número más pequeño",ca:"Toca el nombre més petit",en:"Tap the smallest number"},
-q_last:{es:"¿Con qué letra acaba {w}?",ca:"Amb quina lletra acaba {w}?",en:"What letter does {w} end with?"},q_pick:{es:"¿Qué palabra es? Tócala",ca:"Quina paraula és? Toca-la",en:"Which word is it? Tap it"},
-q_en:{es:"¿Cómo se dice en inglés? Toca la palabra",ca:"Com es diu en anglès? Toca la paraula",en:"What is it called? Tap the word"},q_traceW:{es:"Repasa la palabra con el dedo",ca:"Ressegueix la paraula amb el dit",en:"Trace the word with your finger"},
-p_snd:{es:"Sonido",ca:"So",en:"Sound"},
 pick:{es:"Elige tu peluche",ca:"Tria el teu peluix",en:"Choose your plushie"},
 play:{es:"¡A jugar!",ca:"A jugar!",en:"Let's play!"},
 bear:{es:"Oso",ca:"Os",en:"Bear"},dog:{es:"Perro",ca:"Gos",en:"Dog"},cat:{es:"Gato",ca:"Gat",en:"Cat"},bunny:{es:"Conejo",ca:"Conill",en:"Bunny"},doll:{es:"Muñeca",ca:"Nina",en:"Doll"},me:{es:"Yo",ca:"Jo",en:"Me"},
 skin:{es:"Piel",ca:"Pell",en:"Skin"},hair:{es:"Pelo",ca:"Cabell",en:"Hair"},style:{es:"Peinado",ca:"Pentinat",en:"Hairstyle"},dress:{es:"Vestido",ca:"Vestit",en:"Dress"},
-math:{es:"Números",ca:"Nombres",en:"Numbers"},read:{es:"Leer",ca:"Llegir",en:"Reading"},write:{es:"Escribir",ca:"Escriure",en:"Writing"},eng:{es:"Inglés",ca:"Anglès",en:"English"},album:{es:"Pegatinas",ca:"Adhesius",en:"Stickers"},
-hello:{es:"¡Hola{n}! ¿A qué jugamos?",ca:"Hola{n}! A què juguem?",en:"Hello{n}! What shall we play?"},
+math:{es:"Números",ca:"Nombres",en:"Numbers"},read:{es:"Leer",ca:"Llegir",en:"Reading"},write:{es:"Escribir",ca:"Escriure",en:"Writing"},eng:{es:"Inglés",ca:"Anglès",en:"English"},
+album:{es:"Pegatinas",ca:"Adhesius",en:"Stickers"},ward:{es:"Armario",ca:"Armari",en:"Wardrobe"},
+s_head:{es:"Cabeza",ca:"Cap",en:"Head"},s_eyes:{es:"Gafas",ca:"Ulleres",en:"Glasses"},s_neck:{es:"Cuello",ca:"Coll",en:"Neck"},s_body:{es:"Ropa",ca:"Roba",en:"Clothes"},s_back:{es:"Espalda",ca:"Esquena",en:"Back"},s_hand:{es:"Mano",ca:"Mà",en:"Hand"},
+hello:{es:"¡Hola! ¿A qué jugamos hoy?",ca:"Hola! A què juguem avui?",en:"Hello! What shall we play today?"},hello_n:{es:"¡Hola, {n}! ¿A qué jugamos hoy?",ca:"Hola, {n}! A què juguem avui?",en:"Hello, {n}! What shall we play today?"},
 count:{es:"Contar",ca:"Comptar",en:"Count"},add:{es:"Sumar",ca:"Sumar",en:"Add"},sub:{es:"Restar",ca:"Restar",en:"Take away"},cmp:{es:"Más o menos",ca:"Més o menys",en:"More or fewer"},ten:{es:"Amigos del 10",ca:"Amics del 10",en:"Friends of 10"},
-first:{es:"Primera letra",ca:"Primera lletra",en:"First letter"},readw:{es:"Leo palabras",ca:"Llegeixo paraules",en:"I read words"},syl:{es:"Sílabas",ca:"Síl·labes",en:"Word pieces"},
+pat:{es:"Series",ca:"Sèries",en:"Patterns"},line:{es:"La rana",ca:"La granota",en:"Frog line"},money:{es:"Monedas",ca:"Monedes",en:"Money"},clock:{es:"El reloj",ca:"El rellotge",en:"The clock"},
+first:{es:"Letras",ca:"Lletres",en:"Letters"},readw:{es:"Leo palabras",ca:"Llegeixo paraules",en:"I read words"},syl:{es:"Sílabas",ca:"Síl·labes",en:"Word pieces"},
 trace:{es:"Repasar",ca:"Resseguir",en:"Trace"},spell:{es:"Escribo palabras",ca:"Escric paraules",en:"I write words"},
 listen:{es:"Escucha",ca:"Escolta",en:"Listen"},colnum:{es:"Colores y números",ca:"Colors i nombres",en:"Colours and numbers"},
 q_count:{es:"¿Cuántos hay?",ca:"Quants n'hi ha?",en:"How many are there?"},
+q_series:{es:"¿Qué número falta?",ca:"Quin nombre falta?",en:"Which number is missing?"},
 q_add:{es:"¿Cuántos hay en total?",ca:"Quants n'hi ha en total?",en:"How many altogether?"},
+q_calc:{es:"¿Cuánto es?",ca:"Quant fa?",en:"What is the answer?"},
 q_sub:{es:"¿Cuántos quedan?",ca:"Quants en queden?",en:"How many are left?"},
-q_more:{es:"Toca donde hay más",ca:"Toca on n'hi ha més",en:"Tap the one with more"},
-q_less:{es:"Toca donde hay menos",ca:"Toca on n'hi ha menys",en:"Tap the one with fewer"},
-q_ten:{es:"¿Cuántos faltan para llegar a {n}?",ca:"Quants en falten per arribar a {n}?",en:"How many more to make {n}?"},
-q_first:{es:"¿Con qué letra empieza {w}?",ca:"Amb quina lletra comença {w}?",en:"What letter does {w} start with?"},
-q_read:{es:"Lee la palabra y toca el dibujo",ca:"Llegeix la paraula i toca el dibuix",en:"Read the word and tap the picture"},
-q_syl:{es:"Ordena los trozos para formar {w}",ca:"Ordena els trossos per formar {w}",en:"Put the letters in order to make {w}"},
-q_spell:{es:"Escribe {w} con las letras",ca:"Escriu {w} amb les lletres",en:"Spell {w} with the letters"},
-q_trace:{es:"Repasa la letra con el dedo",ca:"Ressegueix la lletra amb el dit",en:"Trace the letter with your finger"},
-q_traceN:{es:"Repasa el número con el dedo",ca:"Ressegueix el nombre amb el dit",en:"Trace the number with your finger"},
-q_listen:{es:"Escucha y toca el dibujo",ca:"Escolta i toca el dibuix",en:"Listen and tap the picture"},
-q_listen2:{es:"Escucha y toca",ca:"Escolta i toca",en:"Listen and tap"},
-retry:{es:"Casi. Prueba otra vez.",ca:"Gairebé. Torna-ho a provar.",en:"Almost. Try again."},
-hintc:{es:"Vamos a contar juntos.",ca:"Comptem plegats.",en:"Let's count together."},
-inside:{es:"Intenta no salirte.",ca:"Intenta no sortir-ne.",en:"Try to stay inside."},
+q_more:{es:"¿Dónde hay más?",ca:"On n'hi ha més?",en:"Which has more?"},
+q_less:{es:"¿Dónde hay menos?",ca:"On n'hi ha menys?",en:"Which has fewer?"},
+q_max:{es:"¿Cuál es el número más grande?",ca:"Quin és el nombre més gran?",en:"Which is the biggest number?"},
+q_min:{es:"¿Cuál es el número más pequeño?",ca:"Quin és el nombre més petit?",en:"Which is the smallest number?"},
+q_ten5:{es:"¿Cuántos faltan para llegar a 5?",ca:"Quants en falten per arribar a 5?",en:"How many more to make 5?"},
+q_ten10:{es:"¿Cuántos faltan para llegar a 10?",ca:"Quants en falten per arribar a 10?",en:"How many more to make 10?"},
+q_ten20:{es:"¿Cuántos faltan para llegar a 20?",ca:"Quants en falten per arribar a 20?",en:"How many more to make 20?"},
+q_ten100:{es:"¿Cuántos faltan para llegar a 100?",ca:"Quants en falten per arribar a 100?",en:"How many more to make 100?"},
+q_pat:{es:"¿Qué viene ahora?",ca:"Què ve ara?",en:"What comes next?"},
+q_line:{es:"¿En qué número está la rana?",ca:"A quin nombre és la granota?",en:"What number is the frog on?"},
+q_money:{es:"¿Cuánto dinero hay?",ca:"Quants diners hi ha?",en:"How much money is there?"},
+q_clock:{es:"¿Qué hora es?",ca:"Quina hora és?",en:"What time is it?"},
+q_first:{es:"¿Con qué letra empieza?",ca:"Amb quina lletra comença?",en:"What letter does it start with?"},
+q_last:{es:"¿Con qué letra acaba?",ca:"Amb quina lletra acaba?",en:"What letter does it end with?"},
+q_read:{es:"Lee la palabra y toca el dibujo.",ca:"Llegeix la paraula i toca el dibuix.",en:"Read the word and tap the picture."},
+q_pick:{es:"¿Qué palabra es?",ca:"Quina paraula és?",en:"Which word is it?"},
+q_syl:{es:"Ordena los trozos para formar la palabra.",ca:"Ordena els trossos per formar la paraula.",en:"Put the letters in order to make the word."},
+q_spell:{es:"Escribe la palabra.",ca:"Escriu la paraula.",en:"Spell the word."},
+q_trace:{es:"Repasa la letra con el dedo.",ca:"Ressegueix la lletra amb el dit.",en:"Trace the letter with your finger."},
+q_traceN:{es:"Repasa el número con el dedo.",ca:"Ressegueix el nombre amb el dit.",en:"Trace the number with your finger."},
+q_traceW:{es:"Repasa la palabra con el dedo.",ca:"Ressegueix la paraula amb el dit.",en:"Trace the word with your finger."},
+q_listen:{es:"Escucha y toca el dibujo.",ca:"Escolta i toca el dibuix.",en:"Listen and tap the picture."},
+q_listen2:{es:"Escucha y toca.",ca:"Escolta i toca.",en:"Listen and tap."},
+q_en:{es:"¿Cómo se dice en inglés?",ca:"Com es diu en anglès?",en:"What is it called in English?"},
+oops:{es:"¡Uy! Prueba otra.",ca:"Ui! Prova'n una altra.",en:"Oops! Try another one."},
+hintc:{es:"Vamos a contarlos.",ca:"Comptem-los.",en:"Let's count them."},
+inside:{es:"Intenta no salirte.",ca:"Intenta no sortir-te'n.",en:"Try to stay inside."},
 more:{es:"Sigue, falta un poquito.",ca:"Continua, falta una miqueta.",en:"Keep going, a little more."},
-clear:{es:"Borrar",ca:"Esborrar",en:"Clear"},
-done:{es:"¡Has terminado! Ganas una pegatina.",ca:"Has acabat! Guanyes un adhesiu.",en:"You finished! You win a sticker."},
-again:{es:"Otra vez",ca:"Una altra vegada",en:"Again"},home:{es:"Inicio",ca:"Inici",en:"Home"},close:{es:"Cerrar",ca:"Tancar",en:"Close"},
+lvl_pass:{es:"¡Nivel superado!",ca:"Nivell superat!",en:"Level complete!"},
+gift:{es:"¡Tienes un regalo para tu peluche!",ca:"Tens un regal per al teu peluix!",en:"You have a present for your plushie!"},
+lvl_fail:{es:"¡Casi lo tienes! Vamos a practicar un poco más.",ca:"Gairebé ho tens! Practiquem una mica més.",en:"You are nearly there! Let's practise a little more."},
+rest:{es:"¡Has trabajado muy bien! Ahora toca descansar.",ca:"Has treballat molt bé! Ara toca descansar.",en:"You worked really well! Time for a break."},
+level:{es:"Nivel",ca:"Nivell",en:"Level"},combo:{es:"¡{n} seguidas!",ca:"{n} seguides!",en:"{n} in a row!"},
+next:{es:"Siguiente nivel",ca:"Nivell següent",en:"Next level"},again:{es:"Repetir",ca:"Repetir",en:"Play again"},tomap:{es:"Mapa",ca:"Mapa",en:"Map"},
+clear:{es:"Borrar",ca:"Esborrar",en:"Clear"},home:{es:"Inicio",ca:"Inici",en:"Home"},close:{es:"Cerrar",ca:"Tancar",en:"Close"},
 hold:{es:"Mantén pulsado el engranaje para abrir la zona de familia",ca:"Mantén premut l'engranatge per obrir la zona de família",en:"Press and hold the gear to open the family area"},
-p_title:{es:"Zona de familia",ca:"Zona de família",en:"Family area"},p_lang:{es:"Idioma",ca:"Idioma",en:"Language"},p_case:{es:"Letras",ca:"Lletres",en:"Letters"},p_voice:{es:"Voz",ca:"Veu",en:"Voice"},p_name:{es:"Nombre",ca:"Nom",en:"Name"},
-p_prog:{es:"Progreso",ca:"Progrés",en:"Progress"},p_lvl:{es:"Nivel",ca:"Nivell",en:"Level"},p_rounds:{es:"Rondas",ca:"Rondes",en:"Rounds"},p_first:{es:"A la primera",ca:"A la primera",en:"First try"},
+p_title:{es:"Zona de familia",ca:"Zona de família",en:"Family area"},p_lang:{es:"Idioma",ca:"Idioma",en:"Language"},p_case:{es:"Letras",ca:"Lletres",en:"Letters"},p_voice:{es:"Voz",ca:"Veu",en:"Voice"},p_snd:{es:"Sonido",ca:"So",en:"Sound"},p_name:{es:"Nombre",ca:"Nom",en:"Name"},
+p_limit:{es:"Descanso",ca:"Descans",en:"Break"},p_unlock:{es:"Niveles",ca:"Nivells",en:"Levels"},p_un0:{es:"Por orden",ca:"Per ordre",en:"In order"},p_un1:{es:"Todos abiertos",ca:"Tots oberts",en:"All open"},
+p_prog:{es:"Progreso",ca:"Progrés",en:"Progress"},p_lvl:{es:"Niveles",ca:"Nivells",en:"Levels"},p_first:{es:"A la primera",ca:"A la primera",en:"First try"},
+p_bk:{es:"Copia de seguridad",ca:"Còpia de seguretat",en:"Backup"},p_exp:{es:"Mostrar código",ca:"Mostrar codi",en:"Show code"},p_imp:{es:"Cargar código",ca:"Carregar codi",en:"Load code"},p_bad:{es:"Código no válido",ca:"Codi no vàlid",en:"Invalid code"},
+p_bkh:{es:"Para pasar el progreso a otro dispositivo: muestra el código aquí, cópialo y cárgalo allí.",ca:"Per passar el progrés a un altre dispositiu: mostra el codi aquí, copia'l i carrega'l allà.",en:"To move progress to another device: show the code here, copy it and load it there."},
 p_reset:{es:"Borrar progreso",ca:"Esborrar progrés",en:"Erase progress"},p_sure:{es:"¿Seguro? Toca otra vez",ca:"Segur? Toca una altra vegada",en:"Sure? Tap again"},
-p_novoice:{es:"Este dispositivo no tiene voz instalada para este idioma. Se añade en Ajustes > Accesibilidad > Contenido leído > Voces.",ca:"Aquest dispositiu no té veu instal·lada per a aquest idioma. S'afegeix a Configuració > Accessibilitat > Contingut llegit > Veus.",en:"This device has no voice installed for this language. Add one in Settings > Accessibility > Spoken Content > Voices."},
 p_local:{es:"El progreso se guarda solo en este dispositivo.",ca:"El progrés es desa només en aquest dispositiu.",en:"Progress is saved on this device only."}
 };
-const PRAISE={es:["¡Muy bien!","¡Lo has pensado genial!","¡Eso es!","¡Qué bien lo haces!"],ca:["Molt bé!","Ho has pensat molt bé!","Això mateix!","Que bé que ho fas!"],en:["Well done!","Great thinking!","That's it!","You're doing great!"]};
+const VOZ=["hello","bear","dog","cat","bunny","doll","me","math","read","write","eng","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest"];
+const PRAISE={es:["¡Muy bien!","¡Genial!","¡Bravo!","¡Eso es!","¡Perfecto!","¡Qué bien!","¡Fantástico!"],ca:["Molt bé!","Genial!","Bravo!","Això mateix!","Perfecte!","Que bé!","Fantàstic!"],en:["Well done!","Great!","Bravo!","That's it!","Perfect!","Lovely!","Fantastic!"]};
 const W=[["🌞","sol","sol","sun"],["🌙","lu-na","llu-na","moon"],["🏠","ca-sa","ca-sa","house"],["🐱","ga-to","gat","cat"],["🐶","pe-rro","gos","dog"],["🐻","o-so","os","bear"],["🐟","pez","peix","fish"],["🦆","pa-to","à-nec","duck"],["🍎","man-za-na","po-ma","apple"],["🍌","plá-ta-no","plà-tan","banana"],["🥛","le-che","llet","milk"],["🍞","pan","pa","bread"],["🌳","ár-bol","ar-bre","tree"],["🌸","flor","flor","flower"],["⭐","es-tre-lla","es-tre-lla","star"],["🚗","co-che","cot-xe","car"],["🚂","tren","tren","train"],["⚽","pe-lo-ta","pi-lo-ta","ball"],["📕","li-bro","lli-bre","book"],["🪑","si-lla","ca-di-ra","chair"],["🛏️","ca-ma","llit","bed"],["👟","za-pa-to","sa-ba-ta","shoe"],["🐮","va-ca","va-ca","cow"],["🐴","ca-ba-llo","ca-vall","horse"],["🐭","ra-tón","ra-to-lí","mouse"],["🐸","ra-na","gra-no-ta","frog"],["🦋","ma-ri-po-sa","pa-pa-llo-na","butterfly"],["🐝","a-be-ja","a-be-lla","bee"],["☂️","pa-ra-guas","pa-rai-gua","umbrella"],["🎈","glo-bo","glo-bus","balloon"],["🍓","fre-sa","ma-dui-xa","strawberry"],["🧀","que-so","for-mat-ge","cheese"],["🥚","hue-vo","ou","egg"],["✋","ma-no","mà","hand"],["👁️","o-jo","ull","eye"],["🦷","dien-te","dent","tooth"],["🔑","lla-ve","clau","key"],["🚪","puer-ta","por-ta","door"],["🕐","re-loj","re-llot-ge","clock"],["🎁","re-ga-lo","re-gal","present"],["🐘","e-le-fan-te","e-le-fant","elephant"],["🦁","le-ón","lle-ó","lion"],["🐵","mo-no","mi-co","monkey"],["🍐","pe-ra","pe-ra","pear"],["🍇","u-va","ra-ïm","grapes"],["🚲","bi-ci","bi-ci","bike"],["⛵","bar-co","vai-xell","boat"],["✈️","a-vión","a-vi-ó","plane"],["🌧️","llu-via","plu-ja","rain"]].map(a=>({e:a[0],es:a[1],ca:a[2],en:a[3]}));
 const COL=[["red","#E5484D"],["blue","#3B82F6"],["green","#30A46C"],["yellow","#FFD23F"],["orange","#F76B15"],["pink","#FF7EB6"],["purple","#8E4EC6"],["black","#1F1F1F"],["white","#FFFFFF"],["brown","#8B5E3C"]];
 const FRUIT=["🍎","🍓","🍊","🌸","⭐","🐞","🧁","🎈"];
 const STICK=["🌈","🦄","🚀","🎠","🍦","🧁","🎨","🪁","🐬","🦊","🐼","🐧","🦉","🐢","🐞","🌻","🍉","🍪","🎸","🥁","⛄","🏰","🎡","🧸","👑","🪐","🌵","🐙","🦕","🎂"];
-const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["trace","spell"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","colnum"]}};
-const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"10",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",listen:"♪",colnum:"red 7"};
-const MAXL={count:7,add:8,sub:7,cmp:5,ten:6,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,colnum:4};
-const ACC_AT=[0,15,40,80,150];
-const SKIN=["#FFE0C9","#F3C7A0","#C98F62","#8A5A3C"],HAIR=["#F4D06F","#B5651D","#5B3A29","#1F1B24","#E4572E"],DRESS=["#FF6B8B","#7A5CFA","#17A398","#F59F00","#3B82F6"];
+const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["trace","spell"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","colnum"]}};
+const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"10",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",listen:"♪",colnum:"red 7"};
+const MAXL={count:8,add:12,sub:10,cmp:5,ten:6,pat:5,line:5,money:5,clock:4,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,colnum:4};
+const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,listen:15,colnum:15};
 const CHARS=["bear","dog","cat","bunny","doll","me"];
 
 /* ---------- estado ---------- */
 const KEY="clubpeluches.v1";
-const DEF=()=>({lang:"es",up:true,voice:true,snd:true,stars:0,name:"",ch:{type:"bear",skin:0,hair:2,style:1,dress:1,acc:0},g:{},st:[]});
+const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,ch:{type:"bear",skin:0,hair:2,style:1,dress:1},wear:{},own:[],g:{},st:[]});
+function norm(r){const s=Object.assign(DEF(),r);s.ch=Object.assign(DEF().ch,r.ch||{});if(!Array.isArray(s.st))s.st=[];if(!Array.isArray(s.own))s.own=[];if(!s.wear||typeof s.wear!=="object")s.wear={};if(!s.g||typeof s.g!=="object")s.g={};
+  const old=[null,"bow","party","flower","crown"][s.ch.acc|0];if(old){if(!s.own.includes(old))s.own.push(old);if(!s.wear.head)s.wear.head=old}delete s.ch.acc;
+  if(!["es","ca","en"].includes(s.lang))s.lang="es";return s}
 let S=DEF();
-try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object"){S=Object.assign(DEF(),r);S.ch=Object.assign(DEF().ch,r.ch||{});if(!Array.isArray(S.st))S.st=[];if(!S.g||typeof S.g!=="object")S.g={};S.stars=+S.stars||0;}}catch(e){}
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=norm(r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const gs=id=>S.g[id]||(S.g[id]={lvl:1,rounds:0,ok:0,tot:0});
+const gs=id=>{const g=S.g[id]||(S.g[id]={});if(!Array.isArray(g.done))g.done=[];g.ok=+g.ok||0;g.tot=+g.tot||0;return g};
+const gStars=id=>gs(id).done.reduce((a,b)=>a+(b||0),0),gDone=id=>gs(id).done.filter(x=>x>0).length;
+const totalStars=()=>Object.keys(MAXL).reduce((a,id)=>a+gStars(id),0);
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=(k,v)=>{let s=T[k][S.lang];if(v)for(const a in v)s=s.replace("{"+a+"}",v[a]);return s};
@@ -203,38 +266,60 @@ const cs=s=>S.up?s.toUpperCase():s.toLowerCase();
 const txt=(w,l)=>w[l||S.lang].replace(/-/g,"");
 const parts=(w,l)=>l==="en"?[...w.en]:w[l].split("-");
 const base=ch=>ch.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));if(l==="en"){for(let n=1;n<=99;n++)add(n);COL.forEach(c=>add(c[0]))}}return out}
 
-/* ---------- voz ---------- */
-let voices=[];
-const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
-if("speechSynthesis" in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
-const CODE={es:"es-ES",ca:"ca-ES",en:"en-GB"};
-const voiceFor=l=>voices.find(v=>v.lang.replace("_","-")===CODE[l])||voices.find(v=>v.lang.toLowerCase().startsWith(l));
-function say(list){
-  if(!S.voice||!("speechSynthesis" in window)||!list)return;
-  try{speechSynthesis.cancel();setTimeout(()=>{try{list.forEach(([tx,l])=>{const u=new SpeechSynthesisUtterance(String(tx));u.lang=CODE[l];const v=voiceFor(l);if(v)u.voice=v;u.rate=.85;u.pitch=1.1;speechSynthesis.speak(u)})}catch(e){}},70)}catch(e){}
-}
-
-/* ---------- peluches (SVG) ---------- */
-function plush(c,cls){
-  const O=' stroke="#3B2A4A" stroke-opacity=".32" stroke-width="3" stroke-linejoin="round"';
-  const eyes=y=>[72,128].map(x=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="11.5" fill="#33254A"/><circle cx="${x+3.5}" cy="${y-4}" r="4.2" fill="#fff"/><circle cx="${x-3}" cy="${y+4.5}" r="2" fill="#fff" opacity=".85"/>`).join("");
+/* ---------- peluches y ropa (SVG) ---------- */
+const SKIN=["#FFE0C9","#F3C7A0","#C98F62","#8A5A3C"],HAIR=["#F4D06F","#B5651D","#5B3A29","#1F1B24","#E4572E"],DRESS=["#FF6B8B","#7A5CFA","#17A398","#F59F00","#3B82F6"];
+const O=' stroke="#3B2A4A" stroke-opacity=".32" stroke-width="3" stroke-linejoin="round"';
+const starP=(x,y,r)=>{let d="";for(let k=0;k<10;k++){const rr=k%2?r*.45:r,an=-Math.PI/2+k*Math.PI/5;d+=(k?"L":"M")+(x+Math.cos(an)*rr).toFixed(1)+" "+(y+Math.sin(an)*rr).toFixed(1)}return d+"Z"};
+const heartP=(x,y)=>`M${x} ${y+13}c-19-11-17-28-7.5-28 4.500 0 7.500 3.500 7.500 7.500 0-4 3-7.500 7.500-7.500 9.500 0 11.500 17-7.500 28z`;
+const ITEMS=[["bow","head"],["tshirt","body"],["glasses","eyes"],["scarf","neck"],["balloon","hand"],["cape","back"],["cap","head"],["tutu","body"],["bowtie","neck"],["flower","head"],["wand","hand"],["sunglasses","eyes"],["wings","back"],["party","head"],["dungarees","body"],["necklace","neck"],["icecream","hand"],["beanie","head"],["sailor","body"],["hearts","eyes"],["medal","neck"],["wizard","head"],["crown","head"]].map(a=>({id:a[0],slot:a[1]}));
+const SLOTS=["head","eyes","neck","body","back","hand"];
+const DRAW={
+bow:`<path d="M142 34l-24-15v30zM142 34l24-15v30z" fill="#FF6B8B"${O}/><circle cx="142" cy="34" r="8" fill="#FFB3C4"${O}/>`,
+party:`<path d="M100 -42L70 28Q100 38 130 28Z" fill="#7A5CFA"${O}/><circle cx="100" cy="-40" r="9" fill="#FFC53D"${O}/><circle cx="92" cy="6" r="4" fill="#FFC53D"/><circle cx="108" cy="-8" r="4" fill="#FF6B8B"/><circle cx="110" cy="16" r="4" fill="#3DD6B0"/>`,
+flower:[0,72,144,216,288].map(g=>`<circle cx="56" cy="20" r="10" fill="#FF9DB8"${O} transform="rotate(${g} 56 34)"/>`).join("")+`<circle cx="56" cy="34" r="8" fill="#FFC53D"${O}/>`,
+crown:`<path d="M66 30L58 -12L82 8L100 -20L118 8L142 -12L134 30Q100 38 66 30Z" fill="#FFC53D"${O}/><circle cx="100" cy="14" r="6" fill="#FF6B8B"/><circle cx="78" cy="18" r="4" fill="#3DD6B0"/><circle cx="122" cy="18" r="4" fill="#3DD6B0"/>`,
+cap:`<path d="M38 58Q36 6 100 6Q164 6 162 58Q100 40 38 58Z" fill="#3B82F6"${O}/><path d="M104 42Q160 36 192 62Q150 70 116 58Z" fill="#2563EB"${O}/><circle cx="100" cy="8" r="6" fill="#FFC53D"${O}/>`,
+wizard:`<path d="M104 -44L60 34Q100 48 140 34Z" fill="#4C3BCF"${O}/><ellipse cx="100" cy="36" rx="56" ry="12" fill="#6C4BD8"${O}/><path d="${starP(98,6,9)}" fill="#FFC53D"/><circle cx="112" cy="-16" r="3.500" fill="#FFC53D"/><circle cx="84" cy="22" r="3" fill="#FFC53D"/>`,
+beanie:`<path d="M38 60Q36 6 100 6Q164 6 162 60Q100 44 38 60Z" fill="#17A398"${O}/><path d="M36 64Q100 46 164 64L164 48Q100 30 36 48Z" fill="#fff"${O}/><circle cx="100" cy="2" r="13" fill="#fff"${O}/>`,
+glasses:`<g fill="#fff" fill-opacity=".22" stroke="#33254A" stroke-width="4.500"><circle cx="72" cy="98" r="17"/><circle cx="128" cy="98" r="17"/><path d="M89 96q11-6 22 0" fill="none"/></g>`,
+sunglasses:`<g fill="#33254A"><rect x="50" y="84" width="42" height="28" rx="12"/><rect x="108" y="84" width="42" height="28" rx="12"/><rect x="90" y="92" width="20" height="5" rx="2"/></g><path d="M58 92l10-4M116 92l10-4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
+hearts:`<path d="${heartP(72,92)}" fill="#FF6B8B" fill-opacity=".8"${O}/><path d="${heartP(128,92)}" fill="#FF6B8B" fill-opacity=".8"${O}/><path d="M86 94h28" stroke="#C9456A" stroke-width="4"/>`,
+scarf:`<path d="M112 158L132 194L116 198L102 166Z" fill="#C93A3F"${O}/><path d="M56 138Q100 158 144 138L148 153Q100 175 52 153Z" fill="#E5484D"${O}/><path d="M74 150l-3 12M100 156v12M126 150l3 12" stroke="#fff" stroke-width="3" opacity=".8"/>`,
+bowtie:`<path d="M100 153l-22-12v24zM100 153l22-12v24z" fill="#7A5CFA"${O}/><circle cx="100" cy="153" r="6.500" fill="#A593FF"${O}/>`,
+necklace:[[68,146],[78,153],[89,157],[100,159],[111,157],[122,153],[132,146]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.500" fill="${["#FF6B8B","#FFC53D","#3DD6B0"][i%3]}"${O}/>`).join("")+`<path d="${heartP(100,164)}" fill="#FF6B8B"${O} transform="translate(30 50) scale(.7)"/>`,
+medal:`<path d="M80 142L100 174L120 142" fill="none" stroke="#3B82F6" stroke-width="8" stroke-linejoin="round"/><circle cx="100" cy="178" r="13" fill="#FFC53D"${O}/><path d="${starP(100,178,7)}" fill="#fff"/>`,
+tshirt:`<path d="M58 150Q100 132 142 150L152 170L138 176L138 186Q100 198 62 186L62 176L48 170Z" fill="#3DD6B0"${O}/><path d="${starP(100,172,10)}" fill="#fff"/>`,
+sailor:`<path d="M58 150Q100 132 142 150L152 170L138 176L138 186Q100 198 62 186L62 176L48 170Z" fill="#fff"${O}/><path d="M56 160Q100 146 144 160M62 171Q100 180 138 171M62 182Q100 192 138 182" stroke="#3B82F6" stroke-width="5" fill="none"/>`,
+tutu:`<path d="M54 176Q100 162 146 176L160 200Q146 208 134 200Q122 210 110 201Q100 211 90 201Q78 210 66 200Q54 208 40 200Z" fill="#FF9DB8"${O}/><path d="M58 176Q100 164 142 176" stroke="#FF6B8B" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+dungarees:`<path d="M84 154L72 138M116 154L128 138" stroke="#2F6FE0" stroke-width="7" stroke-linecap="round"/><path d="M62 174Q100 184 138 174L134 198Q100 206 66 198Z" fill="#3B82F6"${O}/><rect x="80" y="150" width="40" height="32" rx="7" fill="#3B82F6"${O}/><circle cx="86" cy="157" r="3.500" fill="#FFC53D"/><circle cx="114" cy="157" r="3.500" fill="#FFC53D"/><rect x="91" y="164" width="18" height="11" rx="3" fill="#2F6FE0"/>`,
+cape:`<path d="M66 138L26 204Q100 224 174 204L134 138Z" fill="#E5484D"${O}/>`,
+wings:[1,-1].map(k=>`<ellipse cx="${100+k*66}" cy="146" rx="38" ry="24" transform="rotate(${k*-28} ${100+k*66} 146)" fill="#BFE9FF"${O}/><ellipse cx="${100+k*58}" cy="182" rx="26" ry="16" transform="rotate(${k*24} ${100+k*58} 182)" fill="#DDF4FF"${O}/>`).join(""),
+wand:`<path d="M148 176L176 122" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round"/><path d="${starP(178,114,15)}" fill="#FFC53D"${O}/>`,
+balloon:`<path d="M150 172Q170 130 176 92" fill="none" stroke="#33254A" stroke-opacity=".5" stroke-width="2"/><ellipse cx="176" cy="64" rx="21" ry="26" fill="#E5484D"${O}/><path d="M172 90l4-4 4 4z" fill="#E5484D"/><ellipse cx="168" cy="54" rx="5" ry="8" fill="#fff" opacity=".4"/>`,
+icecream:`<path d="M144 160L168 160L156 190Z" fill="#E8B26A"${O}/><circle cx="156" cy="152" r="13" fill="#FF9DB8"${O}/><circle cx="156" cy="138" r="5" fill="#E5484D"/>`
+};
+function plush(c,cls,wearOv){
+  const w=wearOv||c.wear||{},dw=s=>w[s]&&DRAW[w[s]]?DRAW[w[s]]:"";
+  const eyes=y=>[72,128].map(x=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="11.500" fill="#33254A"/><circle cx="${x+3.5}" cy="${y-4}" r="4.200" fill="#fff"/><circle cx="${x-3}" cy="${y+4.5}" r="2" fill="#fff" opacity=".85"/>`).join("");
   const cheeks=y=>`<ellipse cx="48" cy="${y}" rx="11" ry="7" fill="#FF7E9D" opacity=".5"/><ellipse cx="152" cy="${y}" rx="11" ry="7" fill="#FF7E9D" opacity=".5"/>`;
   const shine='<ellipse cx="70" cy="50" rx="26" ry="11" fill="#fff" opacity=".25" transform="rotate(-18 70 50)"/>';
-  const mir=(f)=>f(1)+f(-1); // x = 100 + k*dx
-  let s=`<svg class="${cls||""}" viewBox="0 -46 200 264" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="100" cy="208" rx="56" ry="8" fill="#2B2350" opacity=".1"/>`;
+  const mir=f=>f(1)+f(-1);
+  let s=`<svg class="${cls||""}" viewBox="0 -46 200 264" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="100" cy="208" rx="56" ry="8" fill="#2B2350" opacity=".1"/>`+dw("back");
   if(c.type==="doll"||c.type==="me"){
     const me=c.type==="me",sk=me?SKIN[c.skin]:"#FFE0C9",hr=me?HAIR[c.hair]:"#F08A4B",dr=me?DRESS[c.dress]:"#FF6B8B",stl=me?c.style:0;
     if(stl===1)s+=`<path d="M28 92Q22 14 100 16Q178 14 172 92L178 150Q164 164 150 146L50 146Q36 164 22 150Z" fill="${hr}"${O}/>`;
     if(stl===0)s+=mir(k=>`<ellipse cx="${100+k*80}" cy="112" rx="20" ry="26" fill="${hr}"${O}/><circle cx="${100+k*68}" cy="88" r="7" fill="#FFC53D"${O}/>`);
     if(stl===2)s+=mir(k=>`<circle cx="${100+k*50}" cy="22" r="20" fill="${hr}"${O}/>`);
-    s+=mir(k=>`<rect x="${100+k*13-7.5}" y="184" width="15" height="22" rx="7.5" fill="${sk}"${O}/><ellipse cx="${100+k*16}" cy="204" rx="15" ry="8.5" fill="#6C4BD8"${O}/>`);
+    s+=mir(k=>`<rect x="${100+k*13-7.5}" y="184" width="15" height="22" rx="7.500" fill="${sk}"${O}/><ellipse cx="${100+k*16}" cy="204" rx="15" ry="8.500" fill="#6C4BD8"${O}/>`);
     s+=mir(k=>`<ellipse cx="${100+k*42}" cy="160" rx="11" ry="19" transform="rotate(${k*-28} ${100+k*42} 160)" fill="${sk}"${O}/>`);
-    s+=`<path d="M76 132Q100 124 124 132L146 192Q100 206 54 192Z" fill="${dr}"${O}/><path d="M60 184Q100 196 140 184" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6" opacity=".85"/><path d="M100 178c-10-7-10-15-4.500-15 2.500 0 4.500 2.500 4.500 4.500 0-2 2-4.500 4.500-4.500 5.500 0 5.500 8-4.500 15z" fill="#fff" opacity=".9"/>`;
-    s+=`<ellipse cx="100" cy="88" rx="66" ry="60" fill="${sk}"${O}/>`;
-    s+=`<path d="M34 94Q24 20 100 22Q176 20 166 94Q160 62 122 54Q112 70 78 66Q46 68 34 94Z" fill="${hr}"${O}/>`+shine;
+    s+=`<path d="M76 132Q100 124 124 132L146 192Q100 206 54 192Z" fill="${dr}"${O}/><path d="M60 184Q100 196 140 184" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6" opacity=".85"/><path d="${heartP(100,164)}" fill="#fff" opacity=".9" transform="translate(40 68) scale(.6)"/>`+dw("body");
+    s+=`<ellipse cx="100" cy="88" rx="66" ry="60" fill="${sk}"${O}/><path d="M34 94Q24 20 100 22Q176 20 166 94Q160 62 122 54Q112 70 78 66Q46 68 34 94Z" fill="${hr}"${O}/>`+shine;
     s+=eyes(100)+cheeks(116)+`<path d="M90 118q10 9 20 0" fill="none" stroke="#33254A" stroke-width="3" stroke-linecap="round"/>`;
-    if(!me)s+=`<g fill="#C9774E" opacity=".7"><circle cx="58" cy="106" r="1.8"/><circle cx="64" cy="110" r="1.800"/><circle cx="142" cy="106" r="1.800"/><circle cx="136" cy="110" r="1.800"/></g>`;
+    if(!me)s+=`<g fill="#C9774E" opacity=".7"><circle cx="58" cy="106" r="1.800"/><circle cx="64" cy="110" r="1.800"/><circle cx="142" cy="106" r="1.800"/><circle cx="136" cy="110" r="1.800"/></g>`;
   }else{
     const F={bear:["#E2A777","#FBE7D0","#7A4B2E"],dog:["#F7E4BC","#FFF8EA","#B9794D"],cat:["#F8B76B","#FFEBD0","#E08A3C"],bunny:["#FFFFFF","#FFF3F7","#FF9DB8"]}[c.type]||["#E2A777","#FBE7D0","#7A4B2E"];
     const [m,l,a]=F,t=c.type;
@@ -243,7 +328,7 @@ function plush(c,cls){
     if(t==="bunny")s+=mir(k=>`<ellipse cx="${100+k*30}" cy="0" rx="17" ry="42" transform="rotate(${k*9} ${100+k*30} 0)" fill="${m}"${O}/><ellipse cx="${100+k*30}" cy="2" rx="7.500" ry="29" transform="rotate(${k*9} ${100+k*30} 2)" fill="${a}"/>`);
     s+=mir(k=>`<ellipse cx="${100+k*25}" cy="197" rx="20" ry="12" fill="${m}"${O}/><ellipse cx="${100+k*25}" cy="199" rx="9" ry="5" fill="${l}"/>`);
     s+=`<ellipse cx="100" cy="166" rx="40" ry="36" fill="${m}"${O}/><ellipse cx="100" cy="172" rx="24" ry="22" fill="${l}"/>`;
-    s+=mir(k=>`<ellipse cx="${100+k*42}" cy="158" rx="13" ry="20" transform="rotate(${k*-28} ${100+k*42} 158)" fill="${m}"${O}/>`);
+    s+=mir(k=>`<ellipse cx="${100+k*42}" cy="158" rx="13" ry="20" transform="rotate(${k*-28} ${100+k*42} 158)" fill="${m}"${O}/>`)+dw("body");
     s+=`<ellipse cx="100" cy="88" rx="70" ry="62" fill="${m}"${O}/>`+shine;
     if(t==="cat")s+=`<path d="M86 32v13M100 28v15M114 32v13" stroke="${a}" stroke-width="5" stroke-linecap="round"/>`;
     if(t==="dog")s+=`<ellipse cx="130" cy="96" rx="21" ry="23" fill="${a}" opacity=".45"/>`+mir(k=>`<ellipse cx="${100+k*68}" cy="84" rx="17" ry="38" transform="rotate(${k*-12} ${100+k*68} 84)" fill="${a}"${O}/>`);
@@ -252,26 +337,53 @@ function plush(c,cls){
     if(t==="cat"||t==="bunny")s+=mir(k=>`<path d="M${100+k*30} 110h${k*16}M${100+k*30} 116l${k*15} 4" stroke="#33254A" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>`);
     s+=eyes(98)+cheeks(114);
   }
-  const ac=c.acc|0;
-  if(ac===1)s+=`<path d="M142 34l-24-15v30zM142 34l24-15v30z" fill="#FF6B8B"${O}/><circle cx="142" cy="34" r="8" fill="#FFB3C4"${O}/>`;
-  if(ac===2)s+=`<path d="M100 -42L70 28Q100 38 130 28Z" fill="#7A5CFA"${O}/><circle cx="100" cy="-40" r="9" fill="#FFC53D"${O}/><circle cx="92" cy="6" r="4" fill="#FFC53D"/><circle cx="108" cy="-8" r="4" fill="#FF6B8B"/><circle cx="110" cy="16" r="4" fill="#3DD6B0"/>`;
-  if(ac===3)s+=[0,72,144,216,288].map(g=>`<circle cx="56" cy="20" r="10" fill="#FF9DB8"${O} transform="rotate(${g} 56 34)"/>`).join("")+`<circle cx="56" cy="34" r="8" fill="#FFC53D"${O}/>`;
-  if(ac===4)s+=`<path d="M66 30L58 -12L82 8L100 -20L118 8L142 -12L134 30Q100 38 66 30Z" fill="#FFC53D"${O}/><circle cx="100" cy="14" r="6" fill="#FF6B8B"/><circle cx="78" cy="18" r="4" fill="#3DD6B0"/><circle cx="122" cy="18" r="4" fill="#3DD6B0"/>`;
-  return s+"</svg>";
+  return s+dw("neck")+dw("eyes")+dw("head")+dw("hand")+"</svg>";
 }
 const IC={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg>',
 spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'};
+gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="currentColor" width="34" height="34"><path d="M7 10V8a5 5 0 0110 0v2h1a2 2 0 012 2v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7a2 2 0 012-2zm2 0h6V8a3 3 0 00-6 0z"/></svg>'};
 
-/* ---------- premios: sonido, confeti, carteles ---------- */
+/* ---------- sonido y voz ---------- */
 let AC=null;
+function ensureAC(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
 function tone(seq){
-  if(!S.snd)return;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();let t0=AC.currentTime+.01;
-    seq.forEach(([f,d,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.2,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.03);t0+=d*.55})}catch(e){}
+  if(!S.snd||!ensureAC())return;
+  try{let t0=AC.currentTime+.01;seq.forEach(([f,d,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.16,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.03);t0+=d*.55})}catch(e){}
 }
 const SND={ok:()=>tone([[523,.16],[659,.16],[784,.3]]),no:()=>tone([[233,.18,"sine"],[196,.24,"sine"]]),tap:()=>tone([[660,.07]]),
 up:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.22],[784,.12],[1047,.45]]),win:()=>tone([[523,.16],[587,.16],[659,.16],[784,.16],[880,.16],[1047,.55]])};
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
+if("speechSynthesis" in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
+const CODE={es:"es-ES",ca:"ca-ES",en:"en-GB"};
+function voiceFor(l){const c=voices.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(l));if(!c.length)return null;const sc=v=>(/premium|enhanced|mejorad|millorad|siri|google|natural/i.test(v.name)?4:0)+(v.lang.replace("_","-")===CODE[l]?2:0);return c.sort((a,b)=>sc(b)-sc(a))[0]}
+const CLIPS={},BUF=new Map();let sayTok=0,curSrc=null;
+function loadClips(l){
+  if(CLIPS[l])return CLIPS[l].p;const o={d:null,p:null};CLIPS[l]=o;
+  o.p=fetch("a-"+l+".json").then(r=>r.ok?r.json():null).then(d=>{o.d=d}).catch(()=>{o.d=null});return o.p;
+}
+function clipBuf(text,l){
+  const set=CLIPS[l]&&CLIPS[l].d;if(!set||!AC)return Promise.resolve(null);
+  const k=fnv(String(text)),b64=set[k];if(!b64)return Promise.resolve(null);
+  const ck=l+k;if(BUF.has(ck))return Promise.resolve(BUF.get(ck));
+  return new Promise(res=>{try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const done=b=>{if(b){BUF.set(ck,b);if(BUF.size>70)BUF.delete(BUF.keys().next().value)}res(b||null)};
+    const pr=AC.decodeAudioData(u.buffer,done,()=>res(null));if(pr&&pr.catch)pr.catch(()=>res(null))}catch(e){res(null)}});
+}
+function ttsSay(tx,l){return new Promise(res=>{if(!("speechSynthesis" in window))return res();try{const u=new SpeechSynthesisUtterance(String(tx));u.lang=CODE[l];const v=voiceFor(l);if(v)u.voice=v;u.rate=.92;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,7000)}catch(e){res()}})}
+function stopSay(){sayTok++;try{if(curSrc)curSrc.stop()}catch(e){}curSrc=null;try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}}
+async function say(list){
+  stopSay();if(!S.voice||!list||!list.length)return;const tok=sayTok;ensureAC();
+  await Promise.race([Promise.all([...new Set(list.map(x=>x[1]))].map(loadClips)),sleep(2500)]);
+  for(const [tx,l] of list){
+    if(tok!==sayTok)return;const b=await clipBuf(tx,l);if(tok!==sayTok)return;
+    if(b){await new Promise(res=>{try{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.onended=res;curSrc=s;s.start()}catch(e){res()}});if(tok!==sayTok)return;await sleep(110)}
+    else await ttsSay(tx,l);
+  }
+}
+
+/* ---------- premios: confeti y carteles ---------- */
 const fx=document.getElementById("fx"),fxc=fx.getContext("2d");let PT=[],raf=0;
 const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
 const CONF_C=["#FF6B8B","#FFC53D","#7A5CFA","#17A398","#3B82F6","#F59F00"];
@@ -288,72 +400,87 @@ function stepFx(){
   raf=PT.length?requestAnimationFrame(stepFx):0;
 }
 function flo(text,cls){const d=document.createElement("div");d.className="flo "+(cls||"");d.textContent=text;document.body.appendChild(d);setTimeout(()=>d.remove(),1350)}
-function levelUp(n,cb){
-  const d=document.createElement("div");d.className="lvup";d.innerHTML=plush(S.ch,"hop")+`<h1>${esc(t("level"))} ${n}</h1>`;document.body.appendChild(d);
-  SND.up();burst(innerWidth*.3,innerHeight*.5,40);burst(innerWidth*.7,innerHeight*.5,40);say([[t("lvlup",{n}),S.lang]]);
-  setTimeout(()=>{d.remove();cb()},2100);
-}
-const unlocked=()=>ACC_AT.filter(a=>S.stars>=a).length;
+const me=()=>Object.assign({},S.ch,{wear:S.wear});
 
 /* ---------- pantallas ---------- */
-let view="start",curWorld=null,G=null,resetArmed=false;
+let view="start",curWorld="math",G=null,resetArmed=false,sessionT0=0;
+const worldOf=id=>Object.keys(WORLDS).find(w=>WORLDS[w].g.includes(id));
 function langPills(){return ["ca","es","en"].map(l=>`<button class="pill ${S.lang===l?"on":""}" data-a="lang" data-v="${l}">${l==="ca"?"Català":l==="es"?"Castellano":"English"}</button>`).join("")}
 function renderStart(){
   view="start";document.documentElement.lang=S.lang;
   let h=`<div class="row"><h1>${t("pick")}</h1><span class="sp"></span>${langPills()}</div><div class="chars">`;
-  CHARS.forEach(c=>{h+=`<button class="st char ${S.ch.type===c?"on":""}" data-a="char" data-v="${c}">${plush(Object.assign({},S.ch,{type:c}))}<span>${t(c)}</span></button>`});
+  CHARS.forEach(c=>{h+=`<button class="st char ${S.ch.type===c?"on":""}" data-a="char" data-v="${c}">${plush(Object.assign({},S.ch,{type:c,wear:S.wear}))}<span>${t(c)}</span></button>`});
   h+="</div>";
   if(S.ch.type==="me"){
     const sw=(k,arr)=>`<div class="sws"><b>${t(k)}</b>${arr.map((c,i)=>`<button class="sw ${S.ch[k]===i?"on":""}" style="background:${c}" data-a="me" data-k="${k}" data-v="${i}" aria-label="${t(k)} ${i+1}"></button>`).join("")}</div>`;
     h+=`<div class="st me">${sw("skin",SKIN)}${sw("hair",HAIR)}<div class="sws"><b>${t("style")}</b>${[0,1,2].map(i=>`<button class="pill ${S.ch.style===i?"on":""}" data-a="me" data-k="style" data-v="${i}">${i+1}</button>`).join("")}</div>${sw("dress",DRESS)}</div>`;
   }
-  h+=`<div class="st me"><div class="sws"><b>⭐ ${S.stars}</b>${ACC_AT.map((at,i)=>S.stars>=at?`<button class="accb ${S.ch.acc===i?"on":""}" data-a="acc" data-v="${i}" aria-label="${i}">${plush(Object.assign({},S.ch,{acc:i}))}</button>`:`<span class="accb lock">⭐ ${at}</span>`).join("")}</div></div>`;
   h+=`<div class="row" style="justify-content:center"><label for="nm" style="font-family:var(--disp)">${t("p_name")}</label><input type="text" id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}"><button class="big" data-a="go">${t("play")}</button></div>`;
   app.innerHTML=h;
 }
-function hello(){return t("hello",{n:S.name?", "+S.name:""})}
 function renderHome(speak){
-  view="home";
-  let h=`<div class="st hero"><button data-a="start" aria-label="${t("pick")}">${plush(S.ch)}</button><h2 class="sp">${esc(hello())}</h2><span class="badge">⭐ ${S.stars}</span><button class="ic" id="gear" aria-label="${t("p_title")}">${IC.gear}</button></div><div class="note" id="note"></div><div class="tiles">`;
+  view="home";G=null;
+  let h=`<div class="st hero"><button data-a="start" aria-label="${t("pick")}">${plush(me())}</button><h2 class="sp">${esc(S.name?t("hello_n",{n:S.name}):t("hello"))}</h2><span class="badge">⭐ ${totalStars()}</span><button class="ic" id="gear" aria-label="${t("p_title")}">${IC.gear}</button></div><div class="note" id="note"></div><div class="tiles">`;
   for(const w in WORLDS)h+=`<button class="st tile" style="background:${WORLDS[w].c}" data-a="world" data-v="${w}"><span class="gl">${WORLDS[w].gl}</span>${t(w)}</button>`;
+  h+=`<button class="st tile" style="background:#fff;color:var(--ink)" data-a="ward"><span class="gl">👕</span>${t("ward")} ${S.own.length}/${ITEMS.length}</button>`;
   h+=`<button class="st tile" style="background:var(--sun);color:var(--ink)" data-a="album"><span class="gl">${S.st.length?S.st[S.st.length-1]:"☆"}</span>${t("album")} ${S.st.length}/${STICK.length}</button></div>`;
   app.innerHTML=h;
   const g=document.getElementById("gear");let tm=null;
   g.addEventListener("pointerdown",()=>{tm=setTimeout(()=>{tm=null;renderPanel()},1300)});
   ["pointerup","pointerleave","pointercancel"].forEach(e=>g.addEventListener(e,()=>{if(tm){clearTimeout(tm);tm=null;const n=document.getElementById("note");if(n)n.textContent=t("hold")}}));
   g.addEventListener("contextmenu",e=>e.preventDefault());
-  if(speak)say([[hello(),S.lang]]);
+  if(speak)say([[t("hello"),S.lang]]);
 }
 function renderWorld(w){
-  view="world";curWorld=w;
-  let h=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t(w)}</h1><span class="sp"></span><span class="badge">⭐ ${S.stars}</span></div><div class="tiles">`;
-  WORLDS[w].g.forEach(id=>{h+=`<button class="st tile" style="background:${WORLDS[w].c}" data-a="game" data-v="${id}"><span class="gl">${cs(GL[id])}</span>${t(id)}<span class="lvt">${t("level")} ${gs(id).lvl}</span></button>`});
+  view="world";curWorld=w;G=null;
+  let h=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t(w)}</h1><span class="sp"></span><span class="badge">⭐ ${totalStars()}</span></div><div class="tiles">`;
+  WORLDS[w].g.forEach(id=>{h+=`<button class="st tile" style="background:${WORLDS[w].c}" data-a="map" data-v="${id}"><span class="gl">${cs(GL[id])}</span>${t(id)}<span class="lvt">${t("level")} ${Math.min(gDone(id)+1,MAXL[id])}/${MAXL[id]} · ⭐ ${gStars(id)}</span></button>`});
   app.innerHTML=h+"</div>";say([[t(w),S.lang]]);
+}
+const isOpen=(id,l)=>l===1||S.unlockAll||gs(id).done[l-2]>0;
+function renderMap(id){
+  view="map";G=null;curWorld=worldOf(id);
+  const g=gs(id),n=MAXL[id],xs=[24,50,76,50],H=110+(n-1)*124;let cur=0;
+  for(let l=1;l<=n;l++)if(!cur&&isOpen(id,l)&&!(g.done[l-1]>0))cur=l;
+  const pts=Array.from({length:n},(_,i)=>[xs[i%4],70+i*124]);
+  let h=`<div class="row"><button class="ic" data-a="world" data-v="${curWorld}" aria-label="${t("home")}">${IC.back}</button><h1>${t(id)}</h1><span class="sp"></span><span class="badge">⭐ ${gStars(id)}/${n*3}</span></div>`;
+  h+=`<div class="st mapbox"><div class="map" style="height:${H}px"><svg class="pth" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${WORLDS[curWorld].c}" stroke-opacity=".45" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  pts.forEach((p,i)=>{const l=i+1,st=g.done[i]||0,open=isOpen(id,l);
+    h+=`<button class="node ${open?"":"lock"} ${l===cur?"cur":""}" id="n${l}" style="left:${p[0]}%;top:${p[1]}px;${open?"background:"+WORLDS[curWorld].c:""}" data-a="lvl" data-id="${id}" data-v="${l}" aria-label="${t("level")} ${l}">${open?l:IC.lock}${st?`<span class="ns">${[1,2,3].map(k=>`<i class="${k<=st?"f":""}">★</i>`).join("")}</span>`:""}</button>`;
+    if(l===cur)h+=`<span class="mapch" style="left:calc(${p[0]}% ${p[0]>50?"- 150px":"+ 56px"});top:${p[1]-64}px">${plush(me())}</span>`});
+  app.innerHTML=h+"</div></div>";
+  const c=document.getElementById("n"+(cur||n));if(c&&c.scrollIntoView)try{c.scrollIntoView({block:"center"})}catch(e){}
 }
 function renderAlbum(){
   view="album";
   app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("album")}</h1></div><div class="st album">${STICK.map(s=>S.st.includes(s)?`<span class="f">${s}</span>`:"<span></span>").join("")}</div>`;
 }
+function renderWard(){
+  view="ward";
+  let h=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("ward")}</h1><span class="sp"></span><span class="badge">🎁 ${S.own.length}/${ITEMS.length}</span></div><div class="ward"><div class="st bigpl">${plush(me())}</div><div class="st wlist">`;
+  SLOTS.forEach(sl=>{h+=`<b>${t("s_"+sl)}</b><div class="items">`+ITEMS.filter(i=>i.slot===sl).map(i=>S.own.includes(i.id)?`<button class="item ${S.wear[sl]===i.id?"on":""}" data-a="wear" data-v="${i.id}" aria-label="${i.id}">${plush(S.ch,"",{[sl]:i.id})}</button>`:`<span class="item lock">🎁</span>`).join("")+"</div>"});
+  app.innerHTML=h+"</div></div>";
+}
 function renderPanel(){
   view="panel";resetArmed=false;
-  let rows="";for(const w in WORLDS)WORLDS[w].g.forEach(id=>{const g=gs(id);rows+=`<tr><td>${t(id)}</td><td>${g.lvl}/${MAXL[id]}</td><td>${g.rounds}</td><td>${g.tot?Math.round(100*g.ok/g.tot)+" %":"–"}</td></tr>`});
-  const nov=("speechSynthesis" in window)&&voices.length&&!voiceFor(S.lang);
-  const tg=(k,a)=>`<div class="row"><b style="min-width:90px">${t(k)}</b><button class="pill ${S[a]?"on":""}" data-a="${a}" data-v="1">ON</button><button class="pill ${S[a]?"":"on"}" data-a="${a}" data-v="0">OFF</button></div>`;
+  let rows="";for(const w in WORLDS)WORLDS[w].g.forEach(id=>{const g=gs(id);rows+=`<tr><td>${t(id)}</td><td>${gDone(id)}/${MAXL[id]}</td><td>${gStars(id)}</td><td>${g.tot?Math.round(100*g.ok/g.tot)+" %":"–"}</td></tr>`});
+  const tg=(k,a,l0,l1)=>`<div class="row"><b class="pl">${t(k)}</b><button class="pill ${S[a]?"on":""}" data-a="set" data-k="${a}" data-v="1">${l1}</button><button class="pill ${S[a]?"":"on"}" data-a="set" data-k="${a}" data-v="0">${l0}</button></div>`;
   app.innerHTML=`<div class="row"><h1>${t("p_title")}</h1><span class="sp"></span><button class="pill on" data-a="home">${t("close")}</button></div><div class="st panel">
-  <div class="row"><b style="min-width:90px">${t("p_lang")}</b>${langPills()}</div>
-  <div class="row"><b style="min-width:90px">${t("p_case")}</b><button class="pill ${S.up?"on":""}" data-a="case" data-v="1">ABC</button><button class="pill ${S.up?"":"on"}" data-a="case" data-v="0">abc</button></div>
-  ${tg("p_voice","voice")}${tg("p_snd","snd")}
-  ${nov?`<div class="note" style="text-align:left">${t("p_novoice")}</div>`:""}
-  <h2>${t("p_prog")} · ⭐ ${S.stars}</h2><div class="tw"><table><tr><th></th><th>${t("p_lvl")}</th><th>${t("p_rounds")}</th><th>${t("p_first")}</th></tr>${rows}</table></div>
-  <div class="note" style="text-align:left">${t("p_local")}</div>
-  <div><button class="pill" data-a="reset" id="rst">${t("p_reset")}</button></div></div>`;
+  <div class="row"><b class="pl">${t("p_lang")}</b>${langPills()}</div>
+  ${tg("p_case","up","abc","ABC")}${tg("p_voice","voice","OFF","ON")}${tg("p_snd","snd","OFF","ON")}${tg("p_unlock","unlockAll",t("p_un0"),t("p_un1"))}
+  <div class="row"><b class="pl">${t("p_limit")}</b>${[0,10,15,20,30].map(m=>`<button class="pill ${S.limit===m?"on":""}" data-a="limit" data-v="${m}">${m?m+" min":"OFF"}</button>`).join("")}</div>
+  <h2>${t("p_prog")} · ⭐ ${totalStars()}</h2><div class="tw"><table><tr><th></th><th>${t("p_lvl")}</th><th>⭐</th><th>${t("p_first")}</th></tr>${rows}</table></div>
+  <h2>${t("p_bk")}</h2><div class="pnote">${t("p_bkh")} ${t("p_local")}</div><textarea id="bk" rows="3" spellcheck="false"></textarea>
+  <div class="row"><button class="pill" data-a="exp">${t("p_exp")}</button><button class="pill" data-a="imp">${t("p_imp")}</button><span class="pnote" id="bkn"></span></div>
+  <div><button class="pill" data-a="reset">${t("p_reset")}</button></div></div>`;
 }
 
 /* ---------- generadores de ejercicios ---------- */
-function objs(n,e,o){o=o||{};let h='<div class="objs">';for(let i=0;i<n;i++){if(i%5===0)h+=(i?"</div>":"")+'<div class="r5">';const x=o.cross&&i>=n-o.cross;h+=`<span class="ob ${x?"x":""}">${e}<i>${i+1+(o.from||0)}</i></span>`}return h+(n?"</div>":"")+"</div>"}
+function objs(n,e,o){o=o||{};let h='<div class="objs '+(o.sm||n>10?"sm":"")+'">';for(let i=0;i<n;i++){if(i%5===0)h+=(i?"</div>":"")+'<div class="r5">';const x=o.cross&&i>=n-o.cross;h+=`<span class="ob ${x?"x":""}">${e}<i>${i+1+(o.from||0)}</i></span>`}return h+(n?"</div>":"")+"</div>"}
 function frame(T10,n){let h='<div class="frame">',k=0;for(let i=0;i<T10;i++){if(i%5===0)h+=(i?"</div>":"")+'<div class="r5">';h+=i<n?'<span class="cell on"></span>':`<span class="cell"><i>${++k}</i></span>`}return h+"</div></div>"}
 function numOpts(ans,k,min){const s=new Set([ans]);for(const d of shuffle([-1,1,-2,2,3,-3,4,5])){if(s.size>=k)break;if(ans+d>=(min||0))s.add(ans+d)}return [...s].sort((a,b)=>a-b).map(v=>({h:String(v),v}))}
-const q=(k,v)=>[[t(k,v),S.lang]];
+const stepOpts=(ans,st,min)=>numOpts(ans/st,4,min||0).map(o=>({h:String(o.v*st),v:o.v*st}));
+const Q=k=>({text:t(k),say:[[t(k),S.lang]]});
 const eq=s=>`<div class="eq" style="flex-basis:100%;text-align:center">${s}</div>`;
 function others(w,n){return shuffle(W.filter(x=>x!==w&&x.e!==w.e)).slice(0,n)}
 function picOpts(w,n){return shuffle([w,...others(w,n-1)]).map(x=>({h:x.e,v:x.e,c:"pic2"}))}
@@ -361,76 +488,125 @@ function wordOpts(w,n,L,same){let o=shuffle(W.filter(x=>x!==w&&txt(x,L)!==txt(w,
 const SKIPF={es:/^(h|ll|ch|qu)/,ca:/^(h|ll|ch|qu)/,en:/^(sh|ch|th|kn|ey)/};
 const CONF=["bv","ckqzs","gj","iy"];
 const ABC="abcdefgilmnoprstuv";
+const COINS={100:["1 €","e1"],200:["2 €","e2"],10:["10","c10"],20:["20","c20"],50:["50","c50"],500:["5 €","b5"],1000:["10 €","b10"],2000:["20 €","b20"]};
 const GEN={
 count(l){
-  if(l<=4){const [a,b]=[[1,5],[1,10],[5,15],[10,20]][l-1],n=R(a,b);return{key:"c"+n,text:t("q_count"),say:q("q_count"),vis:objs(n,pick(FRUIT)),opts:numOpts(n,l===1?3:4,1),ans:n,hint:1}}
-  const st=l===7?pick([2,5,10]):1,a=l===5?R(1,16):l===6?R(20,95):st*R(0,6),h=R(1,3),seq=[0,1,2,3].map(i=>a+i*st);
-  return{key:"cs"+a+"_"+st+"_"+h,text:t("q_series"),say:q("q_series"),vis:eq(seq.map((v,i)=>i===h?"?":v).join(" · ")),opts:numOpts(seq[h],4,0),ans:seq[h]}},
+  if(l<=4){const [a,b]=[[1,5],[1,10],[5,15],[10,20]][l-1],n=R(a,b);return{...Q("q_count"),key:"c"+n,vis:objs(n,pick(FRUIT)),opts:numOpts(n,l===1?3:4,1),ans:n,hint:1}}
+  const st=l===8?pick([2,5,10]):l===6?-1:1,a=l===5?R(1,16):l===6?R(4,20):l===7?R(20,95):st*R(0,6),h=R(1,3),seq=[0,1,2,3].map(i=>a+i*st);
+  return{...Q("q_series"),key:"cs"+a+"_"+st+"_"+h,vis:eq(seq.map((v,i)=>i===h?"?":v).join(" · ")),opts:numOpts(seq[h],4,0),ans:seq[h]}},
 add(l){
-  let a,b;
-  if(l<=5){const s=l===1?R(2,5):l<=3?R(4,10):R(8,20);a=R(1,s-1);b=s-a}
-  else if(l===6){const o=R(0,4);a=R(1,8)*10+o;b=R(1,9-o)}
-  else if(l===7){a=R(11,80);b=R(2,9)}
-  else{const s=R(4,10);a=R(1,s-1);return{key:"am"+a+"_"+s,text:t("q_series"),say:q("q_series"),vis:eq(`${a} + ? = ${s}`),opts:numOpts(s-a,4,1),ans:s-a}}
-  const ob=l===1||l===2||l===4;
-  return{key:"a"+a+"+"+b,text:t("q_add"),say:q("q_add"),vis:(ob?objs(a,"🍎")+'<span class="op">+</span>'+objs(b,"🍐",{from:a}):"")+eq(`${a} + ${b} = ?`),opts:numOpts(a+b,l===1?3:4,1),ans:a+b,hint:ob}},
+  let a,b,ob=false;
+  if(l===1){const s=R(2,5);a=R(1,s-1);b=s-a;ob=true}
+  else if(l===2){const s=R(5,10);a=R(1,s-1);b=s-a;ob=true}
+  else if(l===3){b=R(1,2);a=R(1,10-b);if(Math.random()<.4)[a,b]=[b,a]}
+  else if(l===4){const s=R(5,10);a=R(1,s-1);b=s-a}
+  else if(l===5){a=b=R(1,10)}
+  else if(l===6){const s=R(11,20);a=R(Math.max(1,s-10),Math.min(10,s-1));b=s-a;ob=true}
+  else if(l===7){a=10;b=R(1,9);if(Math.random()<.5)[a,b]=[b,a]}
+  else if(l===8){const s=R(11,20);a=R(Math.max(2,s-9),Math.min(9,s-2));b=s-a}
+  else if(l===9){const s=R(4,10);a=R(1,s-1);return{...Q("q_series"),key:"am"+a+"_"+s,vis:eq(`${a} + ? = ${s}`),opts:numOpts(s-a,4,1),ans:s-a}}
+  else if(l===10){const o=R(0,7);a=R(1,8)*10+o;b=R(1,9-o)}
+  else if(l===11){const o=R(2,9);a=R(1,8)*10+o;b=R(10-o,9)}
+  else{const d=R(1,8);a=d*10+R(0,9);b=R(1,9-d)*10}
+  const k=ob?"q_add":"q_calc";
+  return{...Q(k),key:"a"+a+"+"+b,vis:(ob?objs(a,"🍎",{sm:a+b>10})+'<span class="op">+</span>'+objs(b,"🍐",{from:a,sm:a+b>10}):"")+eq(`${a} + ${b} = ?`),opts:numOpts(a+b,l===1?3:4,1),ans:a+b,hint:ob}},
 sub(l){
-  let a,b;
-  if(l<=5){a=l===1?R(2,5):l<=3?R(4,10):R(8,20);b=R(1,a-1)}
-  else if(l===6){const o=R(2,9);a=R(1,8)*10+o;b=R(1,o)}
-  else{a=R(21,90);b=R(2,9)}
-  const ob=l===1||l===2||l===4;
-  return{key:"s"+a+"-"+b,text:t("q_sub"),say:q("q_sub"),vis:(ob?objs(a,pick(FRUIT),{cross:b}):"")+eq(`${a} − ${b} = ?`),opts:numOpts(a-b,l===1?3:4,0),ans:a-b,hint:ob}},
+  let a,b,ob=false;
+  if(l===1){a=R(2,5);b=R(1,a-1);ob=true}
+  else if(l===2){a=R(5,10);b=R(1,a-1);ob=true}
+  else if(l===3){b=R(1,2);a=R(b+1,10)}
+  else if(l===4){a=R(5,10);b=R(1,a-1)}
+  else if(l===5){a=R(11,20);b=R(1,9);ob=true}
+  else if(l===6){a=10;b=R(1,9)}
+  else if(l===7){a=R(11,20);b=R(2,10)}
+  else if(l===8){const o=R(2,9);a=R(1,8)*10+o;b=R(1,o)}
+  else if(l===9){const o=R(0,7);a=R(2,9)*10+o;b=R(o+1,9)}
+  else{const d=R(2,9);a=d*10+R(0,9);b=R(1,d-1)*10}
+  const k=ob?"q_sub":"q_calc";
+  return{...Q(k),key:"s"+a+"-"+b,vis:(ob?objs(a,pick(FRUIT),{cross:b}):"")+eq(`${a} − ${b} = ?`),opts:numOpts(a-b,l===1?3:4,0),ans:a-b,hint:ob}},
 cmp(l){
   const mx=[5,10,20,100,100][l-1],k=l===5?3:2,s=new Set();while(s.size<k)s.add(R(1,mx));const v=[...s],less=l>1&&Math.random()<.5,e=pick(FRUIT);
-  const key=l<3?(less?"q_less":"q_more"):(less?"q_min":"q_max");
-  return{key:"m"+v.join("_"),text:t(key),say:q(key),vis:"",opts:v.map(x=>({h:l<3?objs(x,e):`<span class="word">${x}</span>`,v:x,c:"grp"})),ans:less?Math.min(...v):Math.max(...v),hint:l<3}},
+  return{...Q(l<3?(less?"q_less":"q_more"):(less?"q_min":"q_max")),key:"m"+v.join("_"),vis:"",opts:v.map(x=>({h:l<3?objs(x,e):`<span class="word">${x}</span>`,v:x,c:"grp"})),ans:less?Math.min(...v):Math.max(...v),hint:l<3}},
 ten(l){
-  if(l===6){const n=R(1,9)*10;return{key:"t100_"+n,text:t("q_ten",{n:100}),say:q("q_ten",{n:100}),vis:eq(`${n} + ? = 100`),opts:numOpts((100-n)/10,4,1).map(o=>({h:String(o.v*10),v:o.v*10})),ans:100-n}}
+  if(l===6){const n=R(1,9)*10;return{...Q("q_ten100"),key:"t100_"+n,vis:eq(`${n} + ? = 100`),opts:stepOpts(100-n,10,1),ans:100-n}}
   const T10=l===1?5:l<=3?10:20,n=R(1,T10-1),e=l===3||l===5;
-  return{key:"t"+T10+"_"+n,text:t("q_ten",{n:T10}),say:q("q_ten",{n:T10}),vis:e?eq(`${n} + ? = ${T10}`):frame(T10,n),opts:numOpts(T10-n,l===1?3:4,1),ans:T10-n,hint:!e}},
+  return{...Q("q_ten"+T10),key:"t"+T10+"_"+n,vis:e?eq(`${n} + ? = ${T10}`):frame(T10,n),opts:numOpts(T10-n,l===1?3:4,1),ans:T10-n,hint:!e}},
+pat(l){
+  if(l===5){const st=pick([2,5,10,3]),a=st*R(0,4)+(st===3?1:0),seq=[0,1,2,3,4].map(i=>a+i*st);return{...Q("q_pat"),key:"pn"+a+"_"+st,vis:eq(seq.slice(0,4).join(" · ")+" · ?"),opts:numOpts(seq[4],4,0),ans:seq[4]}}
+  const sh=shuffle(["🔴","🟦","⭐","💚","🔶","🟣"]),[A,B,C]=sh,unit=l===1?[A,B]:l===2?[A,B,C]:l===3?pick([[A,A,B],[A,B,B]]):pick([[A,A,B,B],[A,B,A,C],[A,B,B,C]]);
+  const len=unit.length<=2?6:unit.length===3?7:9,seq=Array.from({length:len+1},(_,i)=>unit[i%unit.length]),set=[...new Set(unit)];if(set.length<3)set.push(sh[3]);
+  return{...Q("q_pat"),key:"pt"+seq.join(""),vis:`<div class="pt">${seq.slice(0,len).map(e=>`<span>${e}</span>`).join("")}<span class="qm">?</span></div>`,opts:shuffle(set).map(e=>({h:e,v:e,c:"pic2"})),ans:seq[len]}},
+line(l){
+  const [mx,st,lab]=[[10,1,1],[20,1,1],[20,1,5],[100,10,50],[100,5,10]][l-1];let n;do{n=st*R(1,mx/st-1)}while(l>=3&&n%lab===0);
+  const x=v=>30+v/mx*540;let s=`<svg class="nl" viewBox="0 0 600 132" role="img" aria-label="0 – ${mx}"><line x1="30" y1="80" x2="570" y2="80" stroke="#2B2350" stroke-width="4" stroke-linecap="round"/>`;
+  for(let v=0;v<=mx;v+=st){const big=v%lab===0;s+=`<line x1="${x(v)}" y1="${big?66:72}" x2="${x(v)}" y2="${big?94:88}" stroke="#2B2350" stroke-width="${big?4:2.5}"/>`;if(big&&v!==n)s+=`<text x="${x(v)}" y="120" text-anchor="middle" font-size="${mx===20&&lab===1?17:22}" font-weight="700" fill="#2B2350">${v}</text>`}
+  s+=`<text x="${x(n)}" y="60" text-anchor="middle" font-size="42">🐸</text><text x="${x(n)}" y="124" text-anchor="middle" font-size="28" font-weight="700" fill="#FF6B8B">?</text></svg>`;
+  return{...Q("q_line"),key:"nl"+mx+"_"+n,vis:s,opts:l<4?numOpts(n,4,0):stepOpts(n,st,1),ans:n}},
+money(l){
+  let ps=[];
+  if(l===1)ps=Array(R(1,5)).fill(100);
+  else if(l===2){let tot=0;const k=R(2,5);for(let i=0;i<k;i++){const c=pick([100,200]);if(tot+c<=1000){ps.push(c);tot+=c}}}
+  else if(l===3){ps=Array(R(1,2)).fill(500);const k=R(1,3);for(let i=0;i<k;i++)ps.push(pick([100,200]))}
+  else if(l===4){let tot=0;const k=R(2,4);for(let i=0;i<k;i++){const c=pick([10,20,50]);if(tot+c<=100){ps.push(c);tot+=c}}}
+  else{ps=[pick([1000,2000])];const k=R(1,3);for(let i=0;i<k;i++)ps.push(pick([500,1000,100,200]))}
+  ps.sort((a,b)=>b-a);const cents=l===4,tot=ps.reduce((a,b)=>a+b,0)/(cents?1:100),u=cents?" cts":" €";
+  const o=cents?stepOpts(tot,10,1):numOpts(tot,l===1?3:4,1);
+  return{...Q("q_money"),key:"mo"+ps.join("_"),vis:`<div class="coins">${ps.map(c=>`<span class="coin ${COINS[c][1]}">${COINS[c][0]}</span>`).join("")}</div>`,opts:o.map(x=>({h:x.v+u,v:x.v,c:"wopt"})),ans:tot}},
+clock(l){
+  const h=R(1,12),m=l===1?0:l===2?30:l===3?pick([0,30]):pick([15,45,15,45,30,0]),f=(a,b)=>a+":"+String(b).padStart(2,"0"),nx=k=>((h-1+k)%12)+1;
+  const ha=(h%12+m/60)*30,ma=m*6,pt=(ang,r)=>[(100+Math.sin(ang*Math.PI/180)*r).toFixed(1),(100-Math.cos(ang*Math.PI/180)*r).toFixed(1)];
+  let s=`<svg class="ck" viewBox="0 0 200 200" role="img" aria-label="${f(h,m)}"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#7A5CFA" stroke-width="8"/>`;
+  for(let i=1;i<=12;i++){const p=pt(i*30,72);s+=`<text x="${p[0]}" y="${+p[1]+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#2B2350">${i}</text>`}
+  const hp=pt(ha,44),mp=pt(ma,66);s+=`<line x1="100" y1="100" x2="${hp[0]}" y2="${hp[1]}" stroke="#2B2350" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="${mp[0]}" y2="${mp[1]}" stroke="#FF6B8B" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#2B2350"/></svg>`;
+  const om=m===0?30:m===30?0:m===15?45:15,set=new Set([f(h,m)]);for(const c of [f(nx(1),m),f(h,om),f(nx(11),m),f(nx(6),m),f(nx(1),om)]){if(set.size>=4)break;set.add(c)}
+  return{...Q("q_clock"),key:"ck"+h+"_"+m,vis:s,opts:shuffle([...set]).map(v=>({h:v,v,c:"wopt"})),ans:f(h,m)}},
 first(l){
   const L=S.lang;if(L==="en"&&l>3)l=3;const last=l===4;
   const w=pick(W.filter(x=>{const s=txt(x,L);return last?/[a-z]/.test(base(s[s.length-1])):!SKIPF[L].test(s)})),wd=txt(w,L),a=base(last?wd[wd.length-1]:wd[0]);
   const grp=CONF.find(g=>g.includes(a))||"",pool=shuffle([...ABC].filter(c=>c!==a&&!grp.includes(c))).slice(0,l===1?2:l===3?4:3),k=last?"q_last":"q_first";
-  return{key:"f"+l+wd,text:t(k,{w:"…"}),say:q(k,{w:wd}),vis:`<div class="pic">${w.e}</div>`,opts:shuffle([a,...pool]).map(c=>({h:cs(c),v:c})),ans:a,after:[[wd,L]]}},
+  return{text:t(k),say:[[t(k),L],[wd,L]],short:[[wd,L]],key:"f"+l+wd,vis:`<div class="pic">${w.e}</div>`,opts:shuffle([a,...pool]).map(c=>({h:cs(c),v:c})),ans:a}},
 readw(l){
   const L=S.lang,w=pick(W.filter(x=>l>2||txt(x,L).length<=(l===1?4:6))),wd=txt(w,L);
-  if(l>=4)return{key:"rw"+wd,text:t("q_pick"),say:q("q_pick"),vis:`<div class="pic">${w.e}</div>`,opts:wordOpts(w,l===4?3:4,L,l===5),ans:w.e,after:[[wd,L]]};
-  return{key:"r"+wd,text:t("q_read"),say:q("q_read"),vis:`<div class="word">${esc(cs(wd))}</div>`,opts:picOpts(w,l===3?4:3),ans:w.e,after:[[wd,L]]}},
+  if(l>=4)return{...Q("q_pick"),key:"rw"+wd,vis:`<div class="pic">${w.e}</div>`,opts:wordOpts(w,l===4?3:4,L,l===5),ans:w.e,after:[[wd,L]]};
+  return{...Q("q_read"),key:"r"+wd,vis:`<div class="word">${esc(cs(wd))}</div>`,opts:picOpts(w,l===3?4:3),ans:w.e,after:[[wd,L]]}},
 syl(l){
   const L=S.lang,en=L==="en";const ok=x=>{const n=parts(x,L).length;return en?(l===1?n===3:l===2?n===4:n>=5&&n<=7):(l===1?n===2:l===2?n===3:n>=3)};
-  const w=pick(W.filter(ok)),p=parts(w,L);let extra=[];const nx=en?(l===4?1:0):(l===3?1:l===4?2:0);
+  const w=pick(W.filter(ok)),p=parts(w,L),wd=txt(w,L);let extra=[];const nx=en?(l===4?1:0):(l===3?1:l===4?2:0);
   if(nx){const pool=en?[...ABC].filter(c=>!p.includes(c)):[...new Set(W.filter(x=>x!==w).flatMap(x=>parts(x,L)))].filter(s=>!p.includes(s));extra=shuffle(pool).slice(0,nx)}
-  return{kind:"order",key:"y"+txt(w,L),text:t("q_syl",{w:"…"}),say:q("q_syl",{w:txt(w,L)}),vis:`<div class="pic">${w.e}</div>`,pieces:p,extra,after:[[txt(w,L),L]]}},
+  return{kind:"order",text:t("q_syl"),say:[[t("q_syl"),L],[wd,L]],short:[[wd,L]],key:"y"+wd,vis:`<div class="pic">${w.e}</div>`,pieces:p,extra,after:[[wd,L]]}},
 spell(l){
   const L=S.lang,[mn,mx]=[[2,3],[3,4],[3,4],[4,6],[5,8]][l-1];
   const w=pick(W.filter(x=>{const n=txt(x,L).length;return n<=mx&&n>=mn})),wd=txt(w,L),let_=[...wd];
   const extra=l===5?shuffle([...ABC].filter(c=>!let_.includes(c))).slice(0,2):[];
-  return{kind:"order",key:"p"+wd,text:t("q_spell",{w:"…"}),say:q("q_spell",{w:wd}),vis:`<div class="pic">${w.e}</div>`,pieces:let_,extra,ghost:l<=2,after:[[wd,L]]}},
+  return{kind:"order",text:t("q_spell"),say:[[t("q_spell"),L],[wd,L]],short:[[wd,L]],key:"p"+wd,vis:`<div class="pic">${w.e}</div>`,pieces:let_,extra,ghost:l<=2,after:[[wd,L]]}},
 trace(l){
-  if(l===4){const L=S.lang,w=pick(W.filter(x=>txt(x,L).length<=3)),g=cs(txt(w,L));return{kind:"trace",key:"g"+g,text:t("q_traceW"),say:q("q_traceW"),glyph:g,after:[[txt(w,L),L]]}}
-  const dig=l===1&&Math.random()<.5;let g=dig?pick([..."1234567890"]):pick([...(l===1?"aeiou":"lmpstndcrbfgjvz")]);if(!dig)g=l===3?(S.up?g.toLowerCase():g.toUpperCase()):cs(g);const k=dig?"q_traceN":"q_trace";
-  return{kind:"trace",key:"g"+g,text:t(k),say:q(k),glyph:g}},
+  if(l===4){const L=S.lang,w=pick(W.filter(x=>txt(x,L).length<=3)),g=cs(txt(w,L));return{kind:"trace",...Q("q_traceW"),key:"g"+g,glyph:g,after:[[txt(w,L),L]]}}
+  const dig=l===1&&Math.random()<.5;let g=dig?pick([..."1234567890"]):pick([...(l===1?"aeiou":"lmpstndcrbfgjvz")]);if(!dig)g=l===3?(S.up?g.toLowerCase():g.toUpperCase()):cs(g);
+  return{kind:"trace",...Q(dig?"q_traceN":"q_trace"),key:"g"+g,glyph:g}},
 listen(l){
   const w=pick(W),L=S.lang;
-  if(l===4)return{key:"le"+w.en,text:t("q_en"),say:q("q_en"),vis:`<div class="pic">${w.e}</div>`,opts:wordOpts(w,3,"en"),ans:w.e,after:[[w.en,"en"]]};
-  return{key:"l"+w.en,text:l<3?t("q_listen"):t("q_read"),say:l<3?[[t("q_listen"),L],[w.en,"en"]]:q("q_read"),vis:l>1?`<div class="word">${esc(cs(w.en))}</div>`:"",opts:picOpts(w,l===2?4:3),ans:w.e,after:[[w.en,"en"]]}},
+  if(l===4)return{...Q("q_en"),key:"le"+w.en,vis:`<div class="pic">${w.e}</div>`,opts:wordOpts(w,3,"en"),ans:w.e,after:[[w.en,"en"]]};
+  if(l===3)return{...Q("q_read"),key:"l"+w.en,vis:`<div class="word">${esc(cs(w.en))}</div>`,opts:picOpts(w,3),ans:w.e,after:[[w.en,"en"]]};
+  return{text:t("q_listen"),say:[[t("q_listen"),L],[w.en,"en"]],short:[[w.en,"en"]],key:"l"+w.en,vis:l===2?`<div class="word">${esc(cs(w.en))}</div>`:"",opts:picOpts(w,l===2?4:3),ans:w.e,after:[[w.en,"en"]]}},
 colnum(l){
-  const L=S.lang,sy=x=>[[t("q_listen2"),L],[x,"en"]];
-  if(l===1){const c=pick(COL),o=shuffle([c,...shuffle(COL.filter(x=>x!==c)).slice(0,2)]);return{key:"k"+c[0],text:t("q_listen2"),say:sy(c[0]),vis:"",opts:o.map(x=>({h:`<span class="sw" style="background:${x[1]}"></span>`,v:x[0]})),ans:c[0],after:[[c[0],"en"]]}}
-  if(l===4){const n=R(21,99),s=new Set([n]),rv=(n%10)*10+Math.floor(n/10);if(rv>=10)s.add(rv);for(const d of shuffle([10,-10,1,-1,20,-20])){if(s.size>=4)break;if(n+d>=10&&n+d<=99)s.add(n+d)}return{key:"k"+n,text:t("q_listen2"),say:sy(n),vis:"",opts:[...s].sort((a,b)=>a-b).map(v=>({h:String(v),v})),ans:n,after:[[n,"en"]]}}
-  const n=l===2?R(1,10):R(11,20);return{key:"k"+n,text:t("q_listen2"),say:sy(n),vis:"",opts:numOpts(n,4,1),ans:n,after:[[n,"en"]]}}
+  const L=S.lang,mk=(x,key,opts)=>({text:t("q_listen2"),say:[[t("q_listen2"),L],[x,"en"]],short:[[x,"en"]],key,vis:"",opts,ans:x});
+  if(l===1){const c=pick(COL),o=shuffle([c,...shuffle(COL.filter(x=>x!==c)).slice(0,2)]);return mk(c[0],"k"+c[0],o.map(x=>({h:`<span class="sw" style="background:${x[1]}"></span>`,v:x[0]})))}
+  if(l===4){const n=R(21,99),s=new Set([n]),rv=(n%10)*10+Math.floor(n/10);if(rv>=10)s.add(rv);for(const d of shuffle([10,-10,1,-1,20,-20])){if(s.size>=4)break;if(n+d>=10&&n+d<=99)s.add(n+d)}return mk(n,"k"+n,[...s].sort((a,b)=>a-b).map(v=>({h:String(v),v})))}
+  const n=l===2?R(1,10):R(11,20);return mk(n,"k"+n,numOpts(n,4,1))}
 };
 
 /* ---------- motor de juego ---------- */
-function startGame(id){G={id,i:0,n:10,first:0,last:"",lock:false,tries:0,item:null,streak:0,miss:0,run:0,acc0:unlocked(),lvUp:false};nextItem()}
+function startLevel(id,l){
+  const g=gs(id),c=g.cur&&g.cur.l===l&&g.cur.i<LEN[id]?g.cur:{l,i:0,f:0};
+  G={id,l,n:LEN[id],i:c.i,first:c.f,i0:c.i,last:"",lastQ:"",lock:false,tries:0,item:null,run:0};curWorld=worldOf(id);
+  if(!sessionT0)sessionT0=Date.now();nextItem();
+}
 function nextItem(){
-  if(G.i>=G.n)return endRound();
-  const lvl=Math.min(gs(G.id).lvl,MAXL[G.id]);let it,k=0;do{it=GEN[G.id](lvl)}while(it.key===G.last&&++k<6);
-  G.item=it;G.last=it.key;G.tries=0;G.lock=false;view="game";
-  let h=`<div class="row"><button class="ic" data-a="world" data-v="${curWorld}" aria-label="${t("home")}">${IC.back}</button><div class="bar"><i id="bar" style="width:${100*G.i/G.n}%"></i></div><span class="badge lv">${t("level")} ${lvl}</span><span class="badge" id="sc">⭐ ${S.stars}</span><button class="ic" data-a="rep" aria-label="${t("listen")}">${IC.spk}</button></div>`;
-  h+=`<div class="st stage" id="stage"><div class="row" style="justify-content:center;flex-wrap:nowrap"><span id="pl" style="width:84px;flex:none">${plush(S.ch)}</span><div class="q">${esc(it.text)}</div></div>`;
+  if(G.i>=G.n)return endLevel();
+  let it,k=0;do{it=GEN[G.id](G.l)}while(it.key===G.last&&++k<8);
+  const full=G.i===G.i0||it.text!==G.lastQ;G.item=it;G.last=it.key;G.lastQ=it.text;G.tries=0;G.lock=false;view="game";
+  let h=`<div class="row"><button class="ic" data-a="map" data-v="${G.id}" aria-label="${t("tomap")}">${IC.back}</button><div class="bar"><i id="bar" style="width:${100*G.i/G.n}%"></i></div><span class="badge lv">${t("level")} ${G.l}</span><span class="badge" id="sc">${G.i+1}/${G.n}</span><button class="ic" data-a="rep" aria-label="${t("listen")}">${IC.spk}</button></div>`;
+  h+=`<div class="st stage" id="stage"><div class="row" style="justify-content:center;flex-wrap:nowrap"><span id="pl" style="width:84px;flex:none">${plush(me())}</span><div class="q">${esc(it.text)}</div></div>`;
   if(it.vis)h+=`<div class="vis">${it.vis}</div>`;
   if(it.kind==="order"){
     h+=`<div class="slots">${it.pieces.map(p=>`<span class="slot">${it.ghost?esc(cs(p)):""}</span>`).join("")}</div><div class="opts">${shuffle([...it.pieces,...it.extra]).map(p=>`<button class="opt" data-a="piece" data-v="${esc(p)}">${esc(cs(p))}</button>`).join("")}</div>`;
@@ -441,35 +617,42 @@ function nextItem(){
   }
   app.innerHTML=h+"</div>";G.pos=0;
   if(it.kind==="trace")setupTrace(it.glyph);
-  say(it.say);
+  say(full?it.say:(it.short||[]));
 }
 function good(el){
-  const g=gs(G.id),ft=G.tries===0,gain=ft?2:1;G.lock=true;S.stars+=gain;let up=false;
-  if(ft){G.first++;G.streak++;G.run++;G.miss=0;if(G.streak>=3&&g.lvl<MAXL[G.id]){g.lvl++;G.streak=0;up=true;G.lvUp=true}}
-  else{G.run=0;G.streak=0;G.miss++;if(G.miss>=2&&g.lvl>1){g.lvl--;G.miss=0}}
-  save();
+  const g=gs(G.id),ft=G.tries===0;G.lock=true;
+  if(ft){G.first++;G.run++}else G.run=0;
+  g.cur={l:G.l,i:G.i+1,f:G.first};save();
   const box=(el||document.getElementById("stage")||app).getBoundingClientRect();burst(box.left+box.width/2,box.top+box.height/2,40);SND.ok();
   const p=document.querySelector("#pl svg");if(p)p.classList.add("hop");
-  const sc=document.getElementById("sc");if(sc){sc.textContent="⭐ "+S.stars;sc.classList.add("bump")}
   const bar=document.getElementById("bar");if(bar)bar.style.width=(100*(G.i+1)/G.n)+"%";
-  flo("+"+gain+" ⭐");if([3,5,7,10].includes(G.run))setTimeout(()=>flo(t("combo",{n:G.run}),"b"),250);
-  say([[pick(PRAISE[S.lang]),S.lang],...(G.item.after||[])]);
-  const me=G;setTimeout(()=>{if(G!==me||view!=="game")return;G.i++;if(up&&G.i<G.n)levelUp(g.lvl,()=>{if(G===me&&view==="game")nextItem()});else nextItem()},(G.item.after?2300:1500));
+  const pr=pick(PRAISE[S.lang]);flo(pr);if([3,5,10,15,20].includes(G.run))setTimeout(()=>flo(t("combo",{n:G.run}),"b"),250);
+  say([[pr,S.lang],...(G.item.after||[])]);
+  const m=G;setTimeout(()=>{if(G!==m||view!=="game")return;G.i++;nextItem()},(G.item.after?2300:1400));
 }
 function bad(el,msg){
   G.tries++;SND.no();if(el){el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad")}
   const st=document.getElementById("stage");
-  if(G.item.hint&&st&&!st.classList.contains("hint")){st.classList.add("hint");say([[t("retry"),S.lang],[t("hintc"),S.lang]])}
-  else if(G.tries===1||msg)say([[t(msg||"retry"),S.lang]]);
+  if(G.item.hint&&st&&!st.classList.contains("hint")){st.classList.add("hint");say([[t("hintc"),S.lang]])}
+  else if(G.tries===1||msg)say([[t(msg||"oops"),S.lang]]);
 }
-function endRound(){
-  const g=gs(G.id);g.rounds++;g.ok+=G.first;g.tot+=G.n;
-  const left=STICK.filter(s=>!S.st.includes(s));const stk=left.length?pick(left):"⭐";if(left.length)S.st.push(stk);
-  const nu=unlocked()>G.acc0;if(nu)S.ch.acc=unlocked()-1;save();
-  view="end";
-  app.innerHTML=`<div class="st stage end"><div class="stk">${stk}</div>${plush(S.ch,"hop")}<h1>${esc(t("bravo"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${g.lvl}</span><span class="badge">⭐ ${S.stars}</span></div>${nu?`<div class="q">${esc(t("newacc"))}</div>`:""}<div class="row" style="justify-content:center"><button class="big" data-a="game" data-v="${G.id}">${t("again")}</button><button class="pill" data-a="world" data-v="${curWorld}">${t(curWorld)}</button><button class="pill" data-a="home">${t("home")}</button></div></div>`;
-  SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,45),i*220));
-  say([[t("done"),S.lang],...(nu?[[t("newacc"),S.lang]]:[])]);
+function endLevel(){
+  const g=gs(G.id),n=G.n,f=G.first,stars=f>=n*.9?3:f>=n*.7?2:f>=n*.5?1:0,prev=g.done[G.l-1]||0;
+  g.tot+=n;g.ok+=f;g.cur=null;let gift=null,stk="";
+  if(stars){
+    g.done[G.l-1]=Math.max(prev,stars);
+    if(!prev){gift=ITEMS.find(i=>!S.own.includes(i.id))||null;if(gift){S.own.push(gift.id);S.wear[gift.slot]=gift.id}}
+    if(stars===3||!gift){const left=STICK.filter(s=>!S.st.includes(s));if(left.length){stk=pick(left);S.st.push(stk)}}
+  }
+  save();view="end";
+  const rest=S.limit>0&&sessionT0&&Date.now()-sessionT0>=S.limit*60000,hasNext=stars&&G.l<MAXL[G.id];
+  let h=`<div class="st stage end"><div class="stars3">${[1,2,3].map(k=>`<span class="${k<=stars?"f":""}" style="animation-delay:${k*.25}s">★</span>`).join("")}</div>${plush(me(),"hop")}<h1>${esc(t(stars?"lvl_pass":"lvl_fail"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${G.l}</span><span class="badge">${f}/${n}</span>${stk?`<span class="badge stkb">${stk}</span>`:""}</div>`;
+  if(gift)h+=`<div class="q">🎁 ${esc(t("gift"))}</div>`;
+  if(rest){h+=`<div class="q">${esc(t("rest"))}</div><div class="row" style="justify-content:center"><button class="big" data-a="home">${t("home")}</button></div>`;sessionT0=0}
+  else h+=`<div class="row" style="justify-content:center">${hasNext?`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l+1}">${t("next")}</button>`:`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`}${hasNext?`<button class="pill" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`:""}<button class="pill" data-a="map" data-v="${G.id}">${t("tomap")}</button>${gift?`<button class="pill" data-a="ward">${t("ward")}</button>`:""}</div>`;
+  app.innerHTML=h+"</div>";
+  if(stars){SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,45),i*220))}
+  say([[t(stars?"lvl_pass":"lvl_fail"),S.lang],...(gift?[[t("gift"),S.lang]]:[]),...(rest?[[t("rest"),S.lang]]:[])]);
 }
 
 /* ---------- repasar letras ---------- */
@@ -495,7 +678,7 @@ function setupTrace(g){
 }
 function traceScore(paint,core,tol){let cn=0,ch=0,pn=0,po=0;for(let i=3;i<paint.length;i+=16){const p=paint[i]>40;if(core[i]>128){cn++;if(p)ch++}if(p){pn++;if(tol[i]<40)po++}}return{cover:cn?ch/cn:0,spill:pn?po/pn:0}}
 function checkTrace(){
-  if(!TR||G.lock)return;
+  if(!TR||!G||G.lock)return;
   const d=c=>c.getContext("2d").getImageData(0,0,400,400).data;
   const r=traceScore(d(TR.c1),d(TR.core),d(TR.tol)),n=document.getElementById("note");
   if(r.spill>.3){if(n)n.textContent=t("inside");if(!TR.warned){TR.warned=true;bad(null,"inside")}}
@@ -505,28 +688,32 @@ function checkTrace(){
 
 /* ---------- eventos ---------- */
 app.addEventListener("click",e=>{
-  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;ensureAC();
   if(a!=="opt"&&a!=="piece")SND.tap();
-  if(a==="lang"){keepName();S.lang=v;save();view==="panel"?renderPanel():renderStart();say([[t(view==="panel"?"p_lang":"pick"),S.lang]])}
+  if(a==="lang"){keepName();S.lang=v;save();loadClips(v);view==="panel"?renderPanel():renderStart();if(view!=="panel")say([[t("hello"),S.lang]])}
   else if(a==="char"){keepName();S.ch.type=v;save();renderStart();say([[t(v),S.lang]])}
   else if(a==="me"){keepName();S.ch[b.dataset.k]=+v;save();renderStart()}
-  else if(a==="acc"){keepName();S.ch.acc=+v;save();renderStart()}
   else if(a==="go"){keepName();save();renderHome(true)}
-  else if(a==="start")renderStart();
-  else if(a==="home"){G=null;save();renderHome(false)}
-  else if(a==="world"){G=null;renderWorld(v)}
+  else if(a==="start"){stopSay();renderStart()}
+  else if(a==="home"){stopSay();save();renderHome(false)}
+  else if(a==="world")renderWorld(v);
+  else if(a==="map"){stopSay();renderMap(v)}
+  else if(a==="lvl"){const id=b.dataset.id,l=+v;if(isOpen(id,l))startLevel(id,l);else{SND.no();b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}}
   else if(a==="album")renderAlbum();
-  else if(a==="game")startGame(v);
+  else if(a==="ward"){stopSay();renderWard()}
+  else if(a==="wear"){const it=ITEMS.find(i=>i.id===v);if(it&&S.own.includes(v)){if(S.wear[it.slot]===v)delete S.wear[it.slot];else S.wear[it.slot]=v;save();renderWard();SND.ok()}}
   else if(a==="rep"){if(G&&G.item)say(G.item.say)}
-  else if(a==="case"){S.up=v==="1";save();renderPanel()}
-  else if(a==="voice"){S.voice=v==="1";save();renderPanel();say([[t("p_voice"),S.lang]])}
-  else if(a==="snd"){S.snd=v==="1";save();renderPanel();SND.ok()}
-  else if(a==="reset"){if(!resetArmed){resetArmed=true;b.textContent=t("p_sure")}else{S.g={};S.st=[];S.stars=0;S.ch.acc=0;save();renderPanel()}}
-  else if(a==="clr"){if(TR&&!G.lock){TR.c1.getContext("2d").clearRect(0,0,400,400);TR.warned=false;const n=document.getElementById("note");if(n)n.textContent=""}}
+  else if(a==="set"){S[b.dataset.k]=v==="1";save();renderPanel();if(b.dataset.k==="snd")SND.ok();if(b.dataset.k==="voice")say([[t("hello"),S.lang]])}
+  else if(a==="limit"){S.limit=+v;sessionT0=0;save();renderPanel()}
+  else if(a==="exp"){const x=document.getElementById("bk");try{x.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));x.focus();x.select()}catch(_){}}
+  else if(a==="imp"){const x=document.getElementById("bk"),n=document.getElementById("bkn");try{const r=JSON.parse(decodeURIComponent(escape(atob(x.value.trim()))));if(!r||typeof r!=="object"||!r.ch)throw 0;S=norm(r);save();loadClips(S.lang);renderPanel()}catch(_){if(n)n.textContent=t("p_bad")}}
+  else if(a==="reset"){if(!resetArmed){resetArmed=true;b.textContent=t("p_sure")}else{S.g={};S.st=[];S.own=[];S.wear={};save();renderPanel()}}
+  else if(a==="clr"){if(TR&&G&&!G.lock){TR.c1.getContext("2d").clearRect(0,0,400,400);TR.warned=false;const n=document.getElementById("note");if(n)n.textContent=""}}
   else if(a==="opt"){if(!G||G.lock||b.classList.contains("bad"))return;const o=G.item.opts[+b.dataset.i];if(o.v===G.item.ans){b.classList.add("good");good(b)}else bad(b)}
   else if(a==="piece"){if(!G||G.lock)return;const it=G.item;if(v===it.pieces[G.pos]){const s=document.querySelectorAll(".slot")[G.pos];s.textContent=cs(v);s.classList.add("f");b.classList.add("gone");G.pos++;SND.tap();if(G.pos===it.pieces.length)good(s)}else bad(b)}
 });
 function keepName(){const i=document.getElementById("nm");if(i)S.name=i.value.trim().slice(0,14)}
+loadClips(S.lang);loadClips("en");
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 renderStart();
 </script>
