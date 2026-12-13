@@ -7,13 +7,17 @@
 <meta name="claude:search" content="Juego educativo para niños de unos 6 años en catalán, castellano e inglés. El niño elige un peluche (oso, perro, gato, conejo, muñeca o uno hecho a su imagen) y juega a minijuegos de números, lectura, escritura e inglés con voz, niveles que se adaptan con un circuito de niveles, estrellas, monedas, una tienda de ropa para vestir al peluche y un álbum de pegatinas. Aspecto de fieltro con costuras, colores vivos y botones grandes. Kids learning game, math, reading, tracing letters.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Peluches">
 <meta name="theme-color" content="#E6F0FB">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(fonts/andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(fonts/andika-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+
 /* Mundo de fieltro: un solo tema claro a propósito. Costuras (bordes discontinuos) como motivo. */
 :root{--bg:#E6F0FB;--ink:#2B2350;--card:#fff;--pink:#FF6B8B;--sun:#FFC53D;--violet:#7A5CFA;--teal:#17A398;--amber:#F59F00;--ok:#30A46C;
 --disp:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Andika","Verdana",system-ui,sans-serif;color-scheme:light}
@@ -208,6 +212,34 @@ textarea{font:13px/1.3 ui-monospace,monospace;width:100%;border-radius:12px;bord
 .outfits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.ofit{display:flex;flex-direction:column;gap:4px;align-items:center}
 .ofth{width:100%;aspect-ratio:1/1.1;border-radius:14px;background:#F6F4FF;border:3px solid rgba(43,35,80,.12);padding:2px}.ofth svg{width:100%;height:100%}
 .ofth.empty{display:grid;place-items:center;border-style:dashed;font-family:var(--disp);font-size:22px;opacity:.5}.pill.sm{min-height:36px;padding:4px 12px;font-size:15px}
+/* sobres, colecciones, trofeos, regalo diario, puerta de padres */
+.pack{width:min(260px,70vw);aspect-ratio:3/4;border-radius:26px;background:linear-gradient(150deg,#FF8FB8,#B78CFF 55%,#6BB8FF);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--disp);font-size:26px;box-shadow:0 8px 0 rgba(43,35,80,.2),inset 0 0 0 6px rgba(255,255,255,.35);animation:wig 1.6s ease-in-out infinite;position:relative;overflow:hidden}
+.pack::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);animation:shine 2.4s linear infinite}
+.pack .pk{font-size:84px;line-height:1}.pack small{font-family:var(--body);font-size:17px;opacity:.95}
+@keyframes wig{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.03)}}@keyframes shine{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.packres{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.stc{width:132px;padding:12px 8px;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(43,35,80,.13);display:flex;flex-direction:column;align-items:center;gap:4px;animation:flip .6s both}
+.stc .se{font-size:64px;line-height:1.1}.stc b{font-family:var(--disp);font-size:18px}.stc small{font-size:14px;text-align:center;opacity:.8}
+.stc.nw{background:#FFF7DB;box-shadow:0 5px 0 #f1dd94}.stc.nw b{color:#E0457B}.stc.rp b{color:var(--teal)}
+@keyframes flip{0%{opacity:0;transform:rotateY(90deg) scale(.6)}100%{opacity:1;transform:none}}
+.hidden{display:none!important}
+.cdone{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#FFF1B8,#FFE0EC);border-radius:22px;padding:10px 16px;font-family:var(--disp);font-size:20px;animation:pop .5s both}
+.cdone svg{width:84px;height:84px;flex:none}
+.trob{display:flex;align-items:center;gap:12px;background:#EEF0FA;border-radius:22px;padding:8px 16px;font-family:var(--disp);font-size:20px;animation:pop .5s both}.trob .ti{font-size:48px}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ccard{padding:12px;display:flex;flex-direction:column;gap:8px}.ccard.done{box-shadow:0 6px 0 var(--sun),0 0 0 3px var(--sun)}
+.cct{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp);font-size:19px}
+.ccs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ccs span{aspect-ratio:1;border-radius:12px;background:#F1EEFB;display:grid;place-items:center;font-size:26px;color:#C9C1EE;font-family:var(--disp)}.ccs span.f{background:#FFF7DB;color:inherit}
+.ccp{display:flex;align-items:center;gap:10px;font-size:16px;background:#FFF7DB;border-radius:16px;padding:6px 10px}.ccp svg{width:76px;height:76px;flex:none}.ccard:not(.done) .ccp svg{opacity:.9}
+.tros{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.trs2{padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--disp);font-size:15px;text-align:center}.trs2 .ti{font-size:44px;line-height:1.1}.trs2.off .ti{filter:grayscale(1);opacity:.3}
+.tile.daily{background:linear-gradient(135deg,#FFB347,#FF6B8B)!important;color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.opts.six{display:grid;grid-template-columns:repeat(3,auto);justify-content:center}.opt.yn{min-width:120px}.opt.yn.yes{background:#DFF6E8;box-shadow:0 5px 0 #9fd9b6}.opt.yn.no{background:#FFE4E8;box-shadow:0 5px 0 #f3aab7}
+.sw.big{width:clamp(110px,22vw,150px);height:clamp(110px,22vw,150px);border-width:5px}
+.gate input{font-size:40px;width:150px;text-align:center;border-radius:18px;border:3px solid #d9d2f5;padding:8px;font-family:var(--disp)}
+.noc{color:#D6336C}
+details.code summary{cursor:pointer;font-family:var(--disp);font-size:18px;padding:6px 0}
+.pill.sm{min-height:40px;min-width:44px;padding:4px 12px;font-size:17px}
 </style>
 </head>
 <body>
@@ -230,7 +262,7 @@ count:{es:"Contar",ca:"Comptar",en:"Count"},add:{es:"Sumar",ca:"Sumar",en:"Add"}
 pat:{es:"Series",ca:"Sèries",en:"Patterns"},line:{es:"La rana",ca:"La granota",en:"Frog line"},money:{es:"Monedas",ca:"Monedes",en:"Money"},clock:{es:"El reloj",ca:"El rellotge",en:"The clock"},
 first:{es:"Letras",ca:"Lletres",en:"Letters"},readw:{es:"Leo palabras",ca:"Llegeixo paraules",en:"I read words"},syl:{es:"Sílabas",ca:"Síl·labes",en:"Word pieces"},
 trace:{es:"Repasar",ca:"Resseguir",en:"Trace"},spell:{es:"Escribo palabras",ca:"Escric paraules",en:"I write words"},
-listen:{es:"Escucha",ca:"Escolta",en:"Listen"},colnum:{es:"Colores y números",ca:"Colors i nombres",en:"Colours and numbers"},
+listen:{es:"Escucha",ca:"Escolta",en:"Listen"},
 q_count:{es:"¿Cuántos hay?",ca:"Quants n'hi ha?",en:"How many are there?"},
 q_series:{es:"¿Qué número falta?",ca:"Quin nombre falta?",en:"Which number is missing?"},
 q_add:{es:"¿Cuántos hay en total?",ca:"Quants n'hi ha en total?",en:"How many altogether?"},
@@ -290,7 +322,7 @@ rec_fail:{es:"No se ha podido guardar. Prueba otra vez.",ca:"No s'ha pogut desar
 rec_mic:{es:"No se puede usar el micrófono. Abre el juego desde jce119.github.io/club-peluches y permite el micrófono cuando lo pida.",ca:"No es pot fer servir el micròfon. Obre el joc des de jce119.github.io/club-peluches i permet el micròfon quan ho demani.",en:"The microphone can't be used. Open the game from jce119.github.io/club-peluches and allow the microphone when asked."},
 rec_local:{es:"Las grabaciones se guardan solo en este aparato: grabadlas en la tablet donde juega ella.",ca:"Les gravacions es desen només en aquest aparell: graveu-les a la tauleta on juga ella.",en:"Recordings are saved on this device only: record them on the tablet she plays on."},
 corner:{es:"Mi rincón",ca:"El meu racó",en:"My corner"},coloring:{es:"Colorear",ca:"Pintar",en:"Colouring"},
-corner_info:{es:"Cada 4 niveles llegas a un destino 🎁 que abre una página nueva y te regala pegatinas.",ca:"Cada 4 nivells arribes a una destinació 🎁 que obre una pàgina nova i et regala adhesius.",en:"Every 4 levels you reach a destination 🎁 that opens a new page and gives you stickers."},
+corner_info:{es:"Cada 4 niveles llegas a un destino 🎁: te da un sobre de pegatinas y abre paisajes y dibujos nuevos.",ca:"Cada 4 nivells arribes a una destinació 🎁: et dona un sobre d'adhesius i obre paisatges i dibuixos nous.",en:"Every 4 levels you reach a destination 🎁: it gives you a sticker pack and opens new scenes and drawings."},
 dest_lock:{es:"Llega a un destino",ca:"Arriba a una destinació",en:"Reach a destination"},dest_title:{es:"¡Destino alcanzado!",ca:"Destinació assolida!",en:"Destination reached!"},
 dest_scene:{es:"Has abierto una página del álbum: {n}",ca:"Has obert una pàgina de l'àlbum: {n}",en:"You opened an album page: {n}"},dest_color:{es:"Has abierto un dibujo para colorear: {n}",ca:"Has obert un dibuix per pintar: {n}",en:"You opened a colouring page: {n}"},dest_go:{es:"¡Vamos a verlo!",ca:"Anem a veure-ho!",en:"Let's see it!"},
 dest_v:{es:"¡Has llegado a un destino! Tienes un regalo.",ca:"Has arribat a una destinació! Tens un regal.",en:"You reached a destination! You have a present."},
@@ -300,21 +332,69 @@ rec_export:{es:"Guardar copia de la voz",ca:"Desar còpia de la veu",en:"Save vo
 rec_imported:{es:"Cargadas {n} grabaciones.",ca:"Carregades {n} gravacions.",en:"Loaded {n} recordings."},
 rec_share:{es:"La copia sirve para pasar la voz a otra tablet o para enviármela y ponerla como voz del juego para todos.",ca:"La còpia serveix per passar la veu a una altra tauleta o per enviar-me-la i posar-la com a veu del joc per a tothom.",en:"The copy lets you move the voice to another tablet, or send it to make it the game's voice for everyone."},
 restart:{es:"Empezar de nuevo",ca:"Tornar a començar",en:"Start again"},xpdone:{es:"Niveles y estrellas a cero. Las monedas y la ropa se mantienen.",ca:"Nivells i estrelles a zero. Les monedes i la roba es mantenen.",en:"Levels and stars reset. Coins and clothes are kept."},p_sure:{es:"¿Seguro? Toca otra vez",ca:"Segur? Toca una altra vegada",en:"Sure? Tap again"},
-p_local:{es:"El progreso se guarda solo en este dispositivo.",ca:"El progrés es desa només en aquest dispositiu.",en:"Progress is saved on this device only."}
+p_local:{es:"El progreso se guarda solo en este dispositivo.",ca:"El progrés es desa només en aquest dispositiu.",en:"Progress is saved on this device only."},
+e_num:{es:"Números",ca:"Nombres",en:"Numbers"},e_col:{es:"Colores",ca:"Colors",en:"Colours"},e_anim:{es:"Animales",ca:"Animals",en:"Animals"},e_house:{es:"Mi casa",ca:"La meva casa",en:"My house"},e_food:{es:"Comida",ca:"Menjar",en:"Food"},e_clo:{es:"Ropa",ca:"Roba",en:"Clothes"},e_body:{es:"Mi cuerpo",ca:"El meu cos",en:"My body"},
+q_isit:{es:"¿Es esto…?",ca:"És això…?",en:"Is it…?"},
+q_colobj:{es:"Escucha el color y toca lo que es de ese color.",ca:"Escolta el color i toca el que és d'aquest color.",en:"Listen to the colour and tap the thing that is that colour."},
+q_counten:{es:"Escucha el número y toca el grupo que tiene esos.",ca:"Escolta el nombre i toca el grup que en té tants.",en:"Listen to the number and tap the group with that many."},
+coll:{es:"Colecciones",ca:"Col·leccions",en:"Collections"},
+coll_info:{es:"Las pegatinas sirven para tres cosas: decorar los paisajes de tu álbum, completar colecciones (cada colección completa te regala algo exclusivo que no está en la tienda) y las repetidas se cambian por monedas.",ca:"Els adhesius serveixen per a tres coses: decorar els paisatges del teu àlbum, completar col·leccions (cada col·lecció completa et regala una cosa exclusiva que no és a la botiga) i els repetits es canvien per monedes.",en:"Stickers are for three things: decorating the scenes in your album, completing collections (each full collection gives you something exclusive that is not in the shop) and swapping repeats for coins."},
+coll_done:{es:"¡Colección completa! Premio exclusivo: {n}",ca:"Col·lecció completa! Premi exclusiu: {n}",en:"Collection complete! Exclusive prize: {n}"},
+coll_done_v:{es:"¡Has completado una colección! Tienes un premio exclusivo en tu armario.",ca:"Has completat una col·lecció! Tens un premi exclusiu al teu armari.",en:"You completed a collection! There is an exclusive prize in your wardrobe."},
+excl:{es:"Exclusivo",ca:"Exclusiu",en:"Exclusive"},prize:{es:"Premio",ca:"Premi",en:"Prize"},
+sobre:{es:"Sobre de pegatinas",ca:"Sobre d'adhesius",en:"Sticker pack"},sobre_tap:{es:"Toca el sobre para abrirlo",ca:"Toca el sobre per obrir-lo",en:"Tap the pack to open it"},
+sobre_v:{es:"¡Un sobre de pegatinas! Tócalo para abrirlo.",ca:"Un sobre d'adhesius! Toca'l per obrir-lo.",en:"A sticker pack! Tap it to open it."},
+newst:{es:"¡Nueva!",ca:"Nou!",en:"New!"},repe:{es:"Repe",ca:"Repe",en:"Repeat"},
+trophies:{es:"Mis trofeos",ca:"Els meus trofeus",en:"My trophies"},tro_info:{es:"Cada juego tiene 4 trofeos: bronce, plata, oro y diamante. Se ganan completando sus niveles y nunca se pierden.",ca:"Cada joc té 4 trofeus: bronze, plata, or i diamant. Es guanyen completant els nivells i no es perden mai.",en:"Each game has 4 trophies: bronze, silver, gold and diamond. You win them by completing its levels and you never lose them."},
+tro_new:{es:"¡Nuevo trofeo de {n}!",ca:"Nou trofeu de {n}!",en:"New {n} trophy!"},tro_v:{es:"¡Has ganado un trofeo nuevo!",ca:"Has guanyat un trofeu nou!",en:"You won a new trophy!"},
+tro1:{es:"bronce",ca:"bronze",en:"bronze"},tro2:{es:"plata",ca:"plata",en:"silver"},tro3:{es:"oro",ca:"or",en:"gold"},tro4:{es:"diamante",ca:"diamant",en:"diamond"},
+daily:{es:"Regalo de hoy",ca:"Regal d'avui",en:"Today's present"},daily_v:{es:"¡Aquí tienes tu regalo de hoy!",ca:"Aquí tens el teu regal d'avui!",en:"Here is your present for today!"},
+streak:{es:"{n} días seguidos",ca:"{n} dies seguits",en:"{n} days in a row"},cont:{es:"Seguir",ca:"Continuar",en:"Continue"},
+gate_q:{es:"Solo para adultos: ¿cuánto es {a} × {b}?",ca:"Només per a adults: quant fa {a} × {b}?",en:"Grown-ups only: what is {a} × {b}?"},gate_bad:{es:"No es correcto. Prueba con esta.",ca:"No és correcte. Prova amb aquesta.",en:"Not right. Try this one."},ok:{es:"Entrar",ca:"Entrar",en:"Enter"},
+p_expf:{es:"Guardar copia en un archivo",ca:"Desar còpia en un fitxer",en:"Save a copy to a file"},p_impf:{es:"Cargar copia desde un archivo",ca:"Carregar còpia des d'un fitxer",en:"Load a copy from a file"},
+p_bkh2:{es:"Guarda una copia de vez en cuando. Sirve para no perder nada si se borra el navegador y para pasar el progreso a otro aparato.",ca:"Desa una còpia de tant en tant. Serveix per no perdre res si s'esborra el navegador i per passar el progrés a un altre aparell.",en:"Save a copy now and then. It keeps everything safe if the browser is cleared and lets you move progress to another device."},
+p_pers1:{es:"Este aparato ha protegido los datos del juego.",ca:"Aquest aparell ha protegit les dades del joc.",en:"This device has protected the game data."},p_pers0:{es:"Este aparato podría borrar los datos si se queda sin espacio: guarda una copia.",ca:"Aquest aparell podria esborrar les dades si es queda sense espai: desa una còpia.",en:"This device might clear the data if it runs out of space: save a copy."},
+p_iframe:{es:"Para guardar archivos, abre el juego desde jce119.github.io/club-peluches.",ca:"Per desar fitxers, obre el joc des de jce119.github.io/club-peluches.",en:"To save files, open the game from jce119.github.io/club-peluches."},
+p_code:{es:"Copia en texto (alternativa)",ca:"Còpia en text (alternativa)",en:"Text copy (alternative)"},p_loaded:{es:"Copia cargada.",ca:"Còpia carregada.",en:"Copy loaded."},
+p_resetg:{es:"Reiniciar un juego: toca ↻ en su fila. Solo se vuelven a empezar sus niveles; monedas, ropa, pegatinas, trofeos y premios se mantienen.",ca:"Reiniciar un joc: toca ↻ a la seva fila. Només es tornen a començar els seus nivells; monedes, roba, adhesius, trofeus i premis es mantenen.",en:"Restart a game: tap ↻ on its row. Only its levels start again; coins, clothes, stickers, trophies and prizes are kept."},
+gdone:{es:"Juego reiniciado. Tus premios siguen contigo.",ca:"Joc reiniciat. Els teus premis continuen amb tu.",en:"Game restarted. Your prizes are still yours."},
+more_v:{es:"¡Y además, monedas!",ca:"I a més, monedes!",en:"And coins too!"}
 };
 for(const n of [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,100])T["q_ten"+n]={es:`¿Cuántos faltan para llegar a ${n}?`,ca:`Quants en falten per arribar a ${n}?`,en:`How many more to make ${n}?`};
-const VOZ=["dest_v","hello","girlP","dogP","duoP","girlL","dogL","duoL","catP","bunnyP","bearP","catL","bunnyL","bearL","bear","dog","cat","bunny","doll","me","duo","math","read","write","eng","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest","shop_v","need_v","bought_v"];
-const PRAISE={es:["¡Genial!","¡Toma ya!","¡Eres crack!","¡Súper!","¡Así se hace!","¡Brutal!","¡Qué máquina!","¡Bravo!","¡Lo has clavado!","¡Chócala!"],ca:["Genial!","Molt bé!","Ets crac!","Súper!","Així es fa!","Brutal!","Quina màquina!","Bravo!","L'has clavat!","Xoca-la!"],en:["Awesome!","Yes!","You rock!","Super!","Way to go!","Amazing!","Brilliant!","Bravo!","Nailed it!","High five!"]};
+const VOZ=["coll_done_v","sobre_v","tro_v","daily_v","dest_v","hello","girlP","dogP","duoP","girlL","dogL","duoL","catP","bunnyP","bearP","catL","bunnyL","bearL","bear","dog","cat","bunny","doll","me","duo","math","read","write","eng","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest","shop_v","need_v","bought_v"];
+const PRAISE={es:["¡Genial!","¡Toma ya!","¡Eres crack!","¡Súper!","¡Así se hace!","¡Brutal!","¡Qué máquina!","¡Bravo!","¡Lo has clavado!","¡Chócala!","¡Fantástico!","¡Qué bien lo haces!","¡Eres una estrella!","¡Perfecto!","¡Sigue así!","¡Increíble!"],ca:["Genial!","Molt bé!","Ets crac!","Súper!","Així es fa!","Brutal!","Quina màquina!","Bravo!","L'has clavat!","Xoca-la!","Fantàstic!","Que bé que ho fas!","Ets una estrella!","Perfecte!","Continua així!","Increïble!"],en:["Awesome!","Yes!","You rock!","Super!","Way to go!","Amazing!","Brilliant!","Bravo!","Nailed it!","High five!","Fantastic!","You are so good at this!","You are a star!","Perfect!","Keep it up!","Incredible!"]};
 const W=[["🌞","sol","sol","sun"],["🌙","lu-na","llu-na","moon"],["🏠","ca-sa","ca-sa","house"],["🐱","ga-to","gat","cat"],["🐶","pe-rro","gos","dog"],["🐻","o-so","os","bear"],["🐟","pez","peix","fish"],["🦆","pa-to","à-nec","duck"],["🍎","man-za-na","po-ma","apple"],["🍌","plá-ta-no","plà-tan","banana"],["🥛","le-che","llet","milk"],["🍞","pan","pa","bread"],["🌳","ár-bol","ar-bre","tree"],["🌸","flor","flor","flower"],["⭐","es-tre-lla","es-tre-lla","star"],["🚗","co-che","cot-xe","car"],["🚂","tren","tren","train"],["⚽","pe-lo-ta","pi-lo-ta","ball"],["📕","li-bro","lli-bre","book"],["🪑","si-lla","ca-di-ra","chair"],["🛏️","ca-ma","llit","bed"],["👟","za-pa-to","sa-ba-ta","shoe"],["🐮","va-ca","va-ca","cow"],["🐴","ca-ba-llo","ca-vall","horse"],["🐭","ra-tón","ra-to-lí","mouse"],["🐸","ra-na","gra-no-ta","frog"],["🦋","ma-ri-po-sa","pa-pa-llo-na","butterfly"],["🐝","a-be-ja","a-be-lla","bee"],["☂️","pa-ra-guas","pa-rai-gua","umbrella"],["🎈","glo-bo","glo-bus","balloon"],["🍓","fre-sa","ma-dui-xa","strawberry"],["🧀","que-so","for-mat-ge","cheese"],["🥚","hue-vo","ou","egg"],["✋","ma-no","mà","hand"],["👁️","o-jo","ull","eye"],["🦷","dien-te","dent","tooth"],["🔑","lla-ve","clau","key"],["🚪","puer-ta","por-ta","door"],["🕐","re-loj","re-llot-ge","clock"],["🎁","re-ga-lo","re-gal","present"],["🐘","e-le-fan-te","e-le-fant","elephant"],["🦁","le-ón","lle-ó","lion"],["🐵","mo-no","mi-co","monkey"],["🍐","pe-ra","pe-ra","pear"],["🍇","u-va","ra-ïm","grapes"],["🚲","bi-ci","bi-ci","bike"],["⛵","bar-co","vai-xell","boat"],["✈️","a-vión","a-vi-ó","plane"],["🌧️","llu-via","plu-ja","rain"]].map(a=>({e:a[0],es:a[1],ca:a[2],en:a[3]}));
 const COL=[["red","#E5484D"],["blue","#3B82F6"],["green","#30A46C"],["yellow","#FFD23F"],["orange","#F76B15"],["pink","#FF7EB6"],["purple","#8E4EC6"],["black","#1F1F1F"],["white","#FFFFFF"],["brown","#8B5E3C"]];
+const EV={
+e_anim:[["🐱","cat"],["🐶","dog"],["🐮","cow"],["🐷","pig"],["🐴","horse"],["🐑","sheep"],["🐔","hen"],["🦆","duck"],["🐰","rabbit"],["🐭","mouse"],["🐸","frog"],["🐟","fish"],["🐦","bird"],["🐻","bear"],["🦁","lion"],["🐯","tiger"],["🐘","elephant"],["🐵","monkey"],["🦒","giraffe"],["🐍","snake"],["🐢","turtle"],["🦓","zebra"],["🐧","penguin"],["🦉","owl"]],
+e_house:[["🛏️","bed"],["🪑","chair"],["🚪","door"],["🪟","window"],["🛁","bath"],["🚿","shower"],["🚽","toilet"],["🛋️","sofa"],["📺","TV"],["💡","light"],["🕰️","clock"],["🔑","key"],["🍽️","plate"],["🥄","spoon"],["☕","cup"],["🧸","teddy"],["📕","book"],["🪥","toothbrush"],["🧼","soap"],["🪞","mirror"],["🧹","broom"]],
+e_food:[["🍎","apple"],["🍌","banana"],["🍓","strawberry"],["🍇","grapes"],["🍊","orange"],["🍐","pear"],["🍉","watermelon"],["🥕","carrot"],["🍅","tomato"],["🥔","potato"],["🍞","bread"],["🧀","cheese"],["🥚","egg"],["🥛","milk"],["🍕","pizza"],["🍪","cookie"],["🍦","ice cream"],["🍰","cake"],["🍫","chocolate"],["🥪","sandwich"]],
+e_clo:[["👕","T-shirt"],["👖","trousers"],["👗","dress"],["👟","shoes"],["🧦","socks"],["🧢","cap"],["👒","hat"],["🧥","coat"],["🧤","gloves"],["🧣","scarf"],["👓","glasses"],["👜","bag"],["🩳","shorts"],["🥾","boots"],["🩱","swimsuit"],["🎒","backpack"]],
+e_body:[["✋","hand"],["🦶","foot"],["🦵","leg"],["💪","arm"],["👁️","eye"],["👂","ear"],["👃","nose"],["👄","mouth"],["🦷","tooth"],["👅","tongue"]]
+};
+const COLOBJ={red:["🍎","🍓","🚒","🍅"],yellow:["🍌","🌻","🐥","🧀"],green:["🐸","🥦","🍀","🌲"],blue:["🐳","💧","🫐","💙"],orange:["🍊","🥕","🎃"],pink:["🌸","🐷","🦩"],purple:["🍇","🍆","🔮"],brown:["🐻","🍫","🌰"],white:["☁️","⛄","🥚"]};
 const FRUIT=["🍎","🍓","🍊","🌸","⭐","🐞","🧁","🎈"];
-const STICK=["🌈","🦄","🚀","🎠","🍦","🧁","🎨","🪁","🐬","🦊","🐼","🐧","🦉","🐢","🐞","🌻","🍉","🍪","🎸","🥁","⛄","🏰","🎡","🧸","👑","🪐","🌵","🐙","🦕","🎂","🐳","🦋","🐝","🐌","🦔","🐿️","🦒","🦓","🐘","🦁","🐯","🐨","🐻","🐰","🐱","🐶","🐥","🦜","🦩","🐠","🐚","🌷","🌸","🌼","🍄","🍓","🍒","🍑","🍋","🥕","🍭","🍩","🧃","🎈","🎀","🎁","🪀","⚽","🛼","🚲","🚂","⛵","✈️","🚁","🌙","⭐","☀️","☁️","❄️","🔥"];
-const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["trace","spell"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","colnum"]}};
-const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",listen:"♪",colnum:"red 7"};
-const TIERS={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:3,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,colnum:4};
+const COLL=[
+ {n:{es:"Animales salvajes",ca:"Animals salvatges",en:"Wild animals"},s:["🦊","🐼","🐧","🦉","🐢","🦒","🦓","🐘","🦁","🐯"],x:"xwild"},
+ {n:{es:"Animalitos",ca:"Animalons",en:"Little animals"},s:["🐨","🐻","🐰","🐱","🐶","🐥","🦔","🐿️","🦜","🦩"],x:"xpets"},
+ {n:{es:"El mar",ca:"El mar",en:"The sea"},s:["🐬","🐙","🐳","🐠","🐚","🦀","🦈","🐡","🦞","🪼"],x:"xsea"},
+ {n:{es:"El jardín",ca:"El jardí",en:"The garden"},s:["🦋","🐝","🐌","🐞","🌻","🌷","🌸","🌼","🍄","🌵"],x:"xgarden"},
+ {n:{es:"Frutas",ca:"Fruites",en:"Fruit"},s:["🍉","🍓","🍒","🍑","🍋","🥕","🍍","🥝","🍇","🍌"],x:"xfruit"},
+ {n:{es:"Dulces",ca:"Llaminadures",en:"Sweets"},s:["🍦","🧁","🍪","🎂","🍭","🍩","🧃","🍬","🍫","🥞"],x:"xsweet"},
+ {n:{es:"Juguetes y fiesta",ca:"Joguines i festa",en:"Toys and parties"},s:["🎠","🪁","🎨","🎸","🥁","🧸","🎈","🎀","🎁","🪀"],x:"xtoys"},
+ {n:{es:"De viaje",ca:"De viatge",en:"Travel"},s:["🚀","🚲","🚂","⛵","✈️","🚁","🚗","🚌","🚒","🛴"],x:"xtravel"},
+ {n:{es:"El cielo",ca:"El cel",en:"The sky"},s:["🌈","🌙","⭐","☀️","☁️","❄️","🔥","⛄","🪐","⚡"],x:"xsky"},
+ {n:{es:"Fantasía",ca:"Fantasia",en:"Fantasy"},s:["🦄","🏰","👑","🎡","🦕","🐉","🧚","🔮","🪄","💎"],x:"xfantasy"},
+ {n:{es:"Deportes",ca:"Esports",en:"Sports"},s:["⚽","🛼","🏀","🎾","🏐","🥇","🏆","⛸️","🛹","🏓"],x:"xsport"},
+ {n:{es:"Comida rica",ca:"Menjar bo",en:"Yummy food"},s:["🍕","🍔","🌭","🥨","🧇","🍿","🥐","🥯","🌮","🍝"],x:"xfood"}
+];
+const STICK=COLL.flatMap(c=>c.s);
+const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["trace","spell"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","e_num","e_col","e_anim","e_house","e_food","e_clo","e_body"]}};
+const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",listen:"♪",e_num:"one 1",e_col:"red",e_anim:"🐱 cat",e_house:"🏠",e_food:"🍎",e_clo:"👕",e_body:"✋"};
+const TIERS={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:3,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,e_num:6,e_col:4,e_anim:5,e_house:5,e_food:5,e_clo:5,e_body:5};
 const PER=id=>TIERS[id]>=10?2:3;const MAXL={};for(const k in TIERS)MAXL[k]=TIERS[k]*PER(k);
 const tierOf=(id,l)=>Math.min(TIERS[id],Math.ceil(l/PER(id)));
-const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,listen:15,colnum:15};
+const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,listen:15,e_num:15,e_col:15,e_anim:15,e_house:15,e_food:15,e_clo:15,e_body:15};
 const lenOf=id=>Math.max(5,Math.round(LEN[id]*S.per/20));
 const CHARS=["girlP","duoP","dogP","catP","bunnyP","bearP","girlL","duoL","dogL","catL","bunnyL","bearL"];
 
@@ -593,6 +673,22 @@ ball:c=>`<circle cx="166" cy="166" r="17" fill="${c}"${O}/><path d="M150 160q16 
 frisbee:c=>`<ellipse cx="166" cy="160" rx="24" ry="9" fill="${c}"${O}/><ellipse cx="166" cy="158" rx="14" ry="4.500" fill="#fff" opacity=".35"/>`
 };
 BIGLIST.forEach(i=>{ITEMS.push(i);ITEM[i.id]=i});Object.assign(DRAW,D2);
+/* Exclusivos de colección: no se venden, se ganan completando una colección de pegatinas. */
+const EXCL=[
+ ["xwild","cape",()=>patFill("#F5A623",1),"Capa de leopardo","Capa de lleopard","Leopard cape"],
+ ["xpets","hoodie",()=>patFill("#FF8FB8",4),"Sudadera de corazones","Dessuadora de cors","Heart hoodie"],
+ ["xsea","mermaid",()=>"url(#diam)","Cola de sirena de cristal","Cua de sirena de vidre","Crystal mermaid tail"],
+ ["xgarden","fcrown2",()=>"url(#rainbowV)","Corona de rosas arcoíris","Corona de roses arc de Sant Martí","Rainbow rose crown"],
+ ["xfruit","heartbag",()=>patFill("#E5484D",1),"Bolso de fresita","Bossa de maduixa","Strawberry bag"],
+ ["xsweet","party",()=>patFill("#FF8FB8",2),"Gorro de caramelo","Barret de caramel","Candy party hat"],
+ ["xtoys","balloon",()=>"url(#rainbow)","Globo arcoíris","Globus arc de Sant Martí","Rainbow balloon"],
+ ["xtravel","herocape",()=>"url(#silver)","Capa de astronauta","Capa d'astronauta","Astronaut cape"],
+ ["xsky","wings",()=>"url(#gold)","Alas de sol","Ales de sol","Sun wings"],
+ ["xfantasy","dress2",()=>"url(#rainbowV)","Vestido de unicornio","Vestit d'unicorn","Unicorn dress"],
+ ["xsport","sneakers",()=>"url(#gold)","Zapatillas de oro de campeona","Bambes d'or de campiona","Champion's gold trainers"],
+ ["xfood","apron",()=>patFill("#E5484D",5),"Delantal de pícnic","Davantal de pícnic","Picnic apron"]
+];
+EXCL.forEach(([id,base,fill,es,ca,en])=>{const b=ITEM[base];const it={id,slot:b.slot,who:b.who,price:0,c:null,ex:true,base,n:{es,ca,en}};ITEMS.push(it);ITEM[id]=it;DRAW[id]=()=>DRAW[base](fill());if(VBI[base])VBI[id]=VBI[base]});
 Object.assign(VBI,{flowerhand:"138 84 48 96",book:"136 132 56 52",brush:"140 70 56 116",umbrella:"108 44 108 150",teddy:"126 124 70 72",mic:"144 98 48 84",kite:"146 -6 64 186",sceptre:"140 58 74 128",ball:"146 146 40 40",frisbee:"138 146 56 28",lei:"58 136 86 40",candy:"58 136 86 34",tie:"84 142 32 60",bell:"52 134 96 50",straw:"14 -6 172 70",santa:"36 -12 152 82",cowboy:"16 -4 168 64",pirate:"26 -12 148 64",unicorn:"34 -36 132 104",snowcrown:"28 -58 144 104",chefhat:"40 -36 120 82",beret:"40 6 136 56",catears:"34 -12 132 80"});
 const {plush,kindOf,STATIC_DEFS,GQ,CH}=(()=>{
 /* ---------- personajes de peluche: Pijamitas y Patitas largas ---------- */
@@ -695,10 +791,44 @@ return {plush,kindOf,STATIC_DEFS,GQ,CH};
 })();
 /* ---------- estado ---------- */
 const KEY="clubpeluches.v1";
-const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[]});
-function norm(r){const s=Object.assign(DEF(),r);s.ch=Object.assign(DEF().ch,r.ch||{});if(!CHARS.includes(s.ch.type))s.ch.type={duo:"duoP",dog:"dogP",cat:"catP",bunny:"bunnyP",bear:"bearP"}[s.ch.type]||"girlP";if(!Array.isArray(s.st))s.st=[];if(!Array.isArray(s.own))s.own=[];if(!s.col||typeof s.col!=="object")s.col={};if(!r.wearBy||!r.wearBy.g||!r.wearBy.p){const o=(r.wear&&typeof r.wear==="object")?r.wear:{};s.wearBy={g:{},p:{}};for(const k in o){const it=ITEM[o[k]];if(it){if(it.who!=="p")s.wearBy.g[k]=o[k];if(it.who!=="g")s.wearBy.p[k]=o[k]}}}delete s.wear;for(const kk of ["g","p"]){const m=s.wearBy[kk],n={};for(const sl in m){const it=ITEM[m[sl]];if(it)n[it.slot]=it.id}s.wearBy[kk]=n}s.own=s.own.filter(id=>ITEM[id]);if(!s.g||typeof s.g!=="object")s.g={};
-  const old=[null,"bow","party","flower","crown"][s.ch.acc|0];if(old){if(!s.own.includes(old))s.own.push(old)}delete s.ch.acc;
-  if(!["es","ca","en"].includes(s.lang))s.lang="es";s.coins=Math.max(0,+s.coins||0);if(!r.r11){s.g={};s.r11=true}if(!r.r14){s.g={};s.r14=true}if(!r.gift500){s.coins=(+s.coins||0)+500;s.gift500=true}if(!Array.isArray(s.outfits)||s.outfits.length!==4)s.outfits=[null,null,null,null];for(const k of ["dest","place","colr","pat"])if(!s[k]||typeof s[k]!=="object")s[k]={};s.unl=Math.max(0,+s.unl||0);if(!r.v7){s.per=10;s.v7=true;for(const k in s.g)if(s.g[k])s.g[k].cur=null}if(![10,15,20].includes(s.per))s.per=10;return s}
+const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true});
+const isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
+const STSET=new Set(STICK),HEX=/^#[0-9a-fA-F]{6}$/;
+function cleanWear(m){const o={};if(isObj(m))for(const k of SLOTS)if(typeof m[k]==="string"&&ITEM[m[k]]&&ITEM[m[k]].slot===k)o[k]=m[k];return o}
+/* Carga segura: solo se copian las claves conocidas y cada valor se valida (copias importadas incluidas). */
+function norm(r){
+  if(!isObj(r))r={};const s=DEF();
+  for(const k in s)if(Object.prototype.hasOwnProperty.call(r,k))s[k]=r[k];
+  ["up","voice","snd","unlockAll"].forEach(k=>{s[k]=s[k]!==false&&s[k]!==0&&s[k]!=="false";if(k==="unlockAll")s[k]=r.unlockAll===true});
+  if(!["es","ca","en"].includes(s.lang))s.lang="es";
+  s.name=typeof s.name==="string"?s.name.slice(0,14):"";
+  s.limit=[0,10,15,20,30].includes(+s.limit)?+s.limit:0;
+  s.coins=Math.max(0,Math.floor(+s.coins)||0);
+  s.ch={type:isObj(r.ch)&&typeof r.ch.type==="string"?r.ch.type:"girlP"};
+  if(!CHARS.includes(s.ch.type))s.ch.type={duo:"duoP",dog:"dogP",cat:"catP",bunny:"bunnyP",bear:"bearP"}[s.ch.type]||"girlP";
+  s.own=[...new Set((Array.isArray(s.own)?s.own:[]).filter(id=>typeof id==="string"&&ITEM[id]))];
+  const old=isObj(r.ch)?[null,"bow","party","flower","crown"][r.ch.acc|0]:null;if(old&&!s.own.includes(old))s.own.push(old);
+  if(isObj(r.wearBy)&&isObj(r.wearBy.g)&&isObj(r.wearBy.p))s.wearBy={g:cleanWear(r.wearBy.g),p:cleanWear(r.wearBy.p)};
+  else{const o=isObj(r.wear)?r.wear:{};s.wearBy={g:{},p:{}};for(const k in o){const it=ITEM[o[k]];if(it){if(it.who!=="p")s.wearBy.g[k]=o[k];if(it.who!=="g")s.wearBy.p[k]=o[k]}}s.wearBy={g:cleanWear(s.wearBy.g),p:cleanWear(s.wearBy.p)}}
+  s.outfits=[0,1,2,3].map(i=>{const o=Array.isArray(r.outfits)?r.outfits[i]:null;return isObj(o)?{g:cleanWear(o.g),p:cleanWear(o.p)}:null});
+  const nmap=(m,ok)=>{const o={};if(isObj(m))for(const k in m)if(ITEM[k]&&ok(m[k]))o[k]=+m[k];return o};
+  s.col=nmap(s.col,v=>Number.isInteger(+v)&&+v>=0&&+v<PAL.length);s.pat=nmap(s.pat,v=>Number.isInteger(+v)&&+v>=0&&+v<6);
+  s.st=[...new Set((Array.isArray(s.st)?s.st:[]).filter(e=>STSET.has(e)))];
+  const place={};if(isObj(s.place))for(const k in s.place){if(!/^\d+$/.test(k)||!Array.isArray(s.place[k]))continue;place[k]=s.place[k].filter(p=>isObj(p)&&STSET.has(p.e)).slice(0,60).map(p=>({e:p.e,x:Math.max(0,Math.min(100,+p.x||50)),y:Math.max(0,Math.min(100,+p.y||50))}))}s.place=place;
+  const colr={};if(isObj(s.colr))for(const k in s.colr){if(!/^\d+$/.test(k)||!isObj(s.colr[k]))continue;colr[k]={};for(const r2 in s.colr[k])if(/^\d+$/.test(r2)&&HEX.test(s.colr[k][r2]))colr[k][r2]=s.colr[k][r2]}s.colr=colr;
+  const gm={};if(isObj(s.g))for(const id in s.g){if(!TIERS[id]||!isObj(s.g[id]))continue;const g=s.g[id];gm[id]={done:(Array.isArray(g.done)?g.done:[]).slice(0,MAXL[id]).map(v=>Math.max(0,Math.min(3,v|0))),ok:Math.max(0,+g.ok||0),tot:Math.max(0,+g.tot||0),cur:isObj(g.cur)&&Number.isInteger(g.cur.l)&&Number.isInteger(g.cur.i)?{l:g.cur.l,i:g.cur.i,f:g.cur.f|0}:null}}s.g=gm;
+  const dest={};if(isObj(s.dest))for(const id in s.dest)if(TIERS[id]&&Array.isArray(s.dest[id]))dest[id]=[...new Set(s.dest[id].map(v=>v|0).filter(v=>v>0))];s.dest=dest;
+  const tro={};if(isObj(s.tro))for(const id in s.tro)if(TIERS[id])tro[id]=Math.max(0,Math.min(4,s.tro[id]|0));s.tro=tro;
+  s.cdone=[...new Set((Array.isArray(s.cdone)?s.cdone:[]).map(v=>v|0).filter(v=>v>=0&&v<COLL.length))];
+  s.day=typeof s.day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.day)?s.day:"";s.streak=Math.max(0,s.streak|0);
+  s.unl=Math.max(0,Math.floor(+s.unl)||0);
+  if(![10,15,20].includes(+s.per))s.per=10;else s.per=+s.per;
+  /* migraciones antiguas (se mantienen para copias viejas) */
+  if(!r.r11){s.g={};s.r11=true}if(!r.r14){s.g={};s.r14=true}
+  if(!r.gift500){s.coins+=500;s.gift500=true}
+  if(!r.v7){s.per=10;s.v7=true;for(const k in s.g)if(s.g[k])s.g[k].cur=null}
+  if(!r.v17)s._m17=true;s.v17=true;
+  return s}
 let S=DEF();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=norm(r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -717,7 +847,7 @@ const parts=(w,l)=>l==="en"?[...w.en]:w[l].split("-");
 const base=ch=>ch.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));if(l==="en"){for(let n=1;n<=99;n++)add(n);COL.forEach(c=>add(c[0]))}}return out}
+function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));if(l==="en"){for(let n=1;n<=100;n++)add(n);COL.forEach(c=>add(c[0]));for(const k in EV)EV[k].forEach(a=>add(a[1]))}}return out}
 const IC={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg>',
 spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
@@ -746,10 +876,11 @@ const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
 if("speechSynthesis" in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
 const CODE={es:"es-ES",ca:"ca-ES",en:"en-GB"};
 function voiceFor(l){const c=voices.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(l));if(!c.length)return null;const sc=v=>(/premium|enhanced|mejorad|millorad|siri|google|natural/i.test(v.name)?4:0)+(v.lang.replace("_","-")===CODE[l]?2:0);return c.sort((a,b)=>sc(b)-sc(a))[0]}
+const VFILE={"es": "a-es.11b2ac351e.json", "ca": "a-ca.dbc1f57722.json", "en": "a-en.8651408e0c.json"};
 const CLIPS={},BUF=new Map();let sayTok=0,curSrc=null;
 function loadClips(l){
   if(CLIPS[l])return CLIPS[l].p;const o={d:null,p:null};CLIPS[l]=o;
-  o.p=fetch("a-"+l+".json").then(r=>r.ok?r.json():null).then(d=>{o.d=d}).catch(()=>{o.d=null});return o.p;
+  o.p=fetch(VFILE[l]||("a-"+l+".json")).then(r=>r.ok?r.json():null).then(d=>{o.d=d}).catch(()=>{o.d=null});return o.p;
 }
 function clipB64(text,l){const set=CLIPS[l]&&CLIPS[l].d;return set?set[fnv(String(text))]||null:null}
 function presetBuf(text,l){
@@ -817,7 +948,7 @@ function renderRec(msg){
   <div class="row" style="justify-content:center"><button class="big ${MR?"live":""}" data-a="${MR?"recstop":"recgo"}">${MR?"■ "+t("rec_stop"):"● "+t("rec_go")}</button>${has&&!MR?`<button class="pill" data-a="recplay">▶ ${t("rec_play")}</button><button class="pill" data-a="recdel">${t("rec_del")}</button>`:""}</div>
   <div class="row" style="justify-content:center"><button class="pill" data-a="recprev">◀ ${t("rec_prev")}</button><button class="pill" data-a="recnext">${t("rec_next")} ▶</button><button class="pill" data-a="recpend">${t("rec_pend")}</button></div>
   <div class="pnote" id="recmsg">${msg?esc(msg):""}</div></div>
-  <div class="pnote">${t("rec_local")}</div><div class="row"><button class="pill" data-a="recexp">⬇︎ ${t("rec_export")}</button><button class="pill" data-a="recimp">⬆︎ ${t("rec_import")}</button><input type="file" id="recfile" accept=".json,application/json" hidden></div><div class="pnote">${t("rec_share")}</div>
+  <div class="pnote">${t("rec_local")}</div><div class="row">${inFrame?"":`<button class="pill" data-a="recexp">⬇︎ ${t("rec_export")}</button>`}<button class="pill" data-a="recimp">⬆︎ ${t("rec_import")}</button><input type="file" id="recfile" accept=".json,application/json" hidden></div><div class="pnote">${t("rec_share")}${inFrame?" "+t("p_iframe"):""}</div>
   <div class="reclist">${list.map((x,i)=>`<button class="recrow ${i===recIdx?"on":""}" data-a="recjump" data-v="${i}">${RECMAP.has(recLang+fnv(x))?"✓":"·"} ${esc(x)}</button>`).join("")}</div></div>`;
   app.innerHTML=h;
   const rf=document.getElementById("recfile");if(rf)rf.addEventListener("change",()=>{if(rf.files&&rf.files[0])recImport(rf.files[0])});
@@ -843,7 +974,8 @@ function flo(text,cls){const d=document.createElement("div");d.className="flo "+
 const me=()=>Object.assign({},S.ch,{wear:S.wearBy[kindOf(S.ch.type)],petWear:S.wearBy.p});
 
 /* ---------- pantallas ---------- */
-let view="start",curWorld="math",G=null,resetArmed=false,sessionT0=0;
+let view="start",curWorld="math",G=null,sessionT0=0,armK="",armT=0;
+const arm=(k,b)=>{if(armK===k&&Date.now()<armT){armK="";return true}armK=k;armT=Date.now()+4000;b.textContent=t("p_sure");return false};
 const worldOf=id=>Object.keys(WORLDS).find(w=>WORLDS[w].g.includes(id));
 function langPills(){return ["ca","es","en"].map(l=>`<button class="pill ${S.lang===l?"on":""}" data-a="lang" data-v="${l}">${l==="ca"?"Català":l==="es"?"Castellano":"English"}</button>`).join("")}
 function renderStart(){
@@ -857,16 +989,12 @@ function renderStart(){
 const COIN='<i class="cn"></i>';
 function renderHome(speak){
   view="home";G=null;
-  let h=`<div class="st hero"><button data-a="start" aria-label="${t("pick")}">${plush(me())}</button><h2 class="sp">${esc(S.name?t("hello_n",{n:S.name}):t("hello"))}</h2><span class="badge">${COIN} ${S.coins}</span><span class="badge">⭐ ${totalStars()}</span><button class="ic" id="gear" aria-label="${t("p_title")}">${IC.gear}</button></div><div class="note" id="note"></div><div class="tiles">`;
+  let h=`<div class="st hero"><button data-a="start" aria-label="${t("pick")}">${plush(me())}</button><h2 class="sp">${esc(S.name?t("hello_n",{n:S.name}):t("hello"))}</h2><span class="badge">${COIN} ${S.coins}</span><span class="badge">⭐ ${totalStars()}</span>${S.streak>1&&(S.day===today()||S.day===yesterday())?`<span class="badge">🔥 ${S.streak}</span>`:""}<button class="ic" data-a="gate" aria-label="${t("p_title")}">${IC.gear}</button></div><div class="tiles">${S.day!==today()?`<button class="st tile daily" data-a="daily"><span class="gl">🎁</span>${t("daily")}</button>`:""}`;
   for(const w in WORLDS)h+=`<button class="st tile" style="background:${WORLDS[w].c}" data-a="world" data-v="${w}"><span class="gl">${WORLDS[w].gl}</span>${t(w)}</button>`;
   h+=`<button class="st tile" style="background:#fff;color:var(--ink)" data-a="shop"><span class="gl">🛍️</span>${t("shop")}</button><button class="st tile" style="background:#fff;color:var(--ink)" data-a="ward"><span class="gl">👗</span>${t("ward")}<span class="lvt" style="background:#EEF0FA">${S.own.length}/${ITEMS.length}</span></button>`;
   h+=`<button class="st tile" style="background:var(--sun);color:var(--ink)" data-a="corner"><span class="gl">🎨</span>${t("corner")}<span class="lvt" style="background:rgba(255,255,255,.5)">🌟 ${S.st.length}</span></button></div>`;
   app.innerHTML=h;
-  const g=document.getElementById("gear");let tm=null;
-  g.addEventListener("pointerdown",()=>{tm=setTimeout(()=>{tm=null;renderPanel()},1300)});
-  ["pointerup","pointerleave","pointercancel"].forEach(e=>g.addEventListener(e,()=>{if(tm){clearTimeout(tm);tm=null;const n=document.getElementById("note");if(n)n.textContent=t("hold")}}));
-  g.addEventListener("contextmenu",e=>e.preventDefault());
-  if(speak)say([[t("hello"),S.lang]]);
+  if(speak)say(S.day!==today()?[[t("hello"),S.lang],[t("daily_v"),S.lang]]:[[t("hello"),S.lang]]);
 }
 function renderWorld(w){
   view="world";curWorld=w;G=null;
@@ -876,7 +1004,7 @@ function renderWorld(w){
 }
 const isOpen=(id,l)=>l===1||S.unlockAll||gs(id).done[l-2]>0;
 function renderMap(id){
-  view="map";resetArmed=false;G=null;curWorld=worldOf(id);
+  view="map";G=null;curWorld=worldOf(id);
   const g=gs(id),n=MAXL[id],xs=[24,50,76,50];let cur=0;
   for(let l=1;l<=n;l++)if(!cur&&isOpen(id,l)&&!(g.done[l-1]>0))cur=l;
   const items=[];for(let l=1;l<=n;l++){items.push({l});if(l%4===0&&l<n)items.push({d:l/4})}
@@ -892,16 +1020,12 @@ function renderMap(id){
   app.innerHTML=h+"</div></div>";
   const c=document.getElementById("n"+(cur||n));if(c&&c.scrollIntoView)try{c.scrollIntoView({block:"center"})}catch(e){}
 }
-function renderAlbum(){
-  view="album";
-  app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("album")}</h1></div><div class="st album">${STICK.map(s=>S.st.includes(s)?`<span class="f">${s}</span>`:"<span></span>").join("")}</div>`;
-}
 let cTab="body",cSel=null,cMode="shop",cMsg="";
 const kind=()=>kindOf(S.ch.type);
 const TABIC={body:"👕",bottom:"👗",head:"👑",hair:"🎀",eyes:"👓",face:"✨",neck:"📿",wrist:"⌚",bag:"👜",feet:"👟",back:"🦋",hand:"🎈",pet:"🐶"};
 const tabKind=tab=>tab==="pet"?"p":kind();
 const fitItems=tab=>tab==="pet"?ITEMS.filter(i=>i.who!=="g"):ITEMS.filter(i=>i.slot===tab&&(i.who==="a"||i.who===kind()));
-const modeItems=tab=>fitItems(tab).filter(i=>cMode==="shop"?!S.own.includes(i.id):S.own.includes(i.id));
+const modeItems=tab=>fitItems(tab).filter(i=>cMode==="shop"?!i.ex&&!S.own.includes(i.id):S.own.includes(i.id));
 const tabsNow=()=>SLOTS.filter(s=>modeItems(s).length).concat(S.ch.type.startsWith("duo")&&modeItems("pet").length?["pet"]:[]);
 const patSwatch=(hex,k)=>`<svg viewBox="0 0 40 40" width="100%" height="100%"><circle cx="20" cy="20" r="19" fill="${k?patFill(hex,k):hex}"/></svg>`;
 function renderCloset(){
@@ -915,29 +1039,73 @@ function renderCloset(){
   if(cMsg){h+=`<div class="q">${esc(cMsg)}</div>`}
   if(!sel){if(!cMsg)h+=`<div class="q">${t("choose")}</div>`}
   else if(cMode==="shop"){h+=`<div class="iname">${esc(sel.n[S.lang])}</div><div class="price">${COIN} ${sel.price}</div><div class="pnote">${t("have",{n:S.coins})} · <b class="${can?"okc":"noc"}">${can?t("left",{n:S.coins-sel.price}):t("need",{n:sel.price-S.coins})}</b></div><button class="big ${can?"":"off"}" data-a="buy">${t("buy")}</button>`}
-  else{h+=`<div class="iname">${esc(sel.n[S.lang])}</div>`;
+  else{h+=`<div class="iname">${esc(sel.n[S.lang])}</div>${sel.ex?`<span class="badge">⭐ ${t("excl")}</span>`:""}`;
     if(sel.c!=null){const hx=colHex(sel.id),pk=(S.pat[sel.id]|0);h+=`<div class="pnote">${t("color")}</div><div class="sws cols">${PAL.map((c,i)=>`<button class="sw ${(S.col[sel.id]!=null?S.col[sel.id]:sel.c)===i?"on":""}" style="background:${c}" data-a="icol" data-v="${i}" aria-label="${t("color")} ${i+1}"></button>`).join("")}</div><div class="pnote">${t("pattern")}</div><div class="sws cols">${PATK.map((_,k)=>`<button class="sw pw ${pk===k?"on":""}" data-a="ipat" data-v="${k}" aria-label="${t("pattern")} ${k+1}">${patSwatch(hx,k)}</button>`).join("")}</div>`}
     h+=`<button class="pill ${worn?"":"on"}" data-a="toggle">${worn?t("takeoff"):t("puton")}</button>`}
   h+=`</div></div><div class="st wlist">`;
   if(cMode==="ward"){h+=`<div class="row"><b>${t("outfits")}</b><span class="sp"></span><button class="pill" data-a="takeall">${t("takeall")}</button></div><div class="outfits">${[0,1,2,3].map(i=>{const o=S.outfits[i];return `<div class="ofit">${o?`<button class="ofth" data-a="ofwear" data-v="${i}" aria-label="${t("wearit")}">${plush(Object.assign({},S.ch,{wear:o[kind()]||{},petWear:o.p||{}}))}</button>`:`<div class="ofth empty">${i+1}</div>`}<button class="pill sm" data-a="ofsave" data-v="${i}">${t("savehere")}</button></div>`}).join("")}</div>`}
   h+=`<div class="tabs">${tabs.map(tb=>`<button class="tab ${tb===cTab?"on":""}" data-a="ctab" data-v="${tb}"><span>${TABIC[tb]}</span>${t("s_"+tb)}</button>`).join("")}</div><div class="items">`;
-  h+=list.map(i=>{const w=S.wearBy[tk][i.slot]===i.id;return `<button class="item shopi ${cSel===i.id?"on":""} ${cMode==="shop"&&S.coins<i.price?"far":""}" data-a="citem" data-v="${i.id}" aria-label="${esc(i.n[S.lang])}">${itemSVG(i.id)}<span class="tag">${cMode==="shop"?COIN+" "+i.price:(w?"✓":"&nbsp;")}</span></button>`}).join("");
+  h+=list.map(i=>{const w=S.wearBy[tk][i.slot]===i.id;return `<button class="item shopi ${cSel===i.id?"on":""} ${cMode==="shop"&&S.coins<i.price?"far":""}" data-a="citem" data-v="${i.id}" aria-label="${esc(i.n[S.lang])}">${itemSVG(i.id)}<span class="tag">${cMode==="shop"?COIN+" "+i.price:(w?"✓":(i.ex?"⭐":"&nbsp;"))}</span></button>`}).join("");
   app.innerHTML=h+"</div></div></div>";
 }
-function renderPanel(){
-  view="panel";resetArmed=false;
-  let rows="";for(const w in WORLDS)WORLDS[w].g.forEach(id=>{const g=gs(id);rows+=`<tr><td>${t(id)}</td><td>${gDone(id)}/${MAXL[id]}</td><td>${gStars(id)}</td><td>${g.tot?Math.round(100*g.ok/g.tot)+" %":"–"}</td></tr>`});
+let PERSIST=null;
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).then(p=>{PERSIST=!!p}).catch(()=>{})}catch(e){}
+let gateAns=0;
+function renderGate(msg){
+  view="gate";const a=R(6,9),b=R(6,9);gateAns=a*b;
+  app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("p_title")}</h1></div><div class="st panel gate"><div class="q">${esc(t("gate_q",{a,b}))}</div>${msg?`<div class="pnote noc">${esc(msg)}</div>`:""}<div class="row" style="justify-content:center"><input id="gin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="${esc(t("gate_q",{a,b}))}"><button class="big" data-a="gok">${t("ok")}</button></div></div>`;
+  const inp=document.getElementById("gin");if(inp){try{inp.focus()}catch(e){}inp.addEventListener("keydown",e=>{if(e.key==="Enter")checkGate()})}
+}
+function checkGate(){const inp=document.getElementById("gin"),v=inp?inp.value.trim():"";if(v!==""&&+v===gateAns)renderPanel();else renderGate(t("gate_bad"))}
+function renderPanel(msg){
+  view="panel";
+  let rows="";for(const w in WORLDS)WORLDS[w].g.forEach(id=>{const g=gs(id);rows+=`<tr><td>${t(id)}</td><td>${gDone(id)}/${MAXL[id]}</td><td>${gStars(id)}</td><td>${g.tot?Math.round(100*g.ok/g.tot)+" %":"–"}</td><td>${S.tro[id]?TROPH[S.tro[id]]:"–"}</td><td>${gDone(id)||g.cur?`<button class="pill sm" data-a="resetgame" data-v="${id}" aria-label="${t("restart")}">↻</button>`:""}</td></tr>`});
   const tg=(k,a,l0,l1)=>`<div class="row"><b class="pl">${t(k)}</b><button class="pill ${S[a]?"on":""}" data-a="set" data-k="${a}" data-v="1">${l1}</button><button class="pill ${S[a]?"":"on"}" data-a="set" data-k="${a}" data-v="0">${l0}</button></div>`;
   app.innerHTML=`<div class="row"><h1>${t("p_title")}</h1><span class="sp"></span><button class="pill on" data-a="home">${t("close")}</button></div><div class="st panel">
+  ${msg?`<div class="q">${esc(msg)}</div>`:""}
   <div class="row"><b class="pl">${t("p_lang")}</b>${langPills()}</div>
   ${tg("p_case","up","abc","ABC")}${tg("p_voice","voice","OFF","ON")}${tg("p_snd","snd","OFF","ON")}${tg("p_unlock","unlockAll",t("p_un0"),t("p_un1"))}
   <div class="row"><b class="pl">${t("p_per")}</b>${[10,15,20].map(m=>`<button class="pill ${S.per===m?"on":""}" data-a="per" data-v="${m}">${m}</button>`).join("")}</div>
   <div class="row"><b class="pl">${t("p_limit")}</b>${[0,10,15,20,30].map(m=>`<button class="pill ${S.limit===m?"on":""}" data-a="limit" data-v="${m}">${m?m+" min":"OFF"}</button>`).join("")}</div>
-  <h2>${t("p_prog")} · ⭐ ${totalStars()} · ${COIN} ${S.coins}</h2><div class="tw"><table><tr><th></th><th>${t("p_lvl")}</th><th>⭐</th><th>${t("p_first")}</th></tr>${rows}</table></div>
-  <h2>${t("p_bk")}</h2><div class="pnote">${t("p_bkh")} ${t("p_local")}</div><textarea id="bk" rows="3" spellcheck="false"></textarea>
-  <div class="row"><button class="pill" data-a="exp">${t("p_exp")}</button><button class="pill" data-a="imp">${t("p_imp")}</button><span class="pnote" id="bkn"></span></div>
-  <h2>${t("rec_title")}</h2><div class="pnote">${t("rec_intro")}</div><div><button class="pill on" data-a="rec">🎙️ ${t("rec_title")}</button></div>
-  <div class="row"><button class="pill" data-a="resetxp">${t("p_resetxp")}</button><button class="pill" data-a="reset">${t("p_reset")}</button><span class="pnote" id="rxn"></span></div></div>`;
+  <h2>${t("p_prog")} · ⭐ ${totalStars()} · ${COIN} ${S.coins}</h2><div class="pnote">${t("p_resetg")}</div><div class="tw"><table><tr><th></th><th>${t("p_lvl")}</th><th>⭐</th><th>${t("p_first")}</th><th>🏆</th><th></th></tr>${rows}</table></div>
+  <h2>${t("p_bk")}</h2><div class="pnote">${t("p_bkh2")} ${PERSIST===true?t("p_pers1"):PERSIST===false?t("p_pers0"):""}</div>
+  <div class="row">${inFrame?`<span class="pnote">${t("p_iframe")}</span>`:`<button class="pill on" data-a="expf">⬇︎ ${t("p_expf")}</button>`}<button class="pill" data-a="impf">⬆︎ ${t("p_impf")}</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div>
+  <details class="code"><summary>${t("p_code")}</summary><div class="pnote">${t("p_bkh")}</div><textarea id="bk" rows="3" spellcheck="false"></textarea>
+  <div class="row"><button class="pill" data-a="exp">${t("p_exp")}</button><button class="pill" data-a="imp">${t("p_imp")}</button><span class="pnote" id="bkn"></span></div></details>
+  <h2>${t("rec_title")}</h2><div class="pnote">${t("rec_intro")}</div><div><button class="pill on" data-a="rec">🎙️ ${t("rec_title")}</button></div></div>`;
+  const bf=document.getElementById("bkfile");if(bf)bf.addEventListener("change",()=>{if(bf.files&&bf.files[0])loadBackupFile(bf.files[0])});
+}
+function loadState(r){const o=r&&r.club==="peluches"&&r.state?r.state:r;if(!o||typeof o!=="object"||!o.ch)throw 0;S=norm(o);if(S._m17){for(const id in MAXL)S.tro[id]=Math.max(S.tro[id]|0,trOf(id));delete S._m17}checkColl();save();loadClips(S.lang)}
+function loadBackupFile(file){const fr=new FileReader();fr.onload=()=>{try{loadState(JSON.parse(fr.result));renderPanel(t("p_loaded"))}catch(e){renderPanel(t("p_bad"))}};fr.readAsText(file)}
+
+/* ---------- premios: sobres de pegatinas, colecciones, trofeos y regalo diario ---------- */
+const today=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return today(d)};
+const TROPH=["🏆","🥉","🥈","🥇","💎"],TROC=[0,25,50,100,200];
+const trOf=id=>{const r=gDone(id)/MAXL[id];return r>=1?4:r>=.75?3:r>=.5?2:r>=.25?1:0};
+const collOf=e=>COLL.findIndex(c=>c.s.includes(e));
+function checkColl(){const out=[];COLL.forEach((c,i)=>{if(!S.cdone.includes(i)&&c.s.every(e=>S.st.includes(e))){S.cdone.push(i);if(!S.own.includes(c.x))S.own.push(c.x);S.coins+=100;out.push(i)}});return out}
+/* Cada pegatina del sobre: 3 de cada 4 veces sale una que aún no tienes; las repetidas valen 5 monedas. */
+function drawStickers(n){const res=[];for(let i=0;i<n;i++){const left=STICK.filter(x=>!S.st.includes(x));let e;if(left.length&&Math.random()<.75)e=pick(left);else e=pick(STICK);const isNew=!S.st.includes(e);if(isNew)S.st.push(e);else S.coins+=5;res.push({e,isNew})}const done=checkColl();save();return{res,done}}
+const stCard=(r,i)=>{const ci=collOf(r.e),c=COLL[ci],have=c.s.filter(x=>S.st.includes(x)).length;return `<div class="stc ${r.isNew?"nw":"rp"}" style="animation-delay:${.15+i*.3}s"><span class="se">${r.e}</span><b>${r.isNew?t("newst"):t("repe")+" +5 "+COIN}</b><small>${esc(c.n[S.lang])} ${have}/10</small></div>`};
+const collBanner=i=>{const c=COLL[i],it=ITEM[c.x];return `<div class="cdone">${itemSVG(c.x)}<span>${esc(t("coll_done",{n:it.n[S.lang]}))}<br><span class="badge">+100 ${COIN}</span></span></div>`};
+let PACK=null;
+function showPack(title,pk,extra,buttons,voice){
+  view="pack";PACK={pk,voice};
+  app.innerHTML=`<div class="st stage end"><h1>${esc(title)}</h1><button class="pack" data-a="packopen"><span class="pk">✨</span><span>${t("sobre")}</span><small>${t("sobre_tap")}</small></button>
+  <div class="packres hidden" id="packres">${pk.res.map(stCard).join("")}</div><div class="stage hidden" id="packafter" style="padding:0;gap:14px">${pk.done.map(collBanner).join("")}${extra||""}<div class="row" style="justify-content:center">${buttons}</div></div></div>`;
+  say(voice||[[t("sobre_v"),S.lang]]);
+}
+function openPack(btn){
+  if(!PACK)return;const pk=PACK.pk;btn.classList.add("hidden");document.getElementById("packres").classList.remove("hidden");
+  SND.win();const r=document.getElementById("packres").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);
+  setTimeout(()=>{const a=document.getElementById("packafter");if(a)a.classList.remove("hidden")},400+pk.res.length*300);
+  const sp=[];if(pk.done.length)sp.push([t("coll_done_v"),S.lang]);else sp.push([pick(PRAISE[S.lang]),S.lang]);say(sp);PACK=null;
+}
+function claimDaily(){
+  const td=today();if(S.day===td){renderHome(false);return}
+  S.streak=S.day===yesterday()?S.streak+1:1;S.day=td;const c=20+Math.min(30,5*(S.streak-1));S.coins+=c;const pk=drawStickers(2);save();
+  showPack(t("daily"),pk,`<div class="row" style="justify-content:center"><span class="badge big2">+${c} ${COIN}</span>${S.streak>1?`<span class="badge big2">🔥 ${esc(t("streak",{n:S.streak}))}</span>`:""}</div>`,`<button class="big" data-a="home">${t("cont")}</button>`,[[t("daily_v"),S.lang]]);
 }
 
 /* ---------- destinos y "Mi rincón": álbum de pegatinas y colorear ---------- */
@@ -947,7 +1115,13 @@ const SCN=[
  {n:{es:"El espacio",ca:"L'espai",en:"Outer space"},bg:`<rect width="400" height="300" fill="#1E1A4D"/>${[[30,40],[90,120],[150,30],[220,90],[300,40],[360,130],[60,220],[180,250],[260,200],[340,260],[120,180],[380,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.500" fill="#fff"/>`).join("")}<circle cx="320" cy="80" r="36" fill="#F3E9C6"/><circle cx="308" cy="70" r="7" fill="#DCCFA6"/><circle cx="332" cy="96" r="5" fill="#DCCFA6"/><circle cx="90" cy="230" r="44" fill="#B78CFF"/><ellipse cx="90" cy="230" rx="74" ry="14" fill="none" stroke="#FFB347" stroke-width="6"/>`},
  {n:{es:"El fondo del mar",ca:"El fons del mar",en:"Under the sea"},bg:`<defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD0F0"/><stop offset="1" stop-color="#1F78B4"/></linearGradient></defs><rect width="400" height="300" fill="url(#sk3)"/><path d="M0 260Q200 236 400 260V300H0Z" fill="#F2D597"/>${[40,110,300,360].map(x=>`<path d="M${x} 262q-14 -30 0 -60q14 -30 0 -60" fill="none" stroke="#3FA34D" stroke-width="8" stroke-linecap="round"/>`).join("")}${[[200,80],[214,50],[190,30],[250,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#fff" stroke-width="2.500" opacity=".8"/>`).join("")}`},
  {n:{es:"El castillo",ca:"El castell",en:"The castle"},bg:`<rect width="400" height="300" fill="#FFE1EC"/><path d="M0 230Q200 190 400 230V300H0Z" fill="#9BD58C"/><rect x="140" y="110" width="120" height="110" fill="#E9DDF7"/><rect x="120" y="80" width="40" height="140" fill="#D9C8F2"/><rect x="240" y="80" width="40" height="140" fill="#D9C8F2"/><path d="M116 82L140 40L164 82ZM236 82L260 40L284 82Z" fill="#B78CFF"/><path d="M180 220v-44a20 20 0 0 1 40 0v44Z" fill="#8B5E3C"/><path d="M140 110h120" stroke="#C9B6F2" stroke-width="8" stroke-dasharray="12 8"/>`},
- {n:{es:"La granja",ca:"La granja",en:"The farm"},bg:`<rect width="400" height="300" fill="#CDEBFF"/><circle cx="60" cy="50" r="26" fill="#FFE45C"/><path d="M0 190H400V300H0Z" fill="#A6D86E"/><path d="M0 230h400M0 262h400" stroke="#8CC05A" stroke-width="5"/><rect x="250" y="110" width="110" height="90" fill="#E5484D"/><path d="M240 112L305 60L370 112Z" fill="#B8323A"/><rect x="290" y="150" width="30" height="50" fill="#fff"/><path d="M290 150l30 50M320 150l-30 50" stroke="#E5484D" stroke-width="4"/><path d="M20 184h160" stroke="#fff" stroke-width="5"/>${[30,70,110,150].map(x=>`<path d="M${x} 170v28" stroke="#fff" stroke-width="5"/>`).join("")}`}
+ {n:{es:"La granja",ca:"La granja",en:"The farm"},bg:`<rect width="400" height="300" fill="#CDEBFF"/><circle cx="60" cy="50" r="26" fill="#FFE45C"/><path d="M0 190H400V300H0Z" fill="#A6D86E"/><path d="M0 230h400M0 262h400" stroke="#8CC05A" stroke-width="5"/><rect x="250" y="110" width="110" height="90" fill="#E5484D"/><path d="M240 112L305 60L370 112Z" fill="#B8323A"/><rect x="290" y="150" width="30" height="50" fill="#fff"/><path d="M290 150l30 50M320 150l-30 50" stroke="#E5484D" stroke-width="4"/><path d="M20 184h160" stroke="#fff" stroke-width="5"/>${[30,70,110,150].map(x=>`<path d="M${x} 170v28" stroke="#fff" stroke-width="5"/>`).join("")}`},
+ {n:{es:"La selva",ca:"La selva",en:"The jungle"},bg:`<rect width="400" height="300" fill="#C8F1D6"/><circle cx="330" cy="58" r="28" fill="#FFE45C"/><path d="M0 222Q200 196 400 222V300H0Z" fill="#5FB878"/><path d="M0 262Q100 248 200 262T400 258V300H0Z" fill="#4FB3E8"/><path d="M110 0q12 40 0 80M180 0q-12 50 4 96M260 0q12 34 0 66" stroke="#3FA34D" stroke-width="5" fill="none" stroke-linecap="round"/>${[[48,96],[350,110]].map(([x,y])=>`<rect x="${x-8}" y="${y}" width="16" height="${226-y}" fill="#8B5E3C"/><g fill="#2FA46B"><ellipse cx="${x}" cy="${y}" rx="56" ry="18" transform="rotate(-28 ${x} ${y})"/><ellipse cx="${x}" cy="${y}" rx="56" ry="18" transform="rotate(28 ${x} ${y})"/><ellipse cx="${x}" cy="${y-6}" rx="18" ry="46" fill="#3FA34D"/></g>`).join("")}<g fill="#FF6B8B"><circle cx="150" cy="214" r="7"/><circle cx="250" cy="210" r="7"/></g>`},
+ {n:{es:"La ciudad",ca:"La ciutat",en:"The city"},bg:`<rect width="400" height="300" fill="#CFE8FF"/><circle cx="60" cy="50" r="24" fill="#FFE45C"/>${[[16,120,72,"#FF9DB8"],[96,78,82,"#B78CFF"],[186,140,62,"#6BB8FF"],[256,98,72,"#FFB347"],[336,128,56,"#6EE7A8"]].map(([x,y,w,c])=>{let r=`<rect x="${x}" y="${y}" width="${w}" height="${240-y}" fill="${c}"/>`;for(let yy=y+14;yy<224;yy+=28)for(let xx=x+10;xx+12<=x+w-6;xx+=22)r+=`<rect x="${xx}" y="${yy}" width="12" height="14" rx="2" fill="#FFF6C9"/>`;return r}).join("")}<rect y="240" width="400" height="60" fill="#6B7280"/><path d="M0 270H400" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>`},
+ {n:{es:"La nieve",ca:"La neu",en:"The snow"},bg:`<rect width="400" height="300" fill="#DDEEFF"/>${[[40,40],[120,70],[210,30],[300,60],[370,90],[80,120],[250,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join("")}<path d="M0 196Q100 166 200 192T400 180V300H0Z" fill="#fff"/>${[[70,200],[330,190],[280,214]].map(([x,y])=>`<rect x="${x-6}" y="${y-10}" width="12" height="22" fill="#8B5E3C"/><path d="M${x} ${y-96}L${x+34} ${y-40}H${x-34}Z M${x} ${y-70}L${x+42} ${y-8}H${x-42}Z" fill="#2FA46B"/><path d="M${x} ${y-96}L${x+14} ${y-74}H${x-14}Z" fill="#fff"/>`).join("")}`},
+ {n:{es:"El circo",ca:"El circ",en:"The circus"},bg:`<rect width="400" height="300" fill="#FFF1D6"/><path d="M0 236H400V300H0Z" fill="#F2D597"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M200 62L${80+i*30} 140H${110+i*30}Z" fill="${i%2?"#fff":"#E5484D"}"/>`).join("")}${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${86+i*28.5}" y="140" width="28.500" height="96" fill="${i%2?"#E5484D":"#fff"}"/>`).join("")}<path d="M176 236V190Q200 166 224 190V236Z" fill="#7A0F3A"/><path d="M200 62V30" stroke="#2B2350" stroke-width="4"/><path d="M200 30L230 40L200 50Z" fill="#FFC53D"/><path d="M20 40Q110 70 200 40T380 40" fill="none" stroke="#2B2350" stroke-width="2"/>${[40,80,120,160,240,280,320,360].map((x,i)=>`<path d="M${x} ${48+Math.sin(i)*6}l8 18h-16z" fill="${["#FF6B8B","#FFC53D","#6BB8FF","#6EE7A8"][i%4]}"/>`).join("")}`},
+ {n:{es:"El parque",ca:"El parc",en:"The park"},bg:`<rect width="400" height="300" fill="#CDEBFF"/><circle cx="340" cy="56" r="26" fill="#FFE45C"/><path d="M0 190H400V300H0Z" fill="#8CD17D"/><path d="M150 300Q190 240 240 190H270Q220 250 210 300Z" fill="#F7E3B5"/><path d="M40 190L70 90L100 190M70 90H160M130 90L160 190" fill="none" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/><path d="M100 90V150M130 90V150" stroke="#2B2350" stroke-width="2"/><rect x="94" y="148" width="42" height="8" rx="3" fill="#8B5E3C"/><rect x="300" y="200" width="80" height="10" rx="4" fill="#8B5E3C"/><path d="M308 210V232M372 210V232M300 188H380" stroke="#8B5E3C" stroke-width="6"/><rect x="250" y="110" width="12" height="80" fill="#8B5E3C"/><circle cx="256" cy="98" r="32" fill="#5FB878"/>`},
+ {n:{es:"De acampada",ca:"D'acampada",en:"Camping night"},bg:`<rect width="400" height="300" fill="#1E2A5A"/>${[[30,30],[90,70],[150,25],[230,60],[300,30],[360,80],[60,130],[200,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.500" fill="#fff"/>`).join("")}<circle cx="320" cy="70" r="30" fill="#F3E9C6"/><circle cx="332" cy="62" r="28" fill="#1E2A5A"/><path d="M0 220Q200 196 400 220V300H0Z" fill="#2E5E3F"/><path d="M60 236L140 120L220 236Z" fill="#FF8A3D"/><path d="M140 120L140 236M120 236L140 190L160 236Z" fill="#B8541A"/><path d="M270 244l50-14M276 230l40 16" stroke="#8B5E3C" stroke-width="9" stroke-linecap="round"/><path d="M296 232Q280 210 296 186Q300 206 310 196Q322 218 306 234Z" fill="#FFC53D"/><path d="M298 232Q292 218 300 206Q306 222 304 232Z" fill="#E5484D"/>`}
 ];
 const PG_=d=>d; // regiones para colorear
 const CPG=[
@@ -956,9 +1130,15 @@ const CPG=[
  {n:{es:"Mi perro",ca:"El meu gos",en:"My dog"},r:["M120 290Q110 190 200 180Q290 190 280 290Z","M170 290Q166 230 200 222Q234 230 230 290Z","M200 110m-70 0a70 62 0 1 0 140 0a70 62 0 1 0 -140 0","M134 80Q90 70 86 120Q100 150 134 140Z","M266 80Q310 70 314 120Q300 150 266 140Z","M200 136m-34 0a34 24 0 1 0 68 0a34 24 0 1 0 -68 0","M200 126m-10 0a10 7 0 1 0 20 0a10 7 0 1 0 -20 0","M150 176Q200 196 250 176L252 188Q200 210 148 188Z","M278 260Q330 250 320 210Q300 240 274 236Z"]},
  {n:{es:"El pez",ca:"El peix",en:"The fish"},r:["M200 150m-100 0a100 62 0 1 0 200 0a100 62 0 1 0 -200 0","M296 150L370 100V200Z","M170 92Q200 50 240 94Z","M180 208Q206 250 240 206Z","M170 92Q160 150 170 208L190 210Q180 150 190 90Z","M226 92Q216 150 226 208L246 206Q236 150 246 94Z","M140 136m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0","M60 70m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0","M80 40m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0","M40 290Q30 240 50 200Q70 240 60 290Z","M330 290Q320 250 340 220Q360 250 350 290Z"]},
  {n:{es:"El cohete",ca:"El coet",en:"The rocket"},r:["M170 90H230V230H170Z","M170 90Q200 20 230 90Z","M200 140m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0","M170 180L130 240H170Z","M230 180L270 240H230Z","M176 230H224L200 292Z","M188 230H212L200 268Z","M320 70m-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0","M60 60l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z","M330 220l6 12 13 2-9 9 2 13-12-6-11 6 2-13-10-9 14-2z"]},
- {n:{es:"El arcoíris",ca:"L'arc de Sant Martí",en:"The rainbow"},r:[...[0,1,2,3,4,5].map(i=>{const R=170-i*20,r=R-20;return `M${200-R} 240A${R} ${R} 0 0 1 ${200+R} 240H${200+r}A${r} ${r} 0 0 0 ${200-r} 240Z`}),"M20 250Q20 220 50 222Q60 196 90 206Q120 200 120 236Q130 260 100 262H40Q20 262 20 250Z","M280 250Q280 220 310 222Q320 196 350 206Q380 200 380 236Q390 260 360 262H300Q280 262 280 250Z","M60 60m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0"]}
+ {n:{es:"El arcoíris",ca:"L'arc de Sant Martí",en:"The rainbow"},r:[...[0,1,2,3,4,5].map(i=>{const R=170-i*20,r=R-20;return `M${200-R} 240A${R} ${R} 0 0 1 ${200+R} 240H${200+r}A${r} ${r} 0 0 0 ${200-r} 240Z`}),"M20 250Q20 220 50 222Q60 196 90 206Q120 200 120 236Q130 260 100 262H40Q20 262 20 250Z","M280 250Q280 220 310 222Q320 196 350 206Q380 200 380 236Q390 260 360 262H300Q280 262 280 250Z","M60 60m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0"]},
+ {n:{es:"El gato",ca:"El gat",en:"The cat"},r:["M130 290Q120 190 200 180Q280 190 270 290Z","M200 250m-40 0a40 30 0 1 0 80 0a40 30 0 1 0 -80 0","M200 120m-62 0a62 62 0 1 0 124 0a62 62 0 1 0 -124 0","M150 84L146 30L190 64Z","M250 84L254 30L210 64Z","M178 112m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0","M222 112m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0","M192 134H208L200 146Z","M268 270Q340 262 330 200Q326 180 312 190Q318 240 266 244Z","M40 60m-22 0a22 22 0 1 0 44 0a22 22 0 1 0 -44 0"]},
+ {n:{es:"La mariposa",ca:"La papallona",en:"The butterfly"},r:["M200 150Q120 30 76 108Q66 172 200 162Z","M200 150Q280 30 324 108Q334 172 200 162Z","M200 168Q110 180 118 244Q160 276 200 178Z","M200 168Q290 180 282 244Q240 276 200 178Z","M200 180m-11 0a11 66 0 1 0 22 0a11 66 0 1 0 -22 0","M200 110m-15 0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0","M132 110m-17 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0","M268 110m-17 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0","M150 222m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0","M250 222m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"]},
+ {n:{es:"El coche",ca:"El cotxe",en:"The car"},r:["M60 196H340V250H60Z","M118 196L150 140H262L302 196Z","M158 150H200V192H138Z","M210 150H254L284 192H210Z","M120 252m-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0","M120 252m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0","M280 252m-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0","M280 252m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0","M324 206H340V224H324Z","M10 284H390V296H10Z","M350 54m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"]},
+ {n:{es:"El helado",ca:"El gelat",en:"The ice cream"},r:["M150 168H250L200 290Z","M168 150m-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0","M232 150m-34 0a34 34 0 1 0 68 0a34 34 0 1 0 -68 0","M200 106m-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0","M200 64m-12 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0","M70 70l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z","M330 90l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z","M60 250m-24 0a24 24 0 1 0 48 0a24 24 0 1 0 -48 0","M340 240m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0"]},
+ {n:{es:"La tortuga",ca:"La tortuga",en:"The turtle"},r:["M0 250H400V300H0Z","M110 200Q110 110 200 110Q290 110 290 200Z","M170 165m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0","M230 165m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0","M200 135m-14 0a14 14 0 1 0 28 0a14 14 0 1 0 -28 0","M100 200H300V216H100Z","M322 194m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0","M130 216H160V248H130Z","M240 216H270V248H240Z","M100 204L72 214L100 214Z","M50 100m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0"]},
+ {n:{es:"El barco",ca:"El vaixell",en:"The boat"},r:["M0 232Q50 216 100 232T200 232T300 232T400 232V300H0Z","M90 200H310L280 240H120Z","M196 60H204V200H196Z","M204 72L290 192H204Z","M196 92L120 192H196Z","M204 60L240 70L204 80Z","M60 60m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0","M260 60Q260 40 285 42Q295 24 320 34Q345 30 345 56Q352 74 328 76H276Q260 76 260 60Z","M150 266m-10 0a10 6 0 1 0 20 0a10 6 0 1 0 -20 0"]}
 ];
-const REW=[];for(let i=0;i<6;i++){REW.push(["scene",i]);REW.push(["color",i])}
+const REW=[];for(let i=0;i<Math.max(SCN.length,CPG.length);i++){if(SCN[i])REW.push(["scene",i]);if(CPG[i])REW.push(["color",i])}
 const PAL12=["#E5484D","#FF8A3D","#FFD23F","#7CCB5B","#2FA46B","#4FB3E8","#3B6FD9","#8E4EC6","#FF8FB8","#8B5E3C","#2B2350","#FFFFFF"];
 const destReached=(id,k)=>{const g=gs(id);for(let l=(k-1)*4+1;l<=k*4;l++)if(!(g.done[l-1]>0))return false;return true};
 const destClaimed=(id,k)=>(S.dest[id]||[]).includes(k);
@@ -966,20 +1146,23 @@ function claimDest(id,k){
   if(!destReached(id,k)){SND.no();return}
   if(destClaimed(id,k)){renderCorner();return}
   (S.dest[id]=S.dest[id]||[]).push(k);
-  const left=STICK.filter(s=>!S.st.includes(s)),got=shuffle(left).slice(0,4);got.forEach(s=>S.st.push(s));
-  let rew=null;if(S.unl<REW.length){rew=REW[S.unl];S.unl++}
-  const bonus=got.length<4?30:0;S.coins+=bonus;save();
-  view="destend";const nm=rew?(rew[0]==="scene"?SCN:CPG)[rew[1]].n[S.lang]:"";
-  app.innerHTML=`<div class="st stage end"><div class="stk">🎁</div><h1>${esc(t("dest_title"))}</h1>${got.length?`<div class="row" style="justify-content:center;font-size:44px">${got.join(" ")}</div>`:""}${bonus?`<span class="badge big2">+${bonus} ${COIN}</span>`:""}${rew?`<div class="q">${esc(t(rew[0]==="scene"?"dest_scene":"dest_color",{n:nm}))}</div>`:""}
-  <div class="row" style="justify-content:center">${rew?`<button class="big" data-a="${rew[0]==="scene"?"scene":"cpage"}" data-v="${rew[1]}">${t("dest_go")}</button>`:""}<button class="pill" data-a="map" data-v="${id}">${t("tomap")}</button></div></div>`;
-  SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,50),i*220));say([[t("dest_v"),S.lang]]);
+  const pk=drawStickers(3);let rew=null;if(S.unl<REW.length){rew=REW[S.unl];S.unl++}
+  const bonus=rew?0:40;S.coins+=bonus;save();
+  const nm=rew?(rew[0]==="scene"?SCN:CPG)[rew[1]].n[S.lang]:"";
+  const extra=(rew?`<div class="q">${esc(t(rew[0]==="scene"?"dest_scene":"dest_color",{n:nm}))}</div>`:"")+(bonus?`<span class="badge big2">+${bonus} ${COIN}</span>`:"");
+  const btns=(rew?`<button class="big" data-a="${rew[0]==="scene"?"scene":"cpage"}" data-v="${rew[1]}">${t("dest_go")}</button>`:"")+`<button class="pill" data-a="map" data-v="${id}">${t("tomap")}</button>`;
+  showPack(t("dest_title"),pk,extra,btns,[[t("dest_v"),S.lang],[t("sobre_v"),S.lang]]);
+  SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,50),i*220));
 }
 const unlocked=(type,i)=>REW.slice(0,S.unl).some(r=>r[0]===type&&r[1]===i);
 function renderCorner(){
   view="corner";G=null;
   const thumb=(type,i)=>{const ok=unlocked(type,i),L=type==="scene"?SCN:CPG;return ok?`<button class="st ctile" data-a="${type==="scene"?"scene":"cpage"}" data-v="${i}">${type==="scene"?`<svg viewBox="0 0 400 300">${SCN[i].bg}${(S.place[i]||[]).map(p=>`<text x="${p.x*4}" y="${p.y*3}" font-size="34" text-anchor="middle" dominant-baseline="central">${p.e}</text>`).join("")}</svg>`:cpageSVG(i,"")}<span>${esc(L[i].n[S.lang])}</span></button>`:`<div class="st ctile lockd"><span class="lk">🔒</span><span>${t("dest_lock")}</span></div>`};
   app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("corner")}</h1><span class="sp"></span><span class="badge">🌟 ${S.st.length}/${STICK.length}</span></div>
-  <div class="pnote">${t("corner_info")}</div><h2>📒 ${t("album")}</h2><div class="cgrid">${SCN.map((_,i)=>thumb("scene",i)).join("")}</div><h2>🖍️ ${t("coloring")}</h2><div class="cgrid">${CPG.map((_,i)=>thumb("color",i)).join("")}</div>`;
+  <div class="pnote">${t("corner_info")}</div>
+  <h2>🌟 ${t("coll")} · ${S.cdone.length}/${COLL.length}</h2><div class="pnote">${t("coll_info")}</div><div class="ccards">${COLL.map((c,i)=>{const have=c.s.filter(x=>S.st.includes(x)).length,done=S.cdone.includes(i);return `<div class="st ccard ${done?"done":""}"><div class="cct"><b>${esc(c.n[S.lang])}</b><span>${have}/10</span></div><div class="ccs">${c.s.map(e=>S.st.includes(e)?`<span class="f">${e}</span>`:"<span>?</span>").join("")}</div><div class="ccp">${itemSVG(c.x)}<span>${done?"✓":"🔒"} ${t("prize")}: ${esc(ITEM[c.x].n[S.lang])}</span></div></div>`}).join("")}</div>
+  <h2>🏆 ${t("trophies")}</h2><div class="pnote">${t("tro_info")}</div><div class="tros">${Object.keys(MAXL).map(id=>{const v=S.tro[id]|0;return `<div class="st trs2 ${v?"":"off"}"><span class="ti">${TROPH[v]}</span><span>${t(id)}</span><small>${v?t("tro"+v):"–"}</small></div>`}).join("")}</div>
+  <h2>📒 ${t("album")}</h2><div class="cgrid">${SCN.map((_,i)=>thumb("scene",i)).join("")}</div><h2>🖍️ ${t("coloring")}</h2><div class="cgrid">${CPG.map((_,i)=>thumb("color",i)).join("")}</div>`;
 }
 let stSel=-1;
 function renderScene(i){
@@ -1002,7 +1185,9 @@ function renderCPage(i){
 }
 function b64ab(ab){const u=new Uint8Array(ab);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 function abb64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
-function recExport(){const o={club:"peluches-voz",v:1,clips:{}};RECMAP.forEach((ab,k)=>o.clips[k]=b64ab(ab));const blob=new Blob([JSON.stringify(o)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="voz-club-de-los-peluches.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},4000)}
+const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+function saveFile(name,obj){const blob=new Blob([JSON.stringify(obj)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},4000)}
+function recExport(){const o={club:"peluches-voz",v:1,clips:{}};RECMAP.forEach((ab,k)=>o.clips[k]=b64ab(ab));saveFile("voz-club-de-los-peluches.json",o)}
 function recImport(file){const fr=new FileReader();fr.onload=()=>{try{const o=JSON.parse(fr.result);if(!o||o.club!=="peluches-voz")throw 0;let n=0;for(const k in o.clips){recPut(k,abb64(o.clips[k]));n++}renderRec(t("rec_imported",{n}))}catch(e){renderRec(t("p_bad"))}};fr.readAsText(file)}
 
 /* ---------- generadores de ejercicios ---------- */
@@ -1019,6 +1204,14 @@ const SKIPF={es:/^(h|ll|ch|qu)/,ca:/^(h|ll|ch|qu)/,en:/^(sh|ch|th|kn|ey)/};
 const CONF=["bv","ckqzs","gj","iy"];
 const ABC="abcdefgilmnoprstuv";
 const COINS={100:["1 €","e1"],200:["2 €","e2"],10:["10","c10"],20:["20","c20"],50:["50","c50"],500:["5 €","b5"],1000:["10 €","b10"],2000:["20 €","b20"]};
+const YN=()=>[{h:"👍",v:1,c:"pic2 yn yes"},{h:"👎",v:0,c:"pic2 yn no"}];
+/* Vocabulario de inglés con dibujos: 1 escucha 3 dibujos · 2 escucha 4 · 3 ¿es esto…? sí/no · 4 escucha 6 · 5 lee la palabra */
+function genVocab(id,l){
+  const L=S.lang,list=EV[id].map(a=>({e:a[0],en:a[1]})),w=pick(list);
+  const opts=n=>shuffle([w,...shuffle(list.filter(x=>x!==w)).slice(0,n-1)]).map(x=>({h:x.e,v:x.en,c:"pic2"}));
+  if(l===3){const yes=Math.random()<.5,sh=yes?w:pick(list.filter(x=>x!==w));return{text:t("q_isit"),say:[[t("q_isit"),L],[w.en,"en"]],short:[[w.en,"en"]],key:"yn"+w.en+sh.en,vis:`<div class="pic">${sh.e}</div>`,opts:YN(),ans:yes?1:0,after:[[sh.en,"en"]]}}
+  if(l===5)return{...Q("q_read"),key:"vr"+w.en,vis:`<div class="word">${esc(cs(w.en))}</div>`,opts:opts(4),ans:w.en,after:[[w.en,"en"]]};
+  return{text:t("q_listen"),say:[[t("q_listen"),L],[w.en,"en"]],short:[[w.en,"en"]],key:"v"+w.en,vis:"",opts:opts(l===1?3:l===2?4:6),ans:w.en,after:[[w.en,"en"]]}}
 const GEN={
 count(l){
   if(l<=6){const [a,b]=[[1,3],[1,5],[3,7],[4,10],[6,15],[10,20]][l-1],n=R(a,b);return{...Q("q_count"),key:"c"+n,vis:objs(n,pick(FRUIT)),opts:numOpts(n,l<=2?3:4,1),ans:n,hint:1}}
@@ -1135,11 +1328,22 @@ listen(l){
   if(l===4)return{...Q("q_en"),key:"le"+w.en,vis:`<div class="pic">${w.e}</div>`,opts:wordOpts(w,3,"en"),ans:w.e,after:[[w.en,"en"]]};
   if(l===3)return{...Q("q_read"),key:"l"+w.en,vis:`<div class="word">${esc(cs(w.en))}</div>`,opts:picOpts(w,3),ans:w.e,after:[[w.en,"en"]]};
   return{text:t("q_listen"),say:[[t("q_listen"),L],[w.en,"en"]],short:[[w.en,"en"]],key:"l"+w.en,vis:l===2?`<div class="word">${esc(cs(w.en))}</div>`:"",opts:picOpts(w,l===2?4:3),ans:w.e,after:[[w.en,"en"]]}},
-colnum(l){
-  const L=S.lang,mk=(x,key,opts)=>({text:t("q_listen2"),say:[[t("q_listen2"),L],[x,"en"]],short:[[x,"en"]],key,vis:"",opts,ans:x});
-  if(l===1){const c=pick(COL),o=shuffle([c,...shuffle(COL.filter(x=>x!==c)).slice(0,2)]);return mk(c[0],"k"+c[0],o.map(x=>({h:`<span class="sw" style="background:${x[1]}"></span>`,v:x[0]})))}
-  if(l===4){const n=R(21,99),s=new Set([n]),rv=(n%10)*10+Math.floor(n/10);if(rv>=10)s.add(rv);for(const d of shuffle([10,-10,1,-1,20,-20])){if(s.size>=4)break;if(n+d>=10&&n+d<=99)s.add(n+d)}return mk(n,"k"+n,[...s].sort((a,b)=>a-b).map(v=>({h:String(v),v})))}
-  const n=l===2?R(1,10):R(11,20);return mk(n,"k"+n,numOpts(n,4,1))}
+e_num(l){
+  const L=S.lang,mk=(x,key,opts,q)=>({text:t(q||"q_listen2"),say:[[t(q||"q_listen2"),L],[String(x),"en"]],short:[[String(x),"en"]],key,vis:"",opts,ans:x,after:[[String(x),"en"]]});
+  if(l===1){const n=R(1,5);return mk(n,"n"+n,numOpts(n,3,1,5))}
+  if(l===2){const n=R(1,10),s=new Set([n]);for(const d of shuffle([-1,1,-2,2,3,-3,4,-4])){if(s.size>=3)break;if(n+d>=1&&n+d<=10)s.add(n+d)}const e=pick(FRUIT);return mk(n,"ng"+n,shuffle([...s]).map(v=>({h:objs(v,e,{sm:true}),v,c:"grp"})),"q_counten")}
+  if(l===3){const n=R(1,10);return mk(n,"n"+n,numOpts(n,4,1,10))}
+  if(l===4){const n=R(11,20);return mk(n,"n"+n,numOpts(n,4,11,20))}
+  if(l===5){const n=R(1,10)*10;return mk(n,"n"+n,numOpts(n/10,4,1,10).map(o=>({h:String(o.v*10),v:o.v*10})))}
+  const n=R(21,99),s=new Set([n]),rv=(n%10)*10+Math.floor(n/10);if(rv>=10&&rv!==n)s.add(rv);for(const d of shuffle([10,-10,1,-1,20,-20])){if(s.size>=4)break;if(n+d>=10&&n+d<=99)s.add(n+d)}
+  return mk(n,"n"+n,[...s].sort((a,b)=>a-b).map(v=>({h:String(v),v})))},
+e_col(l){
+  const L=S.lang,cmap=Object.fromEntries(COL),all=COL.map(c=>c[0]),sw=x=>`<span class="sw" style="background:${cmap[x]}"></span>`;
+  const mk=(c,key,opts,q,vis,ans)=>({text:t(q),say:[[t(q),L],[c,"en"]],short:[[c,"en"]],key,vis:vis||"",opts,ans:ans==null?c:ans,after:[[c,"en"]]});
+  if(l<=2){const pool=l===1?["red","blue","green","yellow"]:all,c=pick(pool),o=shuffle([c,...shuffle(pool.filter(x=>x!==c)).slice(0,l===1?2:3)]);return mk(c,"k"+c,o.map(x=>({h:sw(x),v:x})),"q_listen2")}
+  if(l===3){const three=shuffle(Object.keys(COLOBJ)).slice(0,3),c=three[0];return mk(c,"ko"+c+three.join(""),shuffle(three).map(x=>({h:pick(COLOBJ[x]),v:x,c:"pic2"})),"q_colobj")}
+  const c=pick(all),yes=Math.random()<.5,shown=yes?c:pick(all.filter(x=>x!==c)),it=mk(c,"ky"+c+shown,YN(),"q_isit",`<span class="sw big" style="background:${cmap[shown]}"></span>`,yes?1:0);it.after=[[shown,"en"]];return it},
+e_anim(l){return genVocab("e_anim",l)},e_house(l){return genVocab("e_house",l)},e_food(l){return genVocab("e_food",l)},e_clo(l){return genVocab("e_clo",l)},e_body(l){return genVocab("e_body",l)}
 };
 
 /* ---------- motor de juego ---------- */
@@ -1162,7 +1366,7 @@ function nextItem(){
   }else if(it.kind==="trace"){
     h+=`<div class="trace"><canvas id="cv0" width="400" height="400"></canvas><canvas id="cv1" width="400" height="400"></canvas></div><div class="note" id="note"></div><button class="pill" data-a="clr">${t("clear")}</button>`;
   }else{
-    h+=`<div class="opts">${it.opts.map((o,i)=>`<button class="opt ${o.c||""}" data-a="opt" data-i="${i}">${o.h}</button>`).join("")}</div>`;
+    h+=`<div class="opts${it.opts.length===6?" six":""}">${it.opts.map((o,i)=>`<button class="opt ${o.c||""}" data-a="opt" data-i="${i}">${o.h}</button>`).join("")}</div>`;
   }
   app.innerHTML=h+"</div>";G.pos=0;
   if(it.kind==="trace")setupTrace(it.glyph);
@@ -1190,16 +1394,17 @@ function bad(el,msg){
 }
 function endLevel(){
   const g=gs(G.id),n=G.n,f=G.first,stars=f>=n*.9?3:f>=n*.7?2:f>=n*.5?1:0,prev=g.done[G.l-1]||0,bonus=stars*5;
-  g.tot+=n;g.ok+=f;g.cur=null;let stk="";S.coins+=bonus;
-  if(stars){g.done[G.l-1]=Math.max(prev,stars);if(stars===3){const left=STICK.filter(s=>!S.st.includes(s));if(left.length){stk=pick(left);S.st.push(stk)}}}
+  g.tot+=n;g.ok+=f;g.cur=null;S.coins+=bonus;
+  let pk=null,tro=0;if(stars){g.done[G.l-1]=Math.max(prev,stars);if(stars===3)pk=drawStickers(1)}
+  {const nt=trOf(G.id);if(nt>(S.tro[G.id]|0)){S.tro[G.id]=nt;tro=nt;S.coins+=TROC[nt]}}
   save();view="end";
   const rest=S.limit>0&&sessionT0&&Date.now()-sessionT0>=S.limit*60000,hasNext=stars&&G.l<MAXL[G.id];
-  let h=`<div class="st stage end"><div class="stars3">${[1,2,3].map(k=>`<span class="${k<=stars?"f":""}" style="animation-delay:${k*.25}s">★</span>`).join("")}</div>${plush(me(),"hop")}<h1>${esc(t(stars?"lvl_pass":"lvl_fail"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${G.l}</span><span class="badge">${f}/${n}</span><span class="badge big2">+${G.earned+bonus} ${COIN}</span>${stk?`<span class="badge stkb">${stk}</span>`:""}</div>`;
+  let h=`<div class="st stage end"><div class="stars3">${[1,2,3].map(k=>`<span class="${k<=stars?"f":""}" style="animation-delay:${k*.25}s">★</span>`).join("")}</div>${plush(me(),"hop")}<h1>${esc(t(stars?"lvl_pass":"lvl_fail"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${G.l}</span><span class="badge">${f}/${n}</span><span class="badge big2">+${G.earned+bonus} ${COIN}</span></div>${pk?`<div class="packres">${pk.res.map(stCard).join("")}</div>${pk.done.map(collBanner).join("")}`:""}${tro?`<div class="trob"><span class="ti">${TROPH[tro]}</span><span>${esc(t("tro_new",{n:t("tro"+tro)}))}</span><span class="badge">+${TROC[tro]} ${COIN}</span></div>`:""}`;
   if(rest){h+=`<div class="q">${esc(t("rest"))}</div><div class="row" style="justify-content:center"><button class="big" data-a="home">${t("home")}</button></div>`;sessionT0=0}
   else h+=`<div class="row" style="justify-content:center">${hasNext?`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l+1}">${t("next")}</button>`:`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`}${hasNext?`<button class="pill" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`:""}<button class="pill" data-a="map" data-v="${G.id}">${t("tomap")}</button><button class="pill" data-a="shop">🛍️ ${t("shop")}</button></div>`;
   app.innerHTML=h+"</div>";
   if(stars){SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,45),i*220))}
-  say([[t(stars?"lvl_pass":"lvl_fail"),S.lang],...(stars?[[t("gift"),S.lang]]:[]),...(rest?[[t("rest"),S.lang]]:[])]);
+  say([[t(stars?"lvl_pass":"lvl_fail"),S.lang],...(stars?[[t("gift"),S.lang]]:[]),...(tro?[[t("tro_v"),S.lang]]:[]),...(pk&&pk.done.length?[[t("coll_done_v"),S.lang]]:[]),...(rest?[[t("rest"),S.lang]]:[])]);
 }
 
 /* ---------- repasar letras ---------- */
@@ -1239,14 +1444,12 @@ app.addEventListener("click",e=>{
   if(a!=="opt"&&a!=="piece")SND.tap();
   if(a==="lang"){keepName();S.lang=v;save();loadClips(v);view==="panel"?renderPanel():renderStart();if(view!=="panel")say([[t("hello"),S.lang]])}
   else if(a==="char"){keepName();S.ch.type=v;save();renderStart();say([[t(v),S.lang]])}
-  else if(a==="me"){keepName();S.ch[b.dataset.k]=+v;save();renderStart()}
   else if(a==="go"){keepName();save();renderHome(true)}
   else if(a==="start"){stopSay();renderStart()}
   else if(a==="home"){stopSay();save();renderHome(false)}
   else if(a==="world")renderWorld(v);
   else if(a==="map"){stopSay();renderMap(v)}
   else if(a==="lvl"){const id=b.dataset.id,l=+v;if(isOpen(id,l))startLevel(id,l);else{SND.no();b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}}
-  else if(a==="album")renderAlbum();
   else if(a==="shop"||a==="closet"){cMode="shop";cSel=null;cMsg="";renderCloset();say([[t("shop_v"),S.lang]])}
   else if(a==="ward"){cMode="ward";cSel=null;cMsg="";stopSay();renderCloset()}
   else if(a==="ctab"){cTab=v;cSel=null;cMsg="";renderCloset()}
@@ -1263,7 +1466,13 @@ app.addEventListener("click",e=>{
   else if(a==="set"){S[b.dataset.k]=v==="1";save();renderPanel();if(b.dataset.k==="snd")SND.ok();if(b.dataset.k==="voice")say([[t("hello"),S.lang]])}
   else if(a==="limit"){S.limit=+v;sessionT0=0;save();renderPanel()}
   else if(a==="exp"){const x=document.getElementById("bk");try{x.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));x.focus();x.select()}catch(_){}}
-  else if(a==="imp"){const x=document.getElementById("bk"),n=document.getElementById("bkn");try{const r=JSON.parse(decodeURIComponent(escape(atob(x.value.trim()))));if(!r||typeof r!=="object"||!r.ch)throw 0;S=norm(r);save();loadClips(S.lang);renderPanel()}catch(_){if(n)n.textContent=t("p_bad")}}
+  else if(a==="imp"){const x=document.getElementById("bk"),n=document.getElementById("bkn");try{loadState(JSON.parse(decodeURIComponent(escape(atob(x.value.trim())))));renderPanel(t("p_loaded"))}catch(_){if(n)n.textContent=t("p_bad")}}
+  else if(a==="expf"){saveFile("club-de-los-peluches-copia-"+today()+".json",{club:"peluches",v:2,state:S})}
+  else if(a==="impf"){const inp=document.getElementById("bkfile");if(inp)inp.click()}
+  else if(a==="gate"){stopSay();renderGate()}
+  else if(a==="gok"){checkGate()}
+  else if(a==="daily"){claimDaily()}
+  else if(a==="packopen"){openPack(b)}
   else if(a==="rec"){recLang=S.lang;recIdx=0;renderRec()}
   else if(a==="panelback"){if(MR)recStop();renderPanel()}
   else if(a==="reclang"){recLang=v;recIdx=0;renderRec()}
@@ -1285,15 +1494,14 @@ app.addEventListener("click",e=>{
   else if(a==="cclear"){S.colr[+v]={};save();renderCPage(+v)}
   else if(a==="recexp"){recExport()}
   else if(a==="recimp"){const inp=document.getElementById("recfile");if(inp)inp.click()}
-  else if(a==="resetgame"){if(!resetArmed){resetArmed=true;b.textContent=t("p_sure");setTimeout(()=>{resetArmed=false},4000)}else{resetArmed=false;S.g[v]={};save();renderMap(v)}}
-  else if(a==="resetxp"){if(!resetArmed){resetArmed=true;b.textContent=t("p_sure")}else{S.g={};save();renderPanel();const n=document.getElementById("rxn");if(n)n.textContent=t("xpdone")}}
-  else if(a==="reset"){if(!resetArmed){resetArmed=true;b.textContent=t("p_sure")}else{S.g={};S.st=[];S.own=[];S.wearBy={g:{},p:{}};S.col={};S.pat={};S.outfits=[null,null,null,null];S.coins=0;save();renderPanel()}}
+  else if(a==="resetgame"){if(!TIERS[v]||!arm("g"+v,b))return;S.g[v]={};delete S.dest[v];save();if(view==="panel")renderPanel(t("gdone"));else renderMap(v)}
   else if(a==="clr"){if(TR&&G&&!G.lock){TR.c1.getContext("2d").clearRect(0,0,400,400);TR.warned=false;const n=document.getElementById("note");if(n)n.textContent=""}}
   else if(a==="opt"){if(!G||G.lock||b.classList.contains("bad"))return;const o=G.item.opts[+b.dataset.i];if(o.v===G.item.ans){b.classList.add("good");good(b)}else bad(b)}
   else if(a==="piece"){if(!G||G.lock)return;const it=G.item;if(v===it.pieces[G.pos]){const s=document.querySelectorAll(".slot")[G.pos];s.textContent=cs(v);s.classList.add("f");b.classList.add("gone");G.pos++;SND.tap();if(G.pos===it.pieces.length)good(s)}else bad(b)}
 });
 function keepName(){const i=document.getElementById("nm");if(i)S.name=i.value.trim().slice(0,14)}
 try{document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${STATIC_DEFS}</defs><defs id="gdefs">${GQ.join("")}${GQX.join("")}</defs></svg>`)}catch(e){}
+if(S._m17){for(const id in MAXL)S.tro[id]=Math.max(S.tro[id]|0,trOf(id));delete S._m17}checkColl();save();
 recInit();loadClips(S.lang);loadClips("en");
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 renderStart();
