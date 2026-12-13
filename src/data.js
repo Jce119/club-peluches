@@ -120,6 +120,7 @@ rec_open:{es:"Abrir el juego para grabar",ca:"Obrir el joc per gravar",en:"Open 
 rec_wait:{es:"Pidiendo permiso para el micrófono… Si aparece un aviso, toca Permitir.",ca:"Demanant permís per al micròfon… Si surt un avís, toca Permetre.",en:"Asking for microphone permission… If a message appears, tap Allow."},
 rec_live:{es:"Grabando",ca:"Gravant",en:"Recording"},
 rec_quiet:{es:"No se ha oído nada. Acerca la tablet, habla un poco más alto y vuelve a grabar.",ca:"No s'ha sentit res. Acosta la tauleta, parla una mica més fort i torna a gravar.",en:"Nothing was heard. Hold the tablet closer, speak a little louder and record again."},
+t_fill:{es:"Rellenar",ca:"Omplir",en:"Fill"},t_pencil:{es:"Lápiz",ca:"Llapis",en:"Pencil"},t_marker:{es:"Rotulador",ca:"Retolador",en:"Marker"},t_eraser:{es:"Goma",ca:"Goma",en:"Eraser"},undo:{es:"Deshacer",ca:"Desfer",en:"Undo"},allcol:{es:"Todos los colores",ca:"Tots els colors",en:"All colours"},recent:{es:"Usados",ca:"Fets servir",en:"Used"},
 more_v:{es:"¡Y además, monedas!",ca:"I a més, monedes!",en:"And coins too!"}
 };
 for(const n of [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,100])T["q_ten"+n]={es:`¿Cuántos faltan para llegar a ${n}?`,ca:`Quants en falten per arribar a ${n}?`,en:`How many more to make ${n}?`};
@@ -162,7 +163,7 @@ const CHARS=["girlP","duoP","dogP","catP","bunnyP","bearP","girlL","duoL","dogL"
 
 /* ---------- estado ---------- */
 const KEY="clubpeluches.v1";
-const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true});
+const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true,rcol:[]});
 const isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
 const STSET=new Set(STICK),HEX=/^#[0-9a-fA-F]{6}$/;
 function cleanWear(m){const o={};if(isObj(m))for(const k of SLOTS)if(typeof m[k]==="string"&&ITEM[m[k]]&&ITEM[m[k]].slot===k)o[k]=m[k];return o}
@@ -191,6 +192,7 @@ function norm(r){
   const dest={};if(isObj(s.dest))for(const id in s.dest)if(TIERS[id]&&Array.isArray(s.dest[id]))dest[id]=[...new Set(s.dest[id].map(v=>v|0).filter(v=>v>0))];s.dest=dest;
   const tro={};if(isObj(s.tro))for(const id in s.tro)if(TIERS[id])tro[id]=Math.max(0,Math.min(4,s.tro[id]|0));s.tro=tro;
   s.cdone=[...new Set((Array.isArray(s.cdone)?s.cdone:[]).map(v=>v|0).filter(v=>v>=0&&v<COLL.length))];
+  s.rcol=(Array.isArray(s.rcol)?s.rcol:[]).filter(c=>typeof c==="string"&&HEX.test(c)).map(c=>c.toUpperCase()).slice(0,8);
   s.day=typeof s.day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.day)?s.day:"";s.streak=Math.max(0,s.streak|0);
   s.unl=Math.max(0,Math.floor(+s.unl)||0);
   if(![10,15,20].includes(+s.per))s.per=10;else s.per=+s.per;

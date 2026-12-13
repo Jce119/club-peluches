@@ -303,7 +303,71 @@ const CPG=[
  {n:{es:"La tortuga",ca:"La tortuga",en:"The turtle"},r:["M0 250H400V300H0Z","M110 200Q110 110 200 110Q290 110 290 200Z","M170 165m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0","M230 165m-18 0a18 18 0 1 0 36 0a18 18 0 1 0 -36 0","M200 135m-14 0a14 14 0 1 0 28 0a14 14 0 1 0 -28 0","M100 200H300V216H100Z","M322 194m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0","M130 216H160V248H130Z","M240 216H270V248H240Z","M100 204L72 214L100 214Z","M50 100m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0"]},
  {n:{es:"El barco",ca:"El vaixell",en:"The boat"},r:["M0 232Q50 216 100 232T200 232T300 232T400 232V300H0Z","M90 200H310L280 240H120Z","M196 60H204V200H196Z","M204 72L290 192H204Z","M196 92L120 192H196Z","M204 60L240 70L204 80Z","M60 60m-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0","M260 60Q260 40 285 42Q295 24 320 34Q345 30 345 56Q352 74 328 76H276Q260 76 260 60Z","M150 266m-10 0a10 6 0 1 0 20 0a10 6 0 1 0 -20 0"]}
 ];
-const REW=[];for(let i=0;i<Math.max(SCN.length,CPG.length);i++){if(SCN[i])REW.push(["scene",i]);if(CPG[i])REW.push(["color",i])}
+/* ---------- colorear: rellenar zonas o pintar a mano (dedo o Apple Pencil) ---------- */
+const INK="#2B2350";
+/* Los peluches del juego convertidos en dibujo de líneas: relleno blanco, contorno de tinta y sin sombras ni brillos. */
+const LA_CSS=`.la *{fill:#fff!important;stroke:${INK}!important;stroke-width:2.2px!important;filter:none!important;stroke-linejoin:round}.la [opacity],.la [fill-opacity],.la [stroke-opacity]{display:none!important}`;
+const chLA=(type,x,y,h)=>{const w=h*248/304;return `<g class="la">`+plush({type,wear:{},petWear:{}}).replace('<svg class="" viewBox=',`<svg x="${(x-w/2).toFixed(1)}" y="${(y-h*.96).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" viewBox=`)+`</g>`};
+const f1=n=>+n.toFixed(1);
+const LA={
+ frame:()=>`<rect x="1" y="1" width="398" height="298" fill="none"/>`,
+ sun:(x,y,r)=>[...Array(10)].map((_,k)=>{const a=k*Math.PI/5;return `<line x1="${f1(x+Math.cos(a)*(r+5))}" y1="${f1(y+Math.sin(a)*(r+5))}" x2="${f1(x+Math.cos(a)*(r+16))}" y2="${f1(y+Math.sin(a)*(r+16))}"/>`}).join("")+`<circle cx="${x}" cy="${y}" r="${r}"/>`,
+ cloud:(x,y,s=1)=>`<path d="M${x} ${y}q${-4*s} ${-16*s} ${14*s} ${-16*s}q${6*s} ${-14*s} ${24*s} ${-8*s}q${14*s} ${-8*s} ${24*s} ${6*s}q${14*s} ${2*s} ${10*s} ${18*s}z"/>`,
+ pine:(x,y,h,snow)=>`<rect x="${f1(x-h*.06)}" y="${f1(y-h*.2)}" width="${f1(h*.12)}" height="${f1(h*.2)}"/>`+[[.72,.18,.38],[.88,.42,.3],[1,.62,.22]].map(([t,b,w])=>`<path d="M${x} ${f1(y-h*t)}L${f1(x+h*w)} ${f1(y-h*b)}H${f1(x-h*w)}Z"/>`).join("")+(snow?`<path d="M${x} ${f1(y-h)}L${f1(x+h*.09)} ${f1(y-h*.84)}L${f1(x+h*.03)} ${f1(y-h*.87)}L${x} ${f1(y-h*.82)}L${f1(x-h*.04)} ${f1(y-h*.87)}L${f1(x-h*.09)} ${f1(y-h*.84)}Z"/>`:""),
+ tree:(x,y,h)=>`<path d="M${f1(x-h*.07)} ${y}L${f1(x-h*.05)} ${f1(y-h*.5)}H${f1(x+h*.05)}L${f1(x+h*.07)} ${y}Z"/><circle cx="${f1(x-h*.2)}" cy="${f1(y-h*.55)}" r="${f1(h*.22)}"/><circle cx="${f1(x+h*.2)}" cy="${f1(y-h*.55)}" r="${f1(h*.22)}"/><circle cx="${x}" cy="${f1(y-h*.72)}" r="${f1(h*.28)}"/>`,
+ flower:(x,y,s=1)=>`<path d="M${x} ${y}V${f1(y-30*s)}" fill="none"/><ellipse cx="${f1(x+7*s)}" cy="${f1(y-12*s)}" rx="${f1(7*s)}" ry="${f1(3.5*s)}" transform="rotate(-30 ${f1(x+7*s)} ${f1(y-12*s)})"/>`+[...Array(6)].map((_,k)=>{const a=k*Math.PI/3;return `<circle cx="${f1(x+Math.cos(a)*8*s)}" cy="${f1(y-30*s+Math.sin(a)*8*s)}" r="${f1(6.5*s)}"/>`}).join("")+`<circle cx="${x}" cy="${f1(y-30*s)}" r="${f1(5.5*s)}"/>`,
+ grass:(x,y)=>`<path d="M${x} ${y}l3 -9M${x+5} ${y}v-11M${x+10} ${y}l-3 -9" fill="none"/>`,
+ star:(x,y,r)=>`<path d="${[...Array(10)].map((_,k)=>{const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;return (k?"L":"M")+f1(x+Math.cos(a)*rr)+" "+f1(y+Math.sin(a)*rr)}).join("")}Z"/>`,
+ bfly:(x,y,s=1)=>`<ellipse cx="${f1(x-8*s)}" cy="${f1(y-6*s)}" rx="${f1(9*s)}" ry="${f1(7*s)}"/><ellipse cx="${f1(x+8*s)}" cy="${f1(y-6*s)}" rx="${f1(9*s)}" ry="${f1(7*s)}"/><ellipse cx="${f1(x-6*s)}" cy="${f1(y+6*s)}" rx="${f1(6*s)}" ry="${f1(5*s)}"/><ellipse cx="${f1(x+6*s)}" cy="${f1(y+6*s)}" rx="${f1(6*s)}" ry="${f1(5*s)}"/><ellipse cx="${x}" cy="${y}" rx="${f1(2.5*s)}" ry="${f1(11*s)}"/><path d="M${f1(x-1*s)} ${f1(y-10*s)}l-5 -8M${f1(x+1*s)} ${f1(y-10*s)}l5 -8" fill="none"/>`,
+ mush:(x,y,s=1)=>`<rect x="${f1(x-6*s)}" y="${f1(y-18*s)}" width="${f1(12*s)}" height="${f1(18*s)}" rx="${f1(3*s)}"/><path d="M${f1(x-20*s)} ${f1(y-15*s)}Q${x} ${f1(y-46*s)} ${f1(x+20*s)} ${f1(y-15*s)}Z"/><circle cx="${f1(x-8*s)}" cy="${f1(y-24*s)}" r="${f1(3.5*s)}"/><circle cx="${f1(x+7*s)}" cy="${f1(y-28*s)}" r="${f1(4*s)}"/>`,
+ bush:(x,y,s=1)=>`<path d="M${f1(x-30*s)} ${y}q${-4*s} ${-18*s} ${12*s} ${-20*s}q${4*s} ${-16*s} ${20*s} ${-12*s}q${14*s} ${-10*s} ${24*s} ${4*s}q${12*s} ${4*s} ${4*s} ${28*s}z"/>`,
+ flake:(x,y,r)=>`<path d="M${x-r} ${y}H${x+r}M${x} ${y-r}V${y+r}M${f1(x-r*.7)} ${f1(y-r*.7)}L${f1(x+r*.7)} ${f1(y+r*.7)}M${f1(x+r*.7)} ${f1(y-r*.7)}L${f1(x-r*.7)} ${f1(y+r*.7)}" fill="none"/>`,
+ bird:(x,y,s=1)=>`<path d="M${x} ${y}q${6*s} ${-7*s} ${12*s} 0q${6*s} ${-7*s} ${12*s} 0" fill="none"/>`
+};
+CPG.push(
+ {n:{es:"La montaña",ca:"La muntanya",en:"The mountain"},art:()=>LA.sun(345,52,18)+LA.cloud(40,70)+LA.cloud(190,45,.8)+LA.bird(240,80)+LA.bird(270,70,.8)+
+  `<path d="M-5 232L110 70L210 190L290 90L405 232Z"/><path d="M110 70L139 105L126 98L116 108L104 99L85 105Z"/><path d="M290 90L314 120L302 113L292 123L280 114L266 120Z"/>`+
+  `<path d="M0 220Q100 200 200 215T400 210V300H0Z"/><path d="M168 300Q188 258 230 222L246 222Q214 262 214 300Z"/>`+LA.pine(40,246,74)+LA.pine(76,254,56)+LA.pine(362,248,78)+LA.pine(330,262,52)+
+  LA.flower(118,284,.8)+LA.flower(292,288,.8)+LA.grass(140,292)+LA.grass(262,294)+chLA("duoL",268,294,150)+LA.frame()},
+ {n:{es:"El parque",ca:"El parc",en:"The park"},art:()=>LA.sun(60,50,18)+LA.cloud(150,55)+LA.cloud(300,40,.7)+
+  `<path d="M0 205Q200 185 400 205V300H0Z"/><path d="M150 300Q170 250 215 198H238Q200 250 196 300Z"/>`+
+  `<path d="M262 205L282 118L302 205M282 118H352M332 118L352 205" fill="none"/><path d="M300 120V172M322 120V172" fill="none"/><rect x="294" y="170" width="34" height="8" rx="3"/>`+
+  LA.tree(52,212,150)+`<ellipse cx="368" cy="96" rx="15" ry="19"/><path d="M368 115Q362 140 372 170" fill="none"/>`+
+  `<rect x="18" y="236" width="104" height="10" rx="4"/><rect x="18" y="214" width="104" height="9" rx="4"/><path d="M28 246V270M112 246V270M30 223V236M110 223V236" fill="none"/>`+
+  LA.flower(140,282,.7)+LA.flower(380,276,.8)+LA.grass(250,290)+chLA("duoP",290,294,140)+LA.frame()},
+ {n:{es:"La playa",ca:"La platja",en:"The beach"},art:()=>LA.sun(62,52,20)+LA.cloud(180,50,.8)+LA.bird(270,60)+LA.bird(300,48,.7)+
+  `<path d="M0 160H400V214Q300 204 200 214T0 212Z"/><path d="M30 180q15 -8 30 0t30 0M140 172q15 -8 30 0t30 0M250 186q15 -8 30 0t30 0" fill="none"/>`+
+  `<path d="M300 150H372L362 160H310Z"/><path d="M332 150V100M334 104L364 146H334Z M330 108L306 146H330Z"/>`+
+  `<path d="M0 212Q100 204 200 214T400 207V300H0Z"/>`+
+  `<path d="M75 140V268" fill="none"/><path d="M20 158Q75 104 130 158Q112 148 94 158Q75 148 56 158Q38 148 20 158Z"/>`+
+  `<rect x="20" y="262" width="104" height="22" rx="4"/><path d="M40 262V284M60 262V284M80 262V284M100 262V284" fill="none"/>`+
+  `<rect x="300" y="252" width="64" height="32"/><rect x="292" y="232" width="20" height="52"/><rect x="352" y="232" width="20" height="52"/><rect x="320" y="222" width="24" height="30"/><path d="M332 222V204L346 209L332 214" fill="none"/>`+
+  `<path d="M262 268L270 290H290L298 268Z"/><path d="M262 268Q280 254 298 268" fill="none"/>`+LA.star(150,284,9)+`<path d="M236 290q6 -12 12 0z"/>`+chLA("duoL",196,294,142)+LA.frame()},
+ {n:{es:"La nieve",ca:"La neu",en:"The snow"},art:()=>LA.cloud(60,55)+LA.cloud(280,40,.8)+[[30,110],[140,40],[200,90],[360,100],[110,140],[250,130],[380,40]].map(([x,y])=>LA.flake(x,y,6)).join("")+
+  `<path d="M0 190Q120 150 240 185T400 175V300H0Z"/>`+LA.pine(40,200,90,1)+LA.pine(90,186,70,1)+LA.pine(372,196,96,1)+
+  `<path d="M0 240Q150 222 300 245T400 238V300H0Z"/>`+
+  `<circle cx="318" cy="262" r="26"/><circle cx="318" cy="222" r="19"/><circle cx="318" cy="192" r="14"/><rect x="306" y="166" width="24" height="14"/><rect x="300" y="178" width="36" height="5"/><path d="M318 194l14 3l-14 3z"/><circle cx="313" cy="188" r="2"/><circle cx="323" cy="188" r="2"/><path d="M300 222L276 206M336 222L360 204" fill="none"/><path d="M304 204Q318 212 332 204L332 212Q318 220 304 212Z"/>`+
+  chLA("dogP",102,296,92)+chLA("girlP",192,296,150)+LA.frame()},
+ {n:{es:"El bosque",ca:"El bosc",en:"The forest"},art:()=>LA.sun(200,40,14)+LA.bird(250,64)+
+  `<path d="M0 232Q200 214 400 234V300H0Z"/>`+LA.tree(40,236,190)+LA.tree(128,226,140)+LA.tree(300,230,160)+LA.tree(372,242,200)+
+  LA.bush(200,246)+LA.bush(255,250,.8)+LA.mush(84,284)+LA.mush(338,288,.9)+LA.mush(360,292,.6)+LA.flower(150,290,.6)+LA.grass(30,292)+LA.grass(280,296)+
+  chLA("dogL",208,296,128)+LA.frame()},
+ {n:{es:"El jardín de flores",ca:"El jardí de flors",en:"The flower garden"},art:()=>LA.sun(350,48,18)+LA.cloud(70,55)+LA.bfly(120,110)+LA.bfly(300,120,.8)+
+  `<path d="M0 222H400V300H0Z"/>`+[...Array(14)].map((_,k)=>`<path d="M${k*30+4} 222V180L${k*30+14} 170L${k*30+24} 180V222Z"/>`).join("")+`<rect x="0" y="188" width="400" height="8"/><rect x="0" y="206" width="400" height="8"/>`+
+  [[30,282,1.3],[78,266,1.1],[330,280,1.3],[372,262,1],[130,290,.9],[280,292,.9]].map(([x,y,s])=>LA.flower(x,y,s)).join("")+
+  `<path d="M92 258H130L126 290H96Z"/><path d="M130 266L150 254L152 258L132 272Z" /><path d="M94 258Q111 236 128 258" fill="none"/>`+chLA("girlL",212,296,160)+LA.frame()},
+ {n:{es:"De acampada",ca:"D'acampada",en:"Camping night"},art:()=>`<path d="M330 36A26 26 0 1 0 352 78A22 22 0 1 1 330 36Z"/>`+[[40,40,7],[100,70,5],[170,30,8],[230,60,5],[280,30,6],[60,110,5],[390,110,6]].map(([x,y,r])=>LA.star(x,y,r)).join("")+
+  `<path d="M0 220Q200 200 400 222V300H0Z"/>`+LA.pine(30,226,110)+LA.pine(78,214,80)+LA.pine(376,230,120)+
+  `<path d="M90 274L170 140L250 274Z"/><path d="M170 140L170 274M150 274L170 214L190 274Z"/>`+
+  `<path d="M300 286L350 270M306 270L346 288" fill="none"/><path d="M326 278Q306 252 324 222Q330 244 340 234Q352 258 334 280Z"/><path d="M326 278Q320 262 328 250Q334 266 332 278Z"/>`+
+  chLA("duoP",250,298,118)+LA.frame()},
+ {n:{es:"En el espacio",ca:"A l'espai",en:"In space"},art:()=>`<path d="M24 82Q70 60 122 66" fill="none"/><circle cx="72" cy="70" r="36"/><path d="M22 80Q20 90 34 92Q72 92 116 76Q128 70 122 64Q118 74 76 82Q40 88 30 84Z"/>`+[[180,40,8],[250,70,6],[150,110,5],[320,40,7],[370,120,5],[220,130,6]].map(([x,y,r])=>LA.star(x,y,r)).join("")+
+  `<path d="M0 236Q200 206 400 236V300H0Z"/><ellipse cx="70" cy="262" rx="22" ry="7"/><ellipse cx="350" cy="270" rx="26" ry="8"/><ellipse cx="290" cy="290" rx="14" ry="5"/>`+
+  `<path d="M330 120Q348 150 348 196H312Q312 150 330 120Z"/><circle cx="330" cy="160" r="9"/><path d="M312 180L298 206H312Z M348 180L362 206H348Z"/><path d="M318 196H342L336 212Q330 222 324 212Z"/>`+
+  chLA("duoP",178,296,146)+LA.frame()}
+);
+const COLORD=[0,12,1,13,2,14,3,15,4,16,5,17,6,18,7,19,8,9,10,11];
+const REW=[];for(let i=0;i<Math.max(SCN.length,COLORD.length);i++){if(SCN[i])REW.push(["scene",i]);if(COLORD[i]!=null)REW.push(["color",COLORD[i]])}
 const PAL12=["#E5484D","#FF8A3D","#FFD23F","#7CCB5B","#2FA46B","#4FB3E8","#3B6FD9","#8E4EC6","#FF8FB8","#8B5E3C","#2B2350","#FFFFFF"];
 const destReached=(id,k)=>{const g=gs(id);for(let l=(k-1)*4+1;l<=k*4;l++)if(!(g.done[l-1]>0))return false;return true};
 const destClaimed=(id,k)=>(S.dest[id]||[]).includes(k);
@@ -322,12 +386,12 @@ function claimDest(id,k){
 const unlocked=(type,i)=>REW.slice(0,S.unl).some(r=>r[0]===type&&r[1]===i);
 function renderCorner(){
   view="corner";G=null;
-  const thumb=(type,i)=>{const ok=unlocked(type,i),L=type==="scene"?SCN:CPG;return ok?`<button class="st ctile" data-a="${type==="scene"?"scene":"cpage"}" data-v="${i}">${type==="scene"?`<svg viewBox="0 0 400 300">${SCN[i].bg}${(S.place[i]||[]).map(p=>`<text x="${p.x*4}" y="${p.y*3}" font-size="34" text-anchor="middle" dominant-baseline="central">${p.e}</text>`).join("")}</svg>`:cpageSVG(i,"")}<span>${esc(L[i].n[S.lang])}</span></button>`:`<div class="st ctile lockd"><span class="lk">🔒</span><span>${t("dest_lock")}</span></div>`};
+  const thumb=(type,i)=>{const ok=unlocked(type,i),L=type==="scene"?SCN:CPG;return ok?`<button class="st ctile" data-a="${type==="scene"?"scene":"cpage"}" data-v="${i}">${type==="scene"?`<svg viewBox="0 0 400 300">${SCN[i].bg}${(S.place[i]||[]).map(p=>`<text x="${p.x*4}" y="${p.y*3}" font-size="34" text-anchor="middle" dominant-baseline="central">${p.e}</text>`).join("")}</svg>`:cthumb(i)}<span>${esc(L[i].n[S.lang])}</span></button>`:`<div class="st ctile lockd"><span class="lk">🔒</span><span>${t("dest_lock")}</span></div>`};
   app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("corner")}</h1><span class="sp"></span><span class="badge">🌟 ${S.st.length}/${STICK.length}</span></div>
   <div class="pnote">${t("corner_info")}</div>
   <h2>🌟 ${t("coll")} · ${S.cdone.length}/${COLL.length}</h2><div class="pnote">${t("coll_info")}</div><div class="ccards">${COLL.map((c,i)=>{const have=c.s.filter(x=>S.st.includes(x)).length,done=S.cdone.includes(i);return `<div class="st ccard ${done?"done":""}"><div class="cct"><b>${esc(c.n[S.lang])}</b><span>${have}/10</span></div><div class="ccs">${c.s.map(e=>S.st.includes(e)?`<span class="f">${e}</span>`:"<span>?</span>").join("")}</div><div class="ccp">${itemSVG(c.x)}<span>${done?"✓":"🔒"} ${t("prize")}: ${esc(ITEM[c.x].n[S.lang])}</span></div></div>`}).join("")}</div>
   <h2>🏆 ${t("trophies")}</h2><div class="pnote">${t("tro_info")}</div><div class="tros">${Object.keys(MAXL).map(id=>{const v=S.tro[id]|0;return `<div class="st trs2 ${v?"":"off"}"><span class="ti">${TROPH[v]}</span><span>${t(id)}</span><small>${v?t("tro"+v):"–"}</small></div>`}).join("")}</div>
-  <h2>📒 ${t("album")}</h2><div class="cgrid">${SCN.map((_,i)=>thumb("scene",i)).join("")}</div><h2>🖍️ ${t("coloring")}</h2><div class="cgrid">${CPG.map((_,i)=>thumb("color",i)).join("")}</div>`;
+  <h2>📒 ${t("album")}</h2><div class="cgrid">${SCN.map((_,i)=>thumb("scene",i)).join("")}</div><h2>🖍️ ${t("coloring")}</h2><div class="cgrid">${COLORD.map(i=>thumb("color",i)).join("")}</div>`;
 }
 let stSel=-1;
 function renderScene(i){
@@ -340,14 +404,85 @@ function renderScene(i){
    el.addEventListener("pointermove",e=>{if(!drag||drag.el!==el)return;if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)>6)drag.moved=true;if(!drag.moved)return;const r=sc.getBoundingClientRect(),x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));el.style.left=x+"%";el.style.top=y+"%";pl[drag.k].x=+x.toFixed(1);pl[drag.k].y=+y.toFixed(1)});
    const up=()=>{if(!drag||drag.el!==el)return;const d=drag;drag=null;if(d.moved)save();else{stSel=stSel===d.k?-1:d.k;renderScene(i)}};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)});
 }
-const cpageSVG=(i,cls)=>{const f=S.colr[i]||{};return `<svg class="${cls}" viewBox="0 0 400 300">${CPG[i].r.map((d,k)=>`<path data-r="${k}" d="${d}" fill="${f[k]||"#fff"}" stroke="#2B2350" stroke-width="3.500" stroke-linejoin="round"/>`).join("")}</svg>`};
-let pcol=PAL12[0];
+const cpageArt=i=>{const p=CPG[i],inner=p.art?p.art():p.r.map(d=>`<path d="${d}"/>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="none"><style>${LA_CSS}</style><g fill="#fff" stroke="${INK}" stroke-width="${p.art?2.2:3}" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`};
+const oldFills=i=>{const f=S.colr[i];return f&&CPG[i].r&&Object.keys(f).length?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="none">${CPG[i].r.map((d,k)=>f[k]?`<path d="${d}" fill="${f[k]}"/>`:"").join("")}</svg>`:""};
+/* miniatura: lo pintado debajo y el dibujo encima "multiplicado" (el blanco del dibujo deja ver la pintura) */
+const cthumb=i=>{const u=PDB.urls.get("c"+i),o=u?"":oldFills(i);return `<div class="cth">${u?`<img src="${u}" alt="">`:o?`<div class="cfill">${o}</div>`:""}<div class="cart">${cpageArt(i)}</div></div>`};
+/* dibujos pintados: se guardan como imagen en el aparato (IndexedDB), no en la copia de seguridad */
+const PDB={db:null,urls:new Map()};
+function pdbOpen(){return new Promise(res=>{try{const r=indexedDB.open("clubpeluches-dibujos",1);r.onupgradeneeded=()=>{try{r.result.createObjectStore("p")}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+async function pdbInit(){PDB.db=await pdbOpen();if(!PDB.db)return;try{const rq=PDB.db.transaction("p","readonly").objectStore("p").openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){if(c.value instanceof Blob)PDB.urls.set(c.key,URL.createObjectURL(c.value));c.continue()}else if(view==="corner")renderCorner()}}catch(e){}}
+function pdbPut(k,blob){const old=PDB.urls.get(k);if(old)try{URL.revokeObjectURL(old)}catch(e){}if(blob)PDB.urls.set(k,URL.createObjectURL(blob));else PDB.urls.delete(k);try{const st=PDB.db.transaction("p","readwrite").objectStore("p");blob?st.put(blob,k):st.delete(k)}catch(e){}}
+const PW=1600,PH=1200,CTOOLS=[["fill","🪣","t_fill"],["pencil","✏️","t_pencil"],["marker","🖍️","t_marker"],["eraser","🧽","t_eraser"]];
+let CP=null,ctool="fill",pcol="#E5484D",moreCol=false,hueSel=200;
+const CNEU=["#FFFFFF","#E6E6E6","#BDBDBD","#8F8F8F","#5E5E5E","#2B2B2B","#111111"],CSKIN=["#FDE7D6","#F7CBA8","#E3AD84","#C88B5F","#9B6541","#5E3A24"];
+function cHsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return "#"+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
+const cShades=h=>[94,86,76,66,56,46,36,26].map(l=>cHsl(h,l>85?75:88,l));
+const cRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function palHTML(){const sw=c=>`<button class="sw ${c.toUpperCase()===pcol.toUpperCase()?"on":""}" style="background:${c}" data-a="pcol" data-v="${c}" aria-label="${t("color")} ${c}"></button>`;
+  let h=`<div class="prow"><span class="cur" style="background:${pcol}" aria-hidden="true"></span>${PAL12.map(sw).join("")}<button class="tool ${moreCol?"on":""}" data-a="cmore">🌈 ${t("allcol")}</button></div>`;
+  if(moreCol)h+=`<div class="hue" id="hue"><i id="huek" style="left:${hueSel/3.6}%"></i></div><div class="prow" id="shr">${cShades(hueSel).map(sw).join("")}</div><div class="prow">${CNEU.map(sw).join("")}<span class="gap"></span>${CSKIN.map(sw).join("")}</div>`;
+  if(S.rcol.length)h+=`<div class="prow"><span class="pl2">${t("recent")}</span>${S.rcol.map(sw).join("")}</div>`;return h}
+function drawPal(){const p=document.getElementById("pal");if(!p)return;p.innerHTML=palHTML();const hue=document.getElementById("hue");if(!hue)return;
+  const set=e=>{const r=hue.getBoundingClientRect();hueSel=Math.round(Math.max(0,Math.min(359,(e.clientX-r.left)/r.width*360)));const k=document.getElementById("huek");if(k)k.style.left=hueSel/3.6+"%";const s=document.getElementById("shr");if(s)s.innerHTML=cShades(hueSel).map(c=>`<button class="sw" style="background:${c}" data-a="pcol" data-v="${c}" aria-label="${t("color")} ${c}"></button>`).join("")};
+  hue.addEventListener("pointerdown",e=>{e.preventDefault();try{hue.setPointerCapture(e.pointerId)}catch(_){ }set(e);hue.onpointermove=ev=>set(ev)});hue.addEventListener("pointerup",()=>{hue.onpointermove=null});hue.addEventListener("pointercancel",()=>{hue.onpointermove=null})}
+function pickCol(c){if(!/^#[0-9A-Fa-f]{6}$/.test(c))return;pcol=c.toUpperCase();S.rcol=[pcol,...S.rcol.filter(x=>x!==pcol)].slice(0,8);save();if(ctool==="eraser")ctool="fill";drawTools();drawPal()}
+function drawTools(){document.querySelectorAll('[data-a="ctool"]').forEach(b=>b.classList.toggle("on",b.dataset.v===ctool))}
 function renderCPage(i){
   view="cpage";
-  app.innerHTML=`<div class="row"><button class="ic" data-a="corner" aria-label="${t("corner")}">${IC.back}</button><h1>${esc(CPG[i].n[S.lang])}</h1><span class="sp"></span><button class="pill" data-a="cclear" data-v="${i}">${t("clear")}</button></div>
-  <div class="st cpage" id="cpage">${cpageSVG(i,"csvg")}</div><div class="pal">${PAL12.map(c=>`<button class="sw ${c===pcol?"on":""}" style="background:${c}" data-a="pcol" data-v="${c}" data-i="${i}" aria-label="${c}"></button>`).join("")}</div>`;
-  document.getElementById("cpage").addEventListener("click",e=>{const r=e.target.dataset&&e.target.dataset.r;if(r==null)return;(S.colr[i]=S.colr[i]||{})[r]=pcol;e.target.setAttribute("fill",pcol);save();SND.tap()});
+  app.innerHTML=`<div class="row"><button class="ic" data-a="corner" aria-label="${t("corner")}">${IC.back}</button><h1>${esc(CPG[i].n[S.lang])}</h1></div>
+  <div class="st cwrap" id="cwrap"><canvas id="pc" width="${PW}" height="${PH}" aria-label="${esc(CPG[i].n[S.lang])}"></canvas><div class="cart">${cpageArt(i)}</div></div>
+  <div class="ctools">${CTOOLS.map(([id,ic,lab])=>`<button class="tool ${ctool===id?"on":""}" data-a="ctool" data-v="${id}"><span>${ic}</span>${t(lab)}</button>`).join("")}<span class="sp"></span><button class="tool" data-a="cundo">↶ ${t("undo")}</button><button class="tool" data-a="cclear" data-v="${i}">🗑️ ${t("clear")}</button></div>
+  <div class="pal" id="pal"></div>`;
+  drawPal();setupPaint(i);
 }
+function setupPaint(i){
+  const cv=document.getElementById("pc");if(!cv)return;const x=cv.getContext("2d");x.lineCap="round";x.lineJoin="round";
+  const cp=CP={i,cv,x,wall:null,undo:[],dirty:false,st:0,pid:null,pen:false,last:null,mid:null,down:null};
+  const u=PDB.urls.get("c"+i),o=u?null:oldFills(i);
+  if(u||o){const im=new Image();im.onload=()=>{if(CP===cp)x.drawImage(im,0,0,PW,PH)};im.src=u||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(o))}
+  const art=new Image();art.onload=()=>{if(CP!==cp)return;const c=document.createElement("canvas");c.width=PW;c.height=PH;const cx=c.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,PW,PH);cx.drawImage(art,0,0,PW,PH);
+    const d=cx.getImageData(0,0,PW,PH).data,w=new Uint8Array(PW*PH);for(let p=0,j=0;j<w.length;j++,p+=4)if(d[p]+d[p+1]+d[p+2]<540)w[j]=1;cp.wall=w};
+  art.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cpageArt(i));
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*PW/r.width,(e.clientY-r.top)*PH/r.height]};
+  const width=e=>{const b=ctool==="pencil"?9:ctool==="marker"?26:46;return e.pointerType==="pen"&&e.pressure>0?b*(.45+e.pressure*1.1):b};
+  cv.addEventListener("pointerdown",e=>{
+    if(cp.pid!==null)return;if(e.pointerType==="touch"&&cp.pen)return;e.preventDefault();
+    cp.pid=e.pointerId;if(e.pointerType==="pen")cp.pen=true;try{cv.setPointerCapture(e.pointerId)}catch(_){ }
+    const p=pos(e);cp.down=p;cp.moved=false;pushUndo();
+    if(ctool==="fill")return;
+    x.globalCompositeOperation=ctool==="eraser"?"destination-out":"source-over";x.strokeStyle=pcol;x.fillStyle=pcol;
+    x.beginPath();x.arc(p[0],p[1],width(e)/2,0,Math.PI*2);x.fill();cp.last=p;cp.mid=p;dirty();
+  });
+  cv.addEventListener("pointermove",e=>{
+    if(e.pointerId!==cp.pid||ctool==="fill"||!cp.last)return;e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of (evs.length?evs:[e])){const p=pos(ev),m=[(cp.last[0]+p[0])/2,(cp.last[1]+p[1])/2];x.lineWidth=width(ev);x.beginPath();x.moveTo(cp.mid[0],cp.mid[1]);x.quadraticCurveTo(cp.last[0],cp.last[1],m[0],m[1]);x.stroke();cp.last=p;cp.mid=m}
+  });
+  const up=e=>{if(e.pointerId!==cp.pid)return;cp.pid=null;if(e.pointerType==="pen")setTimeout(()=>{cp.pen=false},800);
+    if(ctool==="fill"&&cp.down){const p=pos(e);if(Math.hypot(p[0]-cp.down[0],p[1]-cp.down[1])<40){if(cFlood(cp,cp.down[0],cp.down[1],pcol)){SND.tap();dirty()}else cp.undo.pop()}else cp.undo.pop()}
+    cp.last=null;cp.down=null;x.globalCompositeOperation="source-over"};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  function pushUndo(){try{cp.undo.push(x.getImageData(0,0,PW,PH));if(cp.undo.length>6)cp.undo.shift()}catch(e){}}
+  function dirty(){cp.dirty=true;clearTimeout(cp.st);cp.st=setTimeout(()=>savePaint(cp),700)}
+  cp.dirtyFn=dirty;
+}
+function savePaint(cp){if(!cp||!cp.dirty)return;cp.dirty=false;clearTimeout(cp.st);try{cp.cv.toBlob(b=>{if(!b)return;pdbPut("c"+cp.i,b);if(view==="corner"){const y=window.scrollY;renderCorner();window.scrollTo(0,y)}},"image/png")}catch(e){}}
+function leaveCPage(){if(CP){savePaint(CP);CP=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CP)savePaint(CP)});
+/* relleno por zonas: la zona la cierran las líneas del dibujo; se pinta también bajo el borde de la línea para que no queden halos blancos */
+function cFlood(cp,fx,fy,col){
+  const W=PW,H=PH,wall=cp.wall;if(!wall)return false;let sx=fx|0,sy=fy|0;if(sx<0||sy<0||sx>=W||sy>=H)return false;let s0=sy*W+sx;
+  if(wall[s0]){let f=-1;for(let r=1;r<10&&f<0;r++)for(let dy=-r;dy<=r&&f<0;dy++)for(let dx=-r;dx<=r;dx++){const xx=sx+dx,yy=sy+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&!wall[yy*W+xx]){f=yy*W+xx;break}}if(f<0)return false;s0=f}
+  const m=new Uint8Array(W*H),q=new Int32Array(W*H);let h=0,tl=0;q[tl++]=s0;m[s0]=1;
+  while(h<tl){const p=q[h++],xx=p%W;let n;
+    if(xx>0&&!m[n=p-1]&&!wall[n]){m[n]=1;q[tl++]=n}if(xx<W-1&&!m[n=p+1]&&!wall[n]){m[n]=1;q[tl++]=n}
+    if(p>=W&&!m[n=p-W]&&!wall[n]){m[n]=1;q[tl++]=n}if(p<W*H-W&&!m[n=p+W]&&!wall[n]){m[n]=1;q[tl++]=n}}
+  for(let it=0;it<3;it++){const add=[];for(let p=W;p<W*H-W;p++)if(!m[p]&&wall[p]&&(m[p-1]===1||m[p+1]===1||m[p-W]===1||m[p+W]===1))add.push(p);for(const p of add)m[p]=1}
+  const img=cp.x.getImageData(0,0,W,H),d=img.data,[r,g,b]=cRgb(col);
+  for(let p=0;p<W*H;p++)if(m[p]){const o=p*4;d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255}
+  cp.x.putImageData(img,0,0);return true}
 function b64ab(ab){const u=new Uint8Array(ab);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
 function abb64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
@@ -606,6 +741,7 @@ function checkTrace(){
 /* ---------- eventos ---------- */
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;ensureAC();
+  if(view==="cpage"&&(a==="corner"||a==="home"))leaveCPage();
   if(a!=="opt"&&a!=="piece")SND.tap();
   if(a==="lang"){keepName();S.lang=v;save();loadClips(v);view==="panel"?renderPanel():renderStart();if(view!=="panel")say([[t("hello"),S.lang]])}
   else if(a==="char"){keepName();S.ch.type=v;save();renderStart();say([[t(v),S.lang]])}
@@ -654,9 +790,12 @@ app.addEventListener("click",e=>{
   else if(a==="scene"){stSel=-1;renderScene(+v)}
   else if(a==="stadd"){const i=+document.getElementById("scene").dataset.i,pl=S.place[i]||(S.place[i]=[]);pl.push({e:v,x:+(30+Math.random()*40).toFixed(1),y:+(30+Math.random()*40).toFixed(1)});stSel=-1;save();SND.tap();renderScene(i)}
   else if(a==="stdel"){const i=+document.getElementById("scene").dataset.i;(S.place[i]||[]).splice(+v,1);stSel=-1;save();renderScene(i)}
-  else if(a==="cpage"){renderCPage(+v)}
-  else if(a==="pcol"){pcol=v;renderCPage(+b.dataset.i)}
-  else if(a==="cclear"){S.colr[+v]={};save();renderCPage(+v)}
+  else if(a==="cpage"){leaveCPage();renderCPage(+v)}
+  else if(a==="pcol"){pickCol(v)}
+  else if(a==="ctool"){ctool=v;drawTools()}
+  else if(a==="cmore"){moreCol=!moreCol;drawPal()}
+  else if(a==="cundo"){if(CP&&CP.undo.length){CP.x.putImageData(CP.undo.pop(),0,0);CP.dirtyFn()}else SND.no()}
+  else if(a==="cclear"){if(!CP||!arm("clr"+v,b))return;try{CP.undo.push(CP.x.getImageData(0,0,PW,PH))}catch(e){}CP.x.clearRect(0,0,PW,PH);delete S.colr[+v];save();CP.dirtyFn();b.textContent="🗑️ "+t("clear")}
   else if(a==="recexp"){recExport()}
   else if(a==="recimp"){const inp=document.getElementById("recfile");if(inp)inp.click()}
   else if(a==="resetgame"){if(!TIERS[v]||!arm("g"+v,b))return;S.g[v]={};delete S.dest[v];save();if(view==="panel")renderPanel(t("gdone"));else renderMap(v)}
@@ -667,6 +806,6 @@ app.addEventListener("click",e=>{
 function keepName(){const i=document.getElementById("nm");if(i)S.name=i.value.trim().slice(0,14)}
 try{document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${STATIC_DEFS}</defs><defs id="gdefs">${GQ.join("")}${GQX.join("")}</defs></svg>`)}catch(e){}
 if(S._m17){for(const id in MAXL)S.tro[id]=Math.max(S.tro[id]|0,trOf(id));delete S._m17}checkColl();save();
-recInit();loadClips(S.lang);loadClips("en");
+recInit();pdbInit();loadClips(S.lang);loadClips("en");
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 renderStart();
