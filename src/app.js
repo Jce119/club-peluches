@@ -157,7 +157,7 @@ function renderHome(speak){
   let h=`<div class="st hero"><button data-a="start" aria-label="${t("pick")}">${plush(me())}</button><h2 class="sp">${esc(S.name?t("hello_n",{n:S.name}):t("hello"))}</h2><span class="badge">${COIN} ${S.coins}</span><span class="badge">⭐ ${totalStars()}</span>${S.streak>1&&(S.day===today()||S.day===yesterday())?`<span class="badge">🔥 ${S.streak}</span>`:""}<button class="ic" data-a="gate" aria-label="${t("p_title")}">${IC.gear}</button></div><div class="tiles">${S.day!==today()?`<button class="st tile daily" data-a="daily"><span class="gl">🎁</span>${t("daily")}</button>`:""}`;
   for(const w in WORLDS)h+=`<button class="st tile" style="background:${WORLDS[w].c}" data-a="world" data-v="${w}"><span class="gl">${WORLDS[w].gl}</span>${t(w)}</button>`;
   h+=`<button class="st tile" style="background:#fff;color:var(--ink)" data-a="shop"><span class="gl">🛍️</span>${t("shop")}</button><button class="st tile" style="background:#fff;color:var(--ink)" data-a="ward"><span class="gl">👗</span>${t("ward")}<span class="lvt" style="background:#EEF0FA">${S.own.length}/${ITEMS.length}</span></button>`;
-  h+=`<button class="st tile" style="background:var(--sun);color:var(--ink)" data-a="corner"><span class="gl">🎨</span>${t("corner")}<span class="lvt" style="background:rgba(255,255,255,.5)">🌟 ${S.st.length}</span></button><button class="st tile" style="background:#fff;color:var(--ink)" data-a="paint"><span class="gl">🖍️</span>${t("paint")}<span class="lvt" style="background:#EEF0FA">${dibOpen().size}/${DIB.length}</span></button></div>`;
+  h+=`<button class="st tile" style="background:var(--sun);color:var(--ink)" data-a="corner"><span class="gl">🎨</span>${t("corner")}<span class="lvt" style="background:rgba(255,255,255,.5)">🌟 ${S.st.length}</span></button><button class="st tile" style="background:#fff;color:var(--ink)" data-a="paint"><span class="gl">🖍️</span>${t("paint")}<span class="lvt" style="background:#EEF0FA">${pOpen().size}/${PORD.length}</span></button></div>`;
   app.innerHTML=h;
   if(speak)say(S.day!==today()?[[t("hello"),S.lang],[t("daily_v"),S.lang]]:[[t("hello"),S.lang]]);
 }
@@ -240,7 +240,8 @@ function renderPanel(msg){
   <h2>${t("rec_title")}</h2><div class="pnote">${t("rec_intro")}</div><div><button class="pill on" data-a="rec">🎙️ ${t("rec_title")}</button></div></div>`;
   const bf=document.getElementById("bkfile");if(bf)bf.addEventListener("change",()=>{if(bf.files&&bf.files[0])loadBackupFile(bf.files[0])});
 }
-function loadState(r){const o=r&&r.club==="peluches"&&r.state?r.state:r;if(!o||typeof o!=="object"||!o.ch)throw 0;S=norm(o);if(S._m17){for(const id in MAXL)S.tro[id]=Math.max(S.tro[id]|0,trOf(id));delete S._m17}checkColl();save();loadClips(S.lang)}
+function migrate(){if(S._m17){for(const id in MAXL)S.tro[id]=Math.max(S.tro[id]|0,trOf(id));delete S._m17}if(S._m18){S.ru=REW_OLD.slice(0,S.unl);delete S._m18}S.ru=S.ru.filter(k=>REWSET.has(k));S.unl=S.ru.length;checkColl()}
+function loadState(r){const o=r&&r.club==="peluches"&&r.state?r.state:r;if(!o||typeof o!=="object"||!o.ch)throw 0;S=norm(o);migrate();save();loadClips(S.lang)}
 function loadBackupFile(file){const fr=new FileReader();fr.onload=()=>{try{loadState(JSON.parse(fr.result));renderPanel(t("p_loaded"))}catch(e){renderPanel(t("p_bad"))}};fr.readAsText(file)}
 
 /* ---------- premios: sobres de pegatinas, colecciones, trofeos y regalo diario ---------- */
@@ -379,7 +380,7 @@ const KW={
  ground:(y=262)=>`<path d="M0 ${y}Q100 ${y-10} 200 ${y}T400 ${y-4}V300H0Z"/>`,
  gift:(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><rect x="${f1(x+w/2-5)}" y="${y}" width="10" height="${h}"/><path d="M${f1(x+w/2)} ${y}C${f1(x+w/2-22)} ${y-18} ${f1(x+w/2-26)} ${y+4} ${f1(x+w/2)} ${y}C${f1(x+w/2+22)} ${y-18} ${f1(x+w/2+26)} ${y+4} ${f1(x+w/2)} ${y}Z"/>`
 };
-const DCAT=[{k:"fan",n:{es:"Unicornios y fantasía",ca:"Unicorns i fantasia",en:"Unicorns and magic"}},{k:"ani",n:{es:"Animales",ca:"Animals",en:"Animals"}},{k:"nav",n:{es:"Navidad",ca:"Nadal",en:"Christmas"}},{k:"cas",n:{es:"Casas y dulces",ca:"Cases i llaminadures",en:"Houses and sweets"}}];
+const DCAT=[{k:"fan",n:{es:"Unicornios y fantasía",ca:"Unicorns i fantasia",en:"Unicorns and magic"}},{k:"ani",n:{es:"Animales",ca:"Animals",en:"Animals"}},{k:"nav",n:{es:"Navidad",ca:"Nadal",en:"Christmas"}},{k:"cas",n:{es:"Paseos, casas y dulces",ca:"Passejades, cases i llaminadures",en:"Trips, houses and sweets"}}];
 const DIB=[
  {c:"fan",n:{es:"Unicornio",ca:"Unicorn",en:"Unicorn"},art:()=>
   LA.star(58,58,16)+LA.star(340,46,12)+LA.star(352,226,11)+LA.star(46,214,12)+KW.heart(86,138,1.1)+KW.heart(318,126,.9)+KW.dots([[110,60],[300,80],[360,150],[40,150],[96,250],[320,270]])+
@@ -591,9 +592,16 @@ CPG.push(
 
 /* orden de premio en destinos: escenas grandes primero; los dibujos sencillos antiguos ya no se dan como premio */
 const COLORD=[20,12,21,13,22,14,23,15,16,17,18,19];
-const DORD=[0,4,14,9,13,1,5,15,6,3,16,7,2,17,8,10,18,11,12,19,20];
-const dibOpen=()=>new Set(DORD.slice(0,Math.min(DIB.length,3+(S.dun|0))));
-const REW=[];for(let i=0;i<Math.max(SCN.length,COLORD.length);i++){if(SCN[i])REW.push(["scene",i]);if(COLORD[i]!=null)REW.push(["color",COLORD[i]])}
+/* Dibujos para pintar: ilustraciones de Openclipart (dominio público, CC0), normalizadas a 1600×1200 en dib/ y miniaturas en dib/th/ */
+const PICS=[[333795, "fan", "Unicornio feliz", "Unicorn feliç", "Happy unicorn"], [273480, "fan", "Unicornio con alas", "Unicorn amb ales", "Winged unicorn"], [312992, "fan", "Unicornio de cuento", "Unicorn de conte", "Storybook unicorn"], [312542, "fan", "Sirenita", "Sireneta", "Little mermaid"], [26454, "fan", "Hada madrina", "Fada padrina", "Fairy godmother"], [4492, "fan", "Hada volando", "Fada volant", "Flying fairy"], [330220, "fan", "Dragoncito", "Dragonet", "Little dragon"], [1384, "fan", "Dragón simpático", "Drac simpàtic", "Friendly dragon"], [270697, "fan", "Baile de princesa", "Ball de princesa", "Princess dance"], [228819, "fan", "Bailarina", "Ballarina", "Ballerina"], [213596, "fan", "Muñeca", "Nina", "Doll"], [148945, "fan", "Niña con osito", "Nena amb osset", "Girl with a teddy"], [171600, "fan", "Niña y pajarito", "Nena i ocellet", "Girl and bird"], [316831, "fan", "Amigos", "Amics", "Friends"], [312543, "ani", "Gatito", "Gatet", "Kitten"], [331648, "ani", "Gatito en la taza", "Gatet a la tassa", "Kitten in a cup"], [337558, "ani", "Gato feliz", "Gat feliç", "Happy cat"], [273483, "ani", "Gato", "Gat", "Cat"], [330236, "ani", "Gato curioso", "Gat curiós", "Curious cat"], [3673, "ani", "Cachorro", "Cadell", "Puppy"], [212978, "ani", "Perro San Bernardo", "Gos Sant Bernat", "Saint Bernard"], [213981, "ani", "Perrito peludo", "Gosset pelut", "Fluffy puppy"], [330264, "ani", "Perrito corgi", "Gosset corgi", "Corgi puppy"], [213606, "ani", "Conejito", "Conillet", "Bunny"], [270699, "ani", "Conejo y huevos", "Conill i ous", "Bunny and eggs"], [182199, "ani", "Conejita", "Conilleta", "Little bunny"], [187792, "ani", "Osito con regalo", "Osset amb regal", "Teddy with a present"], [325105, "ani", "Oso polar", "Ós polar", "Polar bear"], [330237, "ani", "Osito polar", "Osset polar", "Polar bear cub"], [187797, "ani", "Panda patinador", "Panda patinador", "Skating panda"], [75271, "ani", "Búho", "Mussol", "Owl"], [330247, "ani", "Búho pastelito", "Mussol pastisset", "Cupcake owl"], [315664, "ani", "Pajaritos", "Ocellets", "Little birds"], [316317, "ani", "Pollito", "Pollet", "Chick"], [350184, "ani", "Gallina y pollitos", "Gallina i pollets", "Hen and chicks"], [245555, "ani", "Cerdito", "Porquet", "Piglet"], [300471, "ani", "Cerdito con alas", "Porquet amb ales", "Flying piglet"], [171862, "ani", "Ovejita", "Ovelleta", "Little sheep"], [10211, "ani", "Vaca", "Vaca", "Cow"], [284788, "ani", "Caballito", "Cavallet", "Pony"], [215187, "ani", "León", "Lleó", "Lion"], [219757, "ani", "Tigre", "Tigre", "Tiger"], [190345, "ani", "Jirafa", "Girafa", "Giraffe"], [214373, "ani", "Elefante", "Elefant", "Elephant"], [330213, "ani", "Zorrito", "Guineu", "Little fox"], [297147, "ani", "Ardilla", "Esquirol", "Squirrel"], [330563, "ani", "Hámster", "Hàmster", "Hamster"], [76111, "ani", "Rana", "Granota", "Frog"], [79471, "ani", "Mariquita", "Marieta", "Ladybird"], [352670, "ani", "Mariposa", "Papallona", "Butterfly"], [284790, "ani", "Mariposa y flor", "Papallona i flor", "Butterfly and flower"], [194261, "ani", "Pez feliz", "Peix feliç", "Happy fish"], [338923, "ani", "Pez payaso", "Peix pallasso", "Clownfish"], [204074, "ani", "Pulpo", "Pop", "Octopus"], [257830, "ani", "Ballena", "Balena", "Whale"], [46279, "ani", "Ballena con corazón", "Balena amb cor", "Heart whale"], [74233, "ani", "Tortuga marina", "Tortuga marina", "Sea turtle"], [181732, "ani", "Medusa", "Medusa", "Jellyfish"], [203486, "ani", "Bajo el mar", "Sota el mar", "Under the sea"], [325507, "nav", "Papá Noel", "Pare Noel", "Santa"], [187799, "nav", "Papá Noel y su reno", "Pare Noel i el ren", "Santa and his reindeer"], [312539, "nav", "El trineo", "El trineu", "Santa's sleigh"], [268849, "nav", "Papá Noel con regalos", "Pare Noel amb regals", "Santa with presents"], [206178, "nav", "Papá Noel con el saco", "Pare Noel amb el sac", "Santa with his sack"], [187796, "nav", "Panda navideño", "Panda nadalenc", "Christmas panda"], [325425, "nav", "Muñeco de nieve", "Ninot de neu", "Snowman"], [325424, "nav", "Pajarito con gorro", "Ocellet amb barret", "Bird in a hat"], [187781, "nav", "Árbol de Navidad", "Arbre de Nadal", "Christmas tree"], [287961, "nav", "Árbol de adornos", "Arbre d'ornaments", "Ornament tree"], [187793, "nav", "Campanas", "Campanes", "Bells"], [268851, "nav", "Velas de Navidad", "Espelmes de Nadal", "Christmas candles"], [268852, "nav", "Angelito", "Angelet", "Little angel"], [310893, "nav", "Ángel", "Àngel", "Angel"], [187795, "nav", "Paseo en trineo", "Passeig en trineu", "Sleigh ride"], [268850, "nav", "Reno", "Ren", "Reindeer"], [187782, "nav", "Renos", "Rens", "Reindeer friends"], [273240, "cas", "Helado", "Gelat", "Ice cream"], [17002, "cas", "Polo", "Gelat de pal", "Ice lolly"], [339136, "cas", "Casa de madera", "Casa de fusta", "Wooden house"], [215974, "cas", "Cochecito", "Cotxet", "Little car"], [321462, "cas", "De paseo en coche", "De passeig amb cotxe", "Car ride"], [70039, "cas", "Tren", "Tren", "Train"], [272531, "cas", "Cohete", "Coet", "Rocket"], [233780, "cas", "Robot", "Robot", "Robot"], [313999, "cas", "En bici", "En bici", "On the bike"], [246716, "cas", "Setas", "Bolets", "Mushrooms"], [234766, "cas", "Arcoíris", "Arc de Sant Martí", "Rainbow"], [67015, "cas", "Castillo de arena", "Castell de sorra", "Sandcastle"], [187791, "cas", "Calabaza", "Carbassa", "Pumpkin"], [321623, "cas", "Flor", "Flor", "Flower"], [231063, "cas", "Árbol feliz", "Arbre feliç", "Happy tree"], [241492, "cas", "El girasol", "El gira-sol", "The sunflower"]];
+const RPICS=[[313995, "El reino de los unicornios", "El regne dels unicorns", "Unicorn kingdom"], [314003, "Sirena y delfines", "Sirena i dofins", "Mermaid and dolphins"], [314000, "La noche de Navidad", "La nit de Nadal", "Christmas night"], [195905, "El jardín de las mariposas", "El jardí de les papallones", "Butterfly garden"], [314846, "El gran castillo", "El gran castell", "The great castle"], [318322, "El arrecife", "L'escull", "The reef"], [313993, "Cabaña en la nieve", "Cabana a la neu", "Snowy cabin"], [302297, "La fiesta de los conejos", "La festa dels conills", "Bunny party"], [220149, "La selva", "La selva", "The jungle"], [195906, "Los osos del bosque", "Els óssos del bosc", "Forest bears"], [170171, "Buceando", "Bussejant", "Diving"], [270696, "Pueblo nevado", "Poble nevat", "Snowy village"], [171607, "El árbol de los gatos", "L'arbre dels gats", "The cat tree"], [336515, "La reina sirena", "La reina sirena", "Mermaid queen"], [313998, "Excursión en bici", "Excursió en bici", "Bike trip"], [284793, "El oso goloso", "L'ós llaminer", "Honey bear"], [355109, "El pueblo", "El poble", "The village"], [22525, "Ramo de flores", "Ram de flors", "Bunch of flowers"], [277391, "Mandala de flores", "Mandala de flors", "Flower mandala"], [317949, "Campana mágica", "Campana màgica", "Magic bell"], [275734, "Pez de fantasía", "Peix de fantasia", "Fantasy fish"], [345968, "Vidriera de Navidad", "Vitrall de Nadal", "Christmas window"], [277393, "Mandala de hojas", "Mandala de fulles", "Leaf mandala"], [327342, "El baile de los peces", "El ball dels peixos", "Fish dance"], [286436, "Mandala estrella", "Mandala estrella", "Star mandala"]];
+const PIC={};PICS.forEach(a=>PIC[a[0]]={c:a[1],n:{es:a[2],ca:a[3],en:a[4]},img:1});RPICS.forEach(a=>PIC[a[0]]={c:"rew",n:{es:a[1],ca:a[2],en:a[3]},img:1,big:1});
+const PORD=["p333795", "p312543", "p325507", "p273240", "p331648", "p273480", "p337558", "p187799", "p17002", "p273483", "p312992", "p330236", "p312539", "p339136", "p3673", "p312542", "p212978", "p268849", "p215974", "p213981", "p26454", "p330264", "p206178", "p321462", "p213606", "p4492", "p270699", "p187796", "p70039", "p182199", "p330220", "p187792", "p325425", "p272531", "p325105", "p1384", "p330237", "p325424", "p233780", "p187797", "p270697", "p75271", "p187781", "p313999", "p330247", "p228819", "p315664", "p287961", "p246716", "p316317", "p213596", "p350184", "p187793", "p234766", "p245555", "p148945", "p300471", "p268851", "p67015", "p171862", "p171600", "p10211", "p268852", "p187791", "p284788", "p316831", "p215187", "p310893", "p321623", "p219757", "p190345", "p187795", "p231063", "p214373", "p330213", "p268850", "p241492", "p297147", "p330563", "p187782", "p76111", "p79471", "p352670", "p284790", "p194261", "p338923", "p204074", "p257830", "p46279", "p74233", "p181732", "p203486"];
+const pOpen=()=>new Set(PORD.slice(0,Math.min(PORD.length,3+(S.dun|0))));
+/* premios de destino por clave: s<i> escena del álbum, c<i> dibujo de los peluches, p<id> lámina grande. REW_OLD es el orden anterior (para migrar lo ya ganado). */
+const REW_OLD=[];for(let i=0;i<12;i++)REW_OLD.push("s"+i,"c"+COLORD[i]);
+const RIDS=RPICS.map(a=>"p"+a[0]),REW=[];for(let i=0;i<12;i++)REW.push("s"+i,RIDS[2*i],"c"+COLORD[i],RIDS[2*i+1]);RIDS.slice(24).forEach(k=>REW.push(k));
+const REWSET=new Set(REW);
 const PAL12=["#E5484D","#FF8A3D","#FFD23F","#7CCB5B","#2FA46B","#4FB3E8","#3B6FD9","#8E4EC6","#FF8FB8","#8B5E3C","#2B2350","#FFFFFF"];
 const destReached=(id,k)=>{const g=gs(id);for(let l=(k-1)*4+1;l<=k*4;l++)if(!(g.done[l-1]>0))return false;return true};
 const destClaimed=(id,k)=>(S.dest[id]||[]).includes(k);
@@ -601,23 +609,25 @@ function claimDest(id,k){
   if(!destReached(id,k)){SND.no();return}
   if(destClaimed(id,k)){renderCorner();return}
   (S.dest[id]=S.dest[id]||[]).push(k);
-  const pk=drawStickers(3);let rew=null;if(S.unl<REW.length){rew=REW[S.unl];S.unl++}
+  const pk=drawStickers(3);const rew=REW.find(k=>!S.ru.includes(k))||null;if(rew){S.ru.push(rew);S.unl=S.ru.length}
   const bonus=rew?0:40;S.coins+=bonus;save();
-  const nm=rew?(rew[0]==="scene"?SCN:CPG)[rew[1]].n[S.lang]:"";
-  const extra=(rew?`<div class="q">${esc(t(rew[0]==="scene"?"dest_scene":"dest_color",{n:nm}))}</div>`:"")+(bonus?`<span class="badge big2">+${bonus} ${COIN}</span>`:"");
-  const btns=(rew?`<button class="big" data-a="${rew[0]==="scene"?"scene":"cpage"}" data-v="${rew[1]}">${t("dest_go")}</button>`:"")+`<button class="pill" data-a="map" data-v="${id}">${t("tomap")}</button>`;
+  const nm=rew?rewName(rew):"";
+  const extra=(rew?`<div class="q">${esc(t(rew[0]==="s"?"dest_scene":"dest_color",{n:nm}))}</div>`:"")+(bonus?`<span class="badge big2">+${bonus} ${COIN}</span>`:"");
+  const btns=(rew?`<button class="big" data-a="${rew[0]==="s"?"scene":"cpage"}" data-v="${rew[0]==="s"?rew.slice(1):rew}">${t("dest_go")}</button>`:"")+`<button class="pill" data-a="map" data-v="${id}">${t("tomap")}</button>`;
   showPack(t("dest_title"),pk,extra,btns,[[t("dest_v"),S.lang],[t("sobre_v"),S.lang]]);
   SND.win();[.2,.5,.8].forEach((x,i)=>setTimeout(()=>burst(innerWidth*x,innerHeight*.45,50),i*220));
 }
-const unlocked=(type,i)=>REW.slice(0,S.unl).some(r=>r[0]===type&&r[1]===i);
+const rewName=k=>k[0]==="s"?SCN[+k.slice(1)].n[S.lang]:PG(k).n[S.lang];
 function renderCorner(){
   view="corner";G=null;
-  const thumb=(type,i)=>{const ok=unlocked(type,i),L=type==="scene"?SCN:CPG;return ok?`<button class="st ctile" data-a="${type==="scene"?"scene":"cpage"}" data-v="${type==="scene"?i:"c"+i}">${type==="scene"?`<svg viewBox="0 0 400 300">${SCN[i].bg}${(S.place[i]||[]).map(p=>`<text x="${p.x*4}" y="${p.y*3}" font-size="34" text-anchor="middle" dominant-baseline="central">${p.e}</text>`).join("")}</svg>`:cthumb("c"+i)}<span>${esc(L[i].n[S.lang])}</span></button>`:`<div class="st ctile lockd"><span class="lk">🔒</span><span>${t("dest_lock")}</span></div>`};
+  const thumb=k=>{const ok=S.ru.includes(k),sc=k[0]==="s",i=+k.slice(1);if(!ok)return `<div class="st ctile lockd">${sc?'<span class="lk">🔒</span>':cthumb(k)}<span>🔒 ${t("dest_lock")}</span></div>`;
+    return `<button class="st ctile" data-a="${sc?"scene":"cpage"}" data-v="${sc?i:k}">${sc?`<svg viewBox="0 0 400 300">${SCN[i].bg}${(S.place[i]||[]).map(p=>`<text x="${p.x*4}" y="${p.y*3}" font-size="34" text-anchor="middle" dominant-baseline="central">${p.e}</text>`).join("")}</svg>`:cthumb(k)}<span>${esc(rewName(k))}</span></button>`};
+  const sub=f=>{const all=REW.filter(f),got=all.filter(k=>S.ru.includes(k)),nx=all.filter(k=>!S.ru.includes(k));return got.map(thumb).join("")+nx.slice(0,3).map(thumb).join("")+(nx.length>3?`<div class="st ctile lockd more"><span class="lk">+${nx.length-3}</span><span>${t("more_rew")}</span></div>`:"")};
   app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>${t("corner")}</h1><span class="sp"></span><span class="badge">🌟 ${S.st.length}/${STICK.length}</span></div>
   <div class="pnote">${t("corner_info")}</div>
   <h2>🌟 ${t("coll")} · ${S.cdone.length}/${COLL.length}</h2><div class="pnote">${t("coll_info")}</div><div class="ccards">${COLL.map((c,i)=>{const have=c.s.filter(x=>S.st.includes(x)).length,done=S.cdone.includes(i);return `<div class="st ccard ${done?"done":""}"><div class="cct"><b>${esc(c.n[S.lang])}</b><span>${have}/10</span></div><div class="ccs">${c.s.map(e=>S.st.includes(e)?`<span class="f">${e}</span>`:"<span>?</span>").join("")}</div><div class="ccp">${itemSVG(c.x)}<span>${done?"✓":"🔒"} ${t("prize")}: ${esc(ITEM[c.x].n[S.lang])}</span></div></div>`}).join("")}</div>
   <h2>🏆 ${t("trophies")}</h2><div class="pnote">${t("tro_info")}</div><div class="tros">${Object.keys(MAXL).map(id=>{const v=S.tro[id]|0;return `<div class="st trs2 ${v?"":"off"}"><span class="ti">${TROPH[v]}</span><span>${t(id)}</span><small>${v?t("tro"+v):"–"}</small></div>`}).join("")}</div>
-  <h2>📒 ${t("album")}</h2><div class="cgrid">${SCN.map((_,i)=>thumb("scene",i)).join("")}</div><h2>🖍️ ${t("coloring")}</h2><div class="cgrid">${COLORD.map(i=>thumb("color",i)).join("")}${[...Array(12).keys()].filter(i=>!COLORD.includes(i)&&(PDB.urls.has("c"+i)||(S.colr[i]&&Object.keys(S.colr[i]).length))).map(i=>`<button class="st ctile" data-a="cpage" data-v="c${i}">${cthumb("c"+i)}<span>${esc(CPG[i].n[S.lang])}</span></button>`).join("")}</div>`;
+  <h2>📒 ${t("album")}</h2><div class="cgrid">${sub(k=>k[0]==="s")}</div><h2>🖍️ ${t("coloring")}</h2><div class="cgrid">${sub(k=>k[0]!=="s")}${[...Array(12).keys()].filter(i=>!COLORD.includes(i)&&(PDB.urls.has("c"+i)||(S.colr[i]&&Object.keys(S.colr[i]).length))).map(i=>`<button class="st ctile" data-a="cpage" data-v="c${i}">${cthumb("c"+i)}<span>${esc(CPG[i].n[S.lang])}</span></button>`).join("")}</div>`;
 }
 let stSel=-1;
 function renderScene(i){
@@ -630,19 +640,20 @@ function renderScene(i){
    el.addEventListener("pointermove",e=>{if(!drag||drag.el!==el)return;if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)>6)drag.moved=true;if(!drag.moved)return;const r=sc.getBoundingClientRect(),x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));el.style.left=x+"%";el.style.top=y+"%";pl[drag.k].x=+x.toFixed(1);pl[drag.k].y=+y.toFixed(1)});
    const up=()=>{if(!drag||drag.el!==el)return;const d=drag;drag=null;if(d.moved)save();else{stSel=stSel===d.k?-1:d.k;renderScene(i)}};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)});
 }
-const PG=pid=>pid[0]==="d"?DIB[+pid.slice(1)]:CPG[+pid.slice(1)];
-const cpageArt=pid=>{const p=PG(pid),inner=p.art?p.art():p.r.map(d=>`<path d="${d}"/>`).join("");
+const PG=pid=>typeof pid!=="string"?null:pid[0]==="d"?DIB[+pid.slice(1)]:pid[0]==="p"?PIC[+pid.slice(1)]:pid[0]==="c"?CPG[+pid.slice(1)]:null;
+const cpageArt=(pid,th)=>{const p=PG(pid);if(p.img)return `<img src="dib/${th?"th/":""}${pid.slice(1)}.png" alt="" draggable="false"${th?' loading="lazy"':""}>`;const inner=p.art?p.art():p.r.map(d=>`<path d="${d}"/>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="none"><style>${LA_CSS}</style><g fill="#fff" stroke="${INK}" stroke-width="${p.art?2.2:3}" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`};
 const oldFills=pid=>{if(pid[0]!=="c")return "";const i=+pid.slice(1),f=S.colr[i];return f&&CPG[i].r&&Object.keys(f).length?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="none">${CPG[i].r.map((d,k)=>f[k]?`<path d="${d}" fill="${f[k]}"/>`:"").join("")}</svg>`:""};
 /* miniatura: lo pintado debajo y el dibujo encima "multiplicado" (el blanco del dibujo deja ver la pintura) */
-const cthumb=pid=>{const u=PDB.urls.get(pid),o=u?"":oldFills(pid);return `<div class="cth">${u?`<img src="${u}" alt="">`:o?`<div class="cfill">${o}</div>`:""}<div class="cart">${cpageArt(pid)}</div></div>`};
+const cthumb=pid=>{const u=PDB.urls.get(pid),o=u?"":oldFills(pid);return `<div class="cth">${u?`<img src="${u}" alt="">`:o?`<div class="cfill">${o}</div>`:""}<div class="cart">${cpageArt(pid,1)}</div></div>`};
 /* dibujos pintados: se guardan como imagen en el aparato (IndexedDB), no en la copia de seguridad */
 const PDB={db:null,urls:new Map()};
 function pdbOpen(){return new Promise(res=>{try{const r=indexedDB.open("clubpeluches-dibujos",1);r.onupgradeneeded=()=>{try{r.result.createObjectStore("p")}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
 async function pdbInit(){PDB.db=await pdbOpen();if(!PDB.db)return;try{const rq=PDB.db.transaction("p","readonly").objectStore("p").openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){if(c.value instanceof Blob)PDB.urls.set(c.key,URL.createObjectURL(c.value));c.continue()}else if(view==="corner")renderCorner()}}catch(e){}}
 function pdbPut(k,blob){const old=PDB.urls.get(k);if(old)try{URL.revokeObjectURL(old)}catch(e){}if(blob)PDB.urls.set(k,URL.createObjectURL(blob));else PDB.urls.delete(k);try{const st=PDB.db.transaction("p","readwrite").objectStore("p");blob?st.put(blob,k):st.delete(k)}catch(e){}}
 const PW=1600,PH=1200,CTOOLS=[["fill","🪣","t_fill"],["pencil","✏️","t_pencil"],["marker","🖍️","t_marker"],["eraser","🧽","t_eraser"]];
-let CP=null,ctool="fill",pcol="#E5484D",moreCol=false,hueSel=200;
+const CSZ={pencil:[4,9,16,26],marker:[14,26,44,70],eraser:[18,40,80,140]};
+let CP=null,ctool="fill",cprev="fill",pcol="#E5484D",moreCol=false,hueSel=200,cclip=true;const csz={pencil:1,marker:1,eraser:1};
 const CNEU=["#FFFFFF","#E6E6E6","#BDBDBD","#8F8F8F","#5E5E5E","#2B2B2B","#111111"],CSKIN=["#FDE7D6","#F7CBA8","#E3AD84","#C88B5F","#9B6541","#5E3A24"];
 function cHsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return "#"+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join("").toUpperCase()}
 const cShades=h=>[94,86,76,66,56,46,36,26].map(l=>cHsl(h,l>85?75:88,l));
@@ -654,47 +665,77 @@ function palHTML(){const sw=c=>`<button class="sw ${c.toUpperCase()===pcol.toUpp
 function drawPal(){const p=document.getElementById("pal");if(!p)return;p.innerHTML=palHTML();const hue=document.getElementById("hue");if(!hue)return;
   const set=e=>{const r=hue.getBoundingClientRect();hueSel=Math.round(Math.max(0,Math.min(359,(e.clientX-r.left)/r.width*360)));const k=document.getElementById("huek");if(k)k.style.left=hueSel/3.6+"%";const s=document.getElementById("shr");if(s)s.innerHTML=cShades(hueSel).map(c=>`<button class="sw" style="background:${c}" data-a="pcol" data-v="${c}" aria-label="${t("color")} ${c}"></button>`).join("")};
   hue.addEventListener("pointerdown",e=>{e.preventDefault();try{hue.setPointerCapture(e.pointerId)}catch(_){ }set(e);hue.onpointermove=ev=>set(ev)});hue.addEventListener("pointerup",()=>{hue.onpointermove=null});hue.addEventListener("pointercancel",()=>{hue.onpointermove=null})}
-function pickCol(c){if(!/^#[0-9A-Fa-f]{6}$/.test(c))return;pcol=c.toUpperCase();S.rcol=[pcol,...S.rcol.filter(x=>x!==pcol)].slice(0,8);save();if(ctool==="eraser")ctool="fill";drawTools();drawPal()}
-function drawTools(){document.querySelectorAll('[data-a="ctool"]').forEach(b=>b.classList.toggle("on",b.dataset.v===ctool))}
+function pickCol(c){if(!/^#[0-9A-Fa-f]{6}$/.test(c))return;pcol=c.toUpperCase();S.rcol=[pcol,...S.rcol.filter(x=>x!==pcol)].slice(0,8);save();if(ctool==="eraser"||ctool==="lupa"||ctool==="move")ctool=ctool==="eraser"?"fill":cprev;drawTools();drawPal()}
+/* barra de herramientas: tamaño (lápiz, rotulador, goma), "sin salirse", lupa y mover */
+function toolsHTML(){const z=CP&&CP.z>1,b=(on,a,v,ic,lab)=>`<button class="tool ${on?"on":""}" data-a="${a}"${v?` data-v="${v}"`:""}><span>${ic}</span>${lab}</button>`;
+  let h=`<div class="ctools">${CTOOLS.map(([id,ic,lab])=>b(ctool===id,"ctool",id,ic,t(lab))).join("")}</div><div class="ctools">${b(cclip,"cclip","","🛡️",t("t_clip"))}${b(ctool==="lupa"||z,"czoom","","🔍",t(z?"t_zoomout":"t_zoom"))}${z?b(ctool==="move","ctool","move","✋",t("t_move")):""}<span class="sp"></span><button class="tool" data-a="cundo"><span>↶</span>${t("undo")}</button><button class="tool" data-a="cclear" data-v="${CP?CP.i:""}"><span>🗑️</span>${t("clear")}</button></div>`;
+  if(CSZ[ctool])h+=`<div class="csz">${CSZ[ctool].map((w,k)=>`<button class="szb ${csz[ctool]===k?"on":""}" data-a="csz" data-v="${k}" aria-label="${t("t_size")} ${k+1}"><i style="width:${[7,12,19,28][k]}px;height:${[7,12,19,28][k]}px;background:${ctool==="eraser"?"#fff;border:2px solid #2B2350":pcol}"></i></button>`).join("")}</div>`;
+  const hint=ctool==="lupa"?"h_zoom":ctool==="move"?"h_move":cclip&&ctool==="eraser"?"h_clipe":cclip&&CSZ[ctool]?"h_clipp":"";
+  return h+(hint?`<div class="pnote chint">${t(hint)}</div>`:"")}
+function drawTools(){const c=document.getElementById("ctl");if(c)c.innerHTML=toolsHTML()}
 function renderPaint(){
-  view="paint";G=null;const open=dibOpen();
-  app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>🖍️ ${t("paint")}</h1><span class="sp"></span><span class="badge">${open.size}/${DIB.length}</span></div><div class="pnote">${t("paint_info")}</div>`+
-   DCAT.map(c=>`<h2>${esc(c.n[S.lang])}</h2><div class="cgrid">${DIB.map((d,i)=>[d,i]).filter(([d])=>d.c===c.k).map(([d,i])=>open.has(i)?`<button class="st ctile" data-a="cpage" data-v="d${i}">${cthumb("d"+i)}<span>${esc(d.n[S.lang])}</span></button>`:`<div class="st ctile lockd">${cthumb("d"+i)}<span>🔒 ${t("dib_lock")}</span></div>`).join("")}</div>`).join("");
+  view="paint";G=null;const open=pOpen(),tile=k=>open.has(k)?`<button class="st ctile" data-a="cpage" data-v="${k}">${cthumb(k)}<span>${esc(PG(k).n[S.lang])}</span></button>`:`<div class="st ctile lockd">${cthumb(k)}<span>🔒 ${t("dib_lock")}</span></div>`;
+  const old=DIB.map((_,i)=>"d"+i).filter(k=>PDB.urls.has(k));
+  app.innerHTML=`<div class="row"><button class="ic" data-a="home" aria-label="${t("home")}">${IC.back}</button><h1>🖍️ ${t("paint")}</h1><span class="sp"></span><span class="badge">${open.size}/${PORD.length}</span></div><div class="pnote">${t("paint_info")}</div>`+
+   DCAT.map(c=>`<h2>${esc(c.n[S.lang])}</h2><div class="cgrid">${PORD.filter(k=>PG(k).c===c.k).map(tile).join("")}</div>`).join("")+
+   (old.length?`<h2>${t("dib_old")}</h2><div class="cgrid">${old.map(k=>`<button class="st ctile" data-a="cpage" data-v="${k}">${cthumb(k)}<span>${esc(PG(k).n[S.lang])}</span></button>`).join("")}</div>`:"")+`<div class="pnote credit">${t("credit")}</div>`;
 }
 function renderCPage(i){
-  view="cpage";const pg=PG(i),back=i[0]==="d"?"paint":"corner";
+  const pg=PG(i);if(!pg||(i[0]==="p"&&!pg.big&&!pOpen().has(i))||(i[0]==="p"&&pg.big&&!S.ru.includes(i))){renderPaint();return}
+  view="cpage";const back=i[0]==="d"||(i[0]==="p"&&!pg.big)?"paint":"corner";if(ctool==="lupa"||ctool==="move")ctool=cprev;
   app.innerHTML=`<div class="row"><button class="ic" data-a="${back}" aria-label="${t(back)}">${IC.back}</button><h1>${esc(pg.n[S.lang])}</h1></div>
-  <div class="st cwrap" id="cwrap"><canvas id="pc" width="${PW}" height="${PH}" aria-label="${esc(pg.n[S.lang])}"></canvas><div class="cart">${cpageArt(i)}</div></div>
-  <div class="ctools">${CTOOLS.map(([id,ic,lab])=>`<button class="tool ${ctool===id?"on":""}" data-a="ctool" data-v="${id}"><span>${ic}</span>${t(lab)}</button>`).join("")}<span class="sp"></span><button class="tool" data-a="cundo">↶ ${t("undo")}</button><button class="tool" data-a="cclear" data-v="${i}">🗑️ ${t("clear")}</button></div>
-  <div class="pal" id="pal"></div>`;
-  drawPal();setupPaint(i);
+  <div class="st cwrap" id="cwrap"><div class="cin" id="cin"><canvas id="pc" width="${PW}" height="${PH}" aria-label="${esc(pg.n[S.lang])}"></canvas><div class="cart">${cpageArt(i)}</div></div></div>
+  <div id="ctl"></div><div class="pal" id="pal"></div>`;
+  setupPaint(i);drawTools();drawPal();
 }
+/* lienzo: rellenar, lápiz, rotulador y goma con 4 tamaños; "sin salirse" recorta el trazo a la zona donde empieza; lupa ×2,5 y mover */
+let CTMP=null;
 function setupPaint(i){
   const cv=document.getElementById("pc");if(!cv)return;const x=cv.getContext("2d");x.lineCap="round";x.lineJoin="round";
-  const cp=CP={i,cv,x,wall:null,undo:[],dirty:false,st:0,pid:null,pen:false,last:null,mid:null,down:null};
+  const cin=document.getElementById("cin"),wrap=document.getElementById("cwrap");
+  const cp=CP={i,cv,x,wall:null,undo:[],dirty:false,st:0,pid:null,pen:false,last:null,mid:null,down:null,zm:null,z:1,tx:0,ty:0};
   const u=PDB.urls.get(i),o=u?null:oldFills(i);
   if(u||o){const im=new Image();im.onload=()=>{if(CP===cp)x.drawImage(im,0,0,PW,PH)};im.src=u||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(o))}
   const art=new Image();art.onload=()=>{if(CP!==cp)return;const c=document.createElement("canvas");c.width=PW;c.height=PH;const cx=c.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,PW,PH);cx.drawImage(art,0,0,PW,PH);
     const d=cx.getImageData(0,0,PW,PH).data,w=new Uint8Array(PW*PH);for(let p=0,j=0;j<w.length;j++,p+=4)if(d[p]+d[p+1]+d[p+2]<540)w[j]=1;cp.wall=w};
-  art.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cpageArt(i));
+  art.src=PG(i).img?`dib/${i.slice(1)}.png`:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cpageArt(i));
+  const clamp=(v,z)=>Math.max(1-z,Math.min(0,v));
+  cp.setZoom=(z,fx,fy)=>{cp.z=z;cp.tx=z>1?clamp(.5-z*fx,z):0;cp.ty=z>1?clamp(.5-z*fy,z):0;apply()};
+  function apply(){cin.style.transform=cp.z>1?`translate(${cp.tx*100}%,${cp.ty*100}%) scale(${cp.z})`:""}
   const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*PW/r.width,(e.clientY-r.top)*PH/r.height]};
-  const width=e=>{const b=ctool==="pencil"?9:ctool==="marker"?26:46;return e.pointerType==="pen"&&e.pressure>0?b*(.45+e.pressure*1.1):b};
+  const width=e=>{const b=(CSZ[ctool]||CSZ.pencil)[csz[ctool]|0];return e.pointerType==="pen"&&e.pressure>0?b*(.45+e.pressure*1.1):b};
+  /* un tramo del trazo; con zona, se dibuja en un lienzo pequeño, se recorta con la máscara de la zona y se pega */
+  function seg(ev,a,c,b,dot){
+    const w=width(ev),er=ctool==="eraser",draw=(ctx,ox,oy)=>{ctx.lineWidth=w;ctx.beginPath();if(dot){ctx.arc(b[0]-ox,b[1]-oy,w/2,0,Math.PI*2);ctx.fill()}else{ctx.moveTo(a[0]-ox,a[1]-oy);ctx.quadraticCurveTo(c[0]-ox,c[1]-oy,b[0]-ox,b[1]-oy);ctx.stroke()}};
+    if(!cp.zm){x.globalCompositeOperation=er?"destination-out":"source-over";x.strokeStyle=x.fillStyle=pcol;draw(x,0,0);x.globalCompositeOperation="source-over";return}
+    const pad=w/2+3,x0=Math.max(0,Math.floor(Math.min(a[0],c[0],b[0])-pad)),y0=Math.max(0,Math.floor(Math.min(a[1],c[1],b[1])-pad)),x1=Math.min(PW,Math.ceil(Math.max(a[0],c[0],b[0])+pad)),y1=Math.min(PH,Math.ceil(Math.max(a[1],c[1],b[1])+pad)),W=x1-x0,H=y1-y0;
+    if(W<=0||H<=0)return;
+    if(!CTMP)CTMP=document.createElement("canvas");if(CTMP.width<W||CTMP.height<H){CTMP.width=Math.max(CTMP.width,W,256);CTMP.height=Math.max(CTMP.height,H,256)}
+    const tx=CTMP.getContext("2d");tx.globalCompositeOperation="source-over";tx.clearRect(0,0,W,H);tx.lineCap="round";tx.lineJoin="round";tx.strokeStyle=tx.fillStyle=er?"#000":pcol;draw(tx,x0,y0);
+    tx.globalCompositeOperation="destination-in";tx.drawImage(cp.zm,x0,y0,W,H,0,0,W,H);tx.globalCompositeOperation="source-over";
+    x.globalCompositeOperation=er?"destination-out":"source-over";x.drawImage(CTMP,0,0,W,H,x0,y0,W,H);x.globalCompositeOperation="source-over"}
+  function zoneCanvas(m){const c=document.createElement("canvas");c.width=PW;c.height=PH;const cx=c.getContext("2d"),img=cx.createImageData(PW,PH),d=img.data;for(let p=0;p<m.length;p++)if(m[p])d[p*4+3]=255;cx.putImageData(img,0,0);return c}
   cv.addEventListener("pointerdown",e=>{
     if(cp.pid!==null)return;if(e.pointerType==="touch"&&cp.pen)return;e.preventDefault();
     cp.pid=e.pointerId;if(e.pointerType==="pen")cp.pen=true;try{cv.setPointerCapture(e.pointerId)}catch(_){ }
-    const p=pos(e);cp.down=p;cp.moved=false;pushUndo();
-    if(ctool==="fill")return;
-    x.globalCompositeOperation=ctool==="eraser"?"destination-out":"source-over";x.strokeStyle=pcol;x.fillStyle=pcol;
-    x.beginPath();x.arc(p[0],p[1],width(e)/2,0,Math.PI*2);x.fill();cp.last=p;cp.mid=p;dirty();
+    const p=pos(e);cp.down=p;cp.sx=e.clientX;cp.sy=e.clientY;cp.t0=[cp.tx,cp.ty];
+    if(ctool==="lupa"||ctool==="move")return;
+    pushUndo();if(ctool==="fill")return;
+    cp.zm=null;if(cclip&&cp.wall){const m=zoneMask(cp,p[0],p[1]);if(m)cp.zm=zoneCanvas(m)}
+    seg(e,p,p,p,true);cp.last=p;cp.mid=p;dirty();
   });
   cv.addEventListener("pointermove",e=>{
-    if(e.pointerId!==cp.pid||ctool==="fill"||!cp.last)return;e.preventDefault();
+    if(e.pointerId!==cp.pid)return;
+    if(ctool==="move"&&cp.z>1){e.preventDefault();const r=wrap.getBoundingClientRect();cp.tx=clamp(cp.t0[0]+(e.clientX-cp.sx)/r.width,cp.z);cp.ty=clamp(cp.t0[1]+(e.clientY-cp.sy)/r.height,cp.z);apply();return}
+    if(ctool==="fill"||ctool==="lupa"||ctool==="move"||!cp.last)return;e.preventDefault();
     const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-    for(const ev of (evs.length?evs:[e])){const p=pos(ev),m=[(cp.last[0]+p[0])/2,(cp.last[1]+p[1])/2];x.lineWidth=width(ev);x.beginPath();x.moveTo(cp.mid[0],cp.mid[1]);x.quadraticCurveTo(cp.last[0],cp.last[1],m[0],m[1]);x.stroke();cp.last=p;cp.mid=m}
+    for(const ev of (evs.length?evs:[e])){const p=pos(ev),m=[(cp.last[0]+p[0])/2,(cp.last[1]+p[1])/2];seg(ev,cp.mid,cp.last,m);cp.last=p;cp.mid=m}
   });
   const up=e=>{if(e.pointerId!==cp.pid)return;cp.pid=null;if(e.pointerType==="pen")setTimeout(()=>{cp.pen=false},800);
-    if(ctool==="fill"&&cp.down){const p=pos(e);if(Math.hypot(p[0]-cp.down[0],p[1]-cp.down[1])<40){if(cFlood(cp,cp.down[0],cp.down[1],pcol)){SND.tap();dirty()}else cp.undo.pop()}else cp.undo.pop()}
-    cp.last=null;cp.down=null;x.globalCompositeOperation="source-over"};
+    const p=pos(e),tap=Math.hypot(e.clientX-cp.sx,e.clientY-cp.sy)<14;
+    if(ctool==="fill"&&cp.down){if(Math.hypot(p[0]-cp.down[0],p[1]-cp.down[1])<40*cp.z&&e.type==="pointerup"){if(cFlood(cp,cp.down[0],cp.down[1],pcol)){SND.tap();dirty()}else cp.undo.pop()}else cp.undo.pop()}
+    else if(ctool==="lupa"&&cp.down&&tap&&e.type==="pointerup"){cp.setZoom(2.5,p[0]/PW,p[1]/PH);ctool=cprev;SND.tap();drawTools()}
+    cp.last=null;cp.down=null;cp.zm=null;x.globalCompositeOperation="source-over"};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   function pushUndo(){try{cp.undo.push(x.getImageData(0,0,PW,PH));if(cp.undo.length>6)cp.undo.shift()}catch(e){}}
   function dirty(){cp.dirty=true;clearTimeout(cp.st);cp.st=setTimeout(()=>savePaint(cp),700)}
@@ -703,16 +744,18 @@ function setupPaint(i){
 function savePaint(cp){if(!cp||!cp.dirty)return;cp.dirty=false;clearTimeout(cp.st);try{cp.cv.toBlob(b=>{if(!b)return;pdbPut(cp.i,b);if(view==="corner"||view==="paint"){const y=window.scrollY;view==="paint"?renderPaint():renderCorner();window.scrollTo(0,y)}},"image/png")}catch(e){}}
 function leaveCPage(){if(CP){savePaint(CP);CP=null}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CP)savePaint(CP)});
-/* relleno por zonas: la zona la cierran las líneas del dibujo; se pinta también bajo el borde de la línea para que no queden halos blancos */
-function cFlood(cp,fx,fy,col){
-  const W=PW,H=PH,wall=cp.wall;if(!wall)return false;let sx=fx|0,sy=fy|0;if(sx<0||sy<0||sx>=W||sy>=H)return false;let s0=sy*W+sx;
-  if(wall[s0]){let f=-1;for(let r=1;r<10&&f<0;r++)for(let dy=-r;dy<=r&&f<0;dy++)for(let dx=-r;dx<=r;dx++){const xx=sx+dx,yy=sy+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&!wall[yy*W+xx]){f=yy*W+xx;break}}if(f<0)return false;s0=f}
+/* zona: la cierran las líneas del dibujo; incluye 3 px bajo la línea para que no queden halos blancos */
+function zoneMask(cp,fx,fy){
+  const W=PW,H=PH,wall=cp.wall;if(!wall)return null;let sx=fx|0,sy=fy|0;if(sx<0||sy<0||sx>=W||sy>=H)return null;let s0=sy*W+sx;
+  if(wall[s0]){let f=-1;for(let r=1;r<10&&f<0;r++)for(let dy=-r;dy<=r&&f<0;dy++)for(let dx=-r;dx<=r;dx++){const xx=sx+dx,yy=sy+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&!wall[yy*W+xx]){f=yy*W+xx;break}}if(f<0)return null;s0=f}
   const m=new Uint8Array(W*H),q=new Int32Array(W*H);let h=0,tl=0;q[tl++]=s0;m[s0]=1;
   while(h<tl){const p=q[h++],xx=p%W;let n;
     if(xx>0&&!m[n=p-1]&&!wall[n]){m[n]=1;q[tl++]=n}if(xx<W-1&&!m[n=p+1]&&!wall[n]){m[n]=1;q[tl++]=n}
     if(p>=W&&!m[n=p-W]&&!wall[n]){m[n]=1;q[tl++]=n}if(p<W*H-W&&!m[n=p+W]&&!wall[n]){m[n]=1;q[tl++]=n}}
   for(let it=0;it<3;it++){const add=[];for(let p=W;p<W*H-W;p++)if(!m[p]&&wall[p]&&(m[p-1]===1||m[p+1]===1||m[p-W]===1||m[p+W]===1))add.push(p);for(const p of add)m[p]=1}
-  const img=cp.x.getImageData(0,0,W,H),d=img.data,[r,g,b]=cRgb(col);
+  return m}
+function cFlood(cp,fx,fy,col){const m=zoneMask(cp,fx,fy);if(!m)return false;
+  const W=PW,H=PH,img=cp.x.getImageData(0,0,W,H),d=img.data,[r,g,b]=cRgb(col);
   for(let p=0;p<W*H;p++)if(m[p]){const o=p*4;d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255}
   cp.x.putImageData(img,0,0);return true}
 function b64ab(ab){const u=new Uint8Array(ab);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
@@ -927,11 +970,11 @@ function bad(el,msg){
 function endLevel(){
   const g=gs(G.id),n=G.n,f=G.first,stars=f>=n*.9?3:f>=n*.7?2:f>=n*.5?1:0,prev=g.done[G.l-1]||0,bonus=stars*5;
   g.tot+=n;g.ok+=f;g.cur=null;S.coins+=bonus;
-  let pk=null,tro=0,nd=-1;if(stars){if(!prev){const before=dibOpen().size;S.dun=(S.dun|0)+1;if(dibOpen().size>before)nd=DORD[before]}g.done[G.l-1]=Math.max(prev,stars);if(stars===3)pk=drawStickers(1)}
+  let pk=null,tro=0,nd=null;if(stars){if(!prev){const before=pOpen().size;S.dun=(S.dun|0)+1;if(pOpen().size>before)nd=PORD[before]}g.done[G.l-1]=Math.max(prev,stars);if(stars===3)pk=drawStickers(1)}
   {const nt=trOf(G.id);if(nt>(S.tro[G.id]|0)){S.tro[G.id]=nt;tro=nt;S.coins+=TROC[nt]}}
   save();view="end";
   const rest=S.limit>0&&sessionT0&&Date.now()-sessionT0>=S.limit*60000,hasNext=stars&&G.l<MAXL[G.id];
-  let h=`<div class="st stage end"><div class="stars3">${[1,2,3].map(k=>`<span class="${k<=stars?"f":""}" style="animation-delay:${k*.25}s">★</span>`).join("")}</div>${plush(me(),"hop")}<h1>${esc(t(stars?"lvl_pass":"lvl_fail"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${G.l}</span><span class="badge">${f}/${n}</span><span class="badge big2">+${G.earned+bonus} ${COIN}</span></div>${pk?`<div class="packres">${pk.res.map(stCard).join("")}</div>${pk.done.map(collBanner).join("")}`:""}${tro?`<div class="trob"><span class="ti">${TROPH[tro]}</span><span>${esc(t("tro_new",{n:t("tro"+tro)}))}</span><span class="badge">+${TROC[tro]} ${COIN}</span></div>`:""}${nd>=0?`<button class="trob" data-a="cpage" data-v="d${nd}"><span class="ti">🖍️</span><span>${esc(t("dib_new",{n:DIB[nd].n[S.lang]}))}</span></button>`:""}`;
+  let h=`<div class="st stage end"><div class="stars3">${[1,2,3].map(k=>`<span class="${k<=stars?"f":""}" style="animation-delay:${k*.25}s">★</span>`).join("")}</div>${plush(me(),"hop")}<h1>${esc(t(stars?"lvl_pass":"lvl_fail"))}</h1><div class="row" style="justify-content:center"><span class="badge lv">${t("level")} ${G.l}</span><span class="badge">${f}/${n}</span><span class="badge big2">+${G.earned+bonus} ${COIN}</span></div>${pk?`<div class="packres">${pk.res.map(stCard).join("")}</div>${pk.done.map(collBanner).join("")}`:""}${tro?`<div class="trob"><span class="ti">${TROPH[tro]}</span><span>${esc(t("tro_new",{n:t("tro"+tro)}))}</span><span class="badge">+${TROC[tro]} ${COIN}</span></div>`:""}${nd?`<button class="trob" data-a="cpage" data-v="${nd}"><span class="ti">🖍️</span><span>${esc(t("dib_new",{n:PG(nd).n[S.lang]}))}</span></button>`:""}`;
   if(rest){h+=`<div class="q">${esc(t("rest"))}</div><div class="row" style="justify-content:center"><button class="big" data-a="home">${t("home")}</button></div>`;sessionT0=0}
   else h+=`<div class="row" style="justify-content:center">${hasNext?`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l+1}">${t("next")}</button>`:`<button class="big" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`}${hasNext?`<button class="pill" data-a="lvl" data-id="${G.id}" data-v="${G.l}">${t("again")}</button>`:""}<button class="pill" data-a="map" data-v="${G.id}">${t("tomap")}</button><button class="pill" data-a="shop">🛍️ ${t("shop")}</button></div>`;
   app.innerHTML=h+"</div>";
@@ -1025,10 +1068,13 @@ app.addEventListener("click",e=>{
   else if(a==="cpage"){leaveCPage();renderCPage(v)}
   else if(a==="paint"){leaveCPage();stopSay();renderPaint();say([[t("paint_v"),S.lang]])}
   else if(a==="pcol"){pickCol(v)}
-  else if(a==="ctool"){ctool=v;drawTools()}
+  else if(a==="ctool"){if(v!=="move"&&v!=="lupa")cprev=v;ctool=v;drawTools()}
+  else if(a==="csz"){if(CSZ[ctool]){csz[ctool]=Math.max(0,Math.min(3,+v|0));drawTools()}}
+  else if(a==="cclip"){cclip=!cclip;drawTools()}
+  else if(a==="czoom"){if(!CP)return;if(CP.z>1){CP.setZoom(1);if(ctool==="move"||ctool==="lupa")ctool=cprev}else ctool=ctool==="lupa"?cprev:"lupa";drawTools()}
   else if(a==="cmore"){moreCol=!moreCol;drawPal()}
   else if(a==="cundo"){if(CP&&CP.undo.length){CP.x.putImageData(CP.undo.pop(),0,0);CP.dirtyFn()}else SND.no()}
-  else if(a==="cclear"){if(!CP||!arm("clr"+v,b))return;try{CP.undo.push(CP.x.getImageData(0,0,PW,PH))}catch(e){}CP.x.clearRect(0,0,PW,PH);if(v[0]==="c")delete S.colr[+v.slice(1)];save();CP.dirtyFn();b.textContent="🗑️ "+t("clear")}
+  else if(a==="cclear"){if(!CP||!v||!arm("clr"+v,b))return;try{CP.undo.push(CP.x.getImageData(0,0,PW,PH))}catch(e){}CP.x.clearRect(0,0,PW,PH);if(v[0]==="c")delete S.colr[+v.slice(1)];save();CP.dirtyFn();b.innerHTML="<span>🗑️</span>"+t("clear")}
   else if(a==="recexp"){recExport()}
   else if(a==="recimp"){const inp=document.getElementById("recfile");if(inp)inp.click()}
   else if(a==="resetgame"){if(!TIERS[v]||!arm("g"+v,b))return;S.g[v]={};delete S.dest[v];save();if(view==="panel")renderPanel(t("gdone"));else renderMap(v)}
@@ -1038,7 +1084,7 @@ app.addEventListener("click",e=>{
 });
 function keepName(){const i=document.getElementById("nm");if(i)S.name=i.value.trim().slice(0,14)}
 try{document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${STATIC_DEFS}</defs><defs id="gdefs">${GQ.join("")}${GQX.join("")}</defs></svg>`)}catch(e){}
-if(S._m17){for(const id in MAXL)S.tro[id]=Math.max(S.tro[id]|0,trOf(id));delete S._m17}checkColl();save();
+migrate();save();
 recInit();pdbInit();loadClips(S.lang);loadClips("en");
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 renderStart();

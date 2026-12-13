@@ -122,6 +122,13 @@ rec_live:{es:"Grabando",ca:"Gravant",en:"Recording"},
 rec_quiet:{es:"No se ha oído nada. Acerca la tablet, habla un poco más alto y vuelve a grabar.",ca:"No s'ha sentit res. Acosta la tauleta, parla una mica més fort i torna a gravar.",en:"Nothing was heard. Hold the tablet closer, speak a little louder and record again."},
 t_fill:{es:"Rellenar",ca:"Omplir",en:"Fill"},t_pencil:{es:"Lápiz",ca:"Llapis",en:"Pencil"},t_marker:{es:"Rotulador",ca:"Retolador",en:"Marker"},t_eraser:{es:"Goma",ca:"Goma",en:"Eraser"},undo:{es:"Deshacer",ca:"Desfer",en:"Undo"},allcol:{es:"Todos los colores",ca:"Tots els colors",en:"All colours"},recent:{es:"Usados",ca:"Fets servir",en:"Used"},
 paint:{es:"Pintar",ca:"Pintar",en:"Painting"},paint_info:{es:"Elige un dibujo y píntalo rellenando o con el lápiz. Cada nivel que superes por primera vez abre un dibujo nuevo.",ca:"Tria un dibuix i pinta'l omplint o amb el llapis. Cada nivell que superis per primera vegada obre un dibuix nou.",en:"Choose a drawing and paint it by filling or with the pencil. Every level you pass for the first time opens a new drawing."},
+t_clip:{es:"Sin salirse",ca:"Sense sortir-se",en:"Stay inside"},t_zoom:{es:"Lupa",ca:"Lupa",en:"Zoom"},t_zoomout:{es:"Ver todo",ca:"Veure-ho tot",en:"See it all"},t_move:{es:"Mover",ca:"Moure",en:"Move"},t_size:{es:"Tamaño",ca:"Mida",en:"Size"},
+h_clipp:{es:"Sin salirse: solo pinta dentro de la zona donde empiezas el trazo.",ca:"Sense sortir-se: només pinta dins de la zona on comences el traç.",en:"Stay inside: you only paint inside the area where the stroke starts."},
+h_clipe:{es:"Goma sin salirse: empieza a borrar justo en la parte que se ha salido; solo se borra esa zona y lo de dentro de la línea queda intacto.",ca:"Goma sense sortir-se: comença a esborrar just a la part que ha sortit; només s'esborra aquella zona i el de dins de la línia queda intacte.",en:"Stay-inside eraser: start rubbing on the bit that went over the line; only that area is erased and the inside stays as it is."},
+h_zoom:{es:"Toca la parte del dibujo que quieres ver de cerca.",ca:"Toca la part del dibuix que vols veure de prop.",en:"Tap the part of the drawing you want to see up close."},
+h_move:{es:"Arrastra el dibujo para moverte. Luego elige otra vez lápiz, rotulador o rellenar.",ca:"Arrossega el dibuix per moure't. Després tria un altre cop llapis, retolador o omplir.",en:"Drag the drawing to move around. Then pick the pencil, marker or fill again."},
+dib_old:{es:"Tus dibujos de antes",ca:"Els teus dibuixos d'abans",en:"Your earlier drawings"},more_rew:{es:"premios más",ca:"premis més",en:"more prizes"},
+credit:{es:"Dibujos de Openclipart.org (dominio público).",ca:"Dibuixos d'Openclipart.org (domini públic).",en:"Drawings from Openclipart.org (public domain)."},
 dib_lock:{es:"Supera un nivel",ca:"Supera un nivell",en:"Pass a level"},dib_new:{es:"¡Dibujo nuevo para pintar: {n}!",ca:"Dibuix nou per pintar: {n}!",en:"New drawing to paint: {n}!"},
 dib_v:{es:"¡Tienes un dibujo nuevo para pintar!",ca:"Tens un dibuix nou per pintar!",en:"You have a new drawing to paint!"},paint_v:{es:"¿Qué quieres pintar hoy?",ca:"Què vols pintar avui?",en:"What do you want to paint today?"},
 more_v:{es:"¡Y además, monedas!",ca:"I a més, monedes!",en:"And coins too!"}
@@ -166,7 +173,7 @@ const CHARS=["girlP","duoP","dogP","catP","bunnyP","bearP","girlL","duoL","dogL"
 
 /* ---------- estado ---------- */
 const KEY="clubpeluches.v1";
-const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true,rcol:[],dun:0});
+const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},pat:{},outfits:[null,null,null,null],v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[],tro:{},day:"",streak:0,cdone:[],v17:true,rcol:[],dun:0,ru:[],v18:true});
 const isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
 const STSET=new Set(STICK),HEX=/^#[0-9a-fA-F]{6}$/;
 function cleanWear(m){const o={};if(isObj(m))for(const k of SLOTS)if(typeof m[k]==="string"&&ITEM[m[k]]&&ITEM[m[k]].slot===k)o[k]=m[k];return o}
@@ -205,6 +212,7 @@ function norm(r){
   if(!r.gift500){s.coins+=500;s.gift500=true}
   if(!r.v7){s.per=10;s.v7=true;for(const k in s.g)if(s.g[k])s.g[k].cur=null}
   if(!r.v17)s._m17=true;s.v17=true;
+  s.ru=[...new Set((Array.isArray(s.ru)?s.ru:[]).filter(k=>typeof k==="string"&&/^[scp]\d{1,7}$/.test(k)))].slice(0,300);if(!r.v18)s._m18=true;s.v18=true;
   return s}
 let S=DEF();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=norm(r)}catch(e){}

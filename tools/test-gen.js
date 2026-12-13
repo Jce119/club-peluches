@@ -8,7 +8,7 @@ global.document={getElementById:()=>el(),querySelector:()=>null,querySelectorAll
 global.window={addEventListener(){}};global.localStorage={getItem:()=>null,setItem(){}};global.location={protocol:"file:"};global.navigator={};global.fetch=()=>Promise.reject();
 const CLIPS={};for(const l of ["es","ca","en"])CLIPS[l]=new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(R,"voz","a-"+l+".json"),"utf8"))));
 global.__CLIPS=CLIPS;
-src=src.slice(0,src.lastIndexOf("if(S._m17)"))+`
+src=src.slice(0,src.lastIndexOf("migrate();save();"))+`
 const fail=m=>{throw new Error(m)};const miss=new Set();
 const chk=list=>{for(const [tx,l] of list||[])if(!__CLIPS[l].has(fnv(String(tx))))miss.add(l+": "+tx)};
 for(const L of ["es","ca","en"]){S.lang=L;for(const up of [true,false]){S.up=up;
@@ -33,7 +33,9 @@ for(let l=1;l<=TIERS.money;l++)for(let k=0;k<300;k++)if(GEN.money(l).ans>20)fail
 for(let k=0;k<300;k++){if(GEN.e_num(1).opts.some(o=>o.v<1||o.v>5))fail("e_num1");if(GEN.e_num(5).opts.some(o=>o.v<10||o.v>100))fail("e_num5")}
 for(const id in TIERS)if(tierOf(id,MAXL[id])!==TIERS[id]||tierOf(id,1)!==1)fail("tramos "+id);
 if(COLL.length!==12||COLL.some(c=>c.s.length!==10||!ITEM[c.x]||!ITEM[c.x].ex)||new Set(STICK).size!==120)fail("colecciones");
-if(REW.length!==24||new Set(COLORD).size!==12||DORD.length!==DIB.length||new Set(DORD).size!==DIB.length)fail("premios de destino "+REW.length);
+if(REW.length!==49||REWSET.size!==49||!REW_OLD.every(k=>REWSET.has(k))||REW.some(k=>k[0]!=="s"&&!PG(k)))fail("premios de destino "+REW.length);
+if(PORD.length!==PICS.length||new Set(PORD).size!==PICS.length||PORD.some(k=>!PG(k)||PG(k).big))fail("orden de dibujos");
+{const fs=require("fs"),path=require("path");for(const a of PICS.concat(RPICS))for(const f of ["dib/"+a[0]+".png","dib/th/"+a[0]+".png"])if(!fs.existsSync(path.join(__dirname,"..",f)))fail("falta "+f)}
 if(ITEMS.filter(i=>!i.ex).some(i=>i.price<=0))fail("precios");
 const badIn=JSON.parse('{"r11":true,"r14":true,"gift500":true,"v7":true,"v17":true,"__proto__":{"pwn":1},"ch":{"type":"zzz"},"st":["<img src=x>","🦊"],"own":["nope","bow"],"place":{"0":[{"e":"<b>","x":5,"y":5},{"e":"🦊","x":500,"y":-3}]},"colr":{"0":{"1":"red;x","2":"#112233"}},"wearBy":{"g":{"head":"nope","body":"tshirt"},"p":{}},"coins":"12abc","tro":{"add":9},"g":{"add":{"done":[3,9,"x"]},"zz":{}}}');
 const n=norm(badIn);if(({}).pwn||n.pwn||n.st.length!==1||n.own.join()!=="bow"||n.place[0].length!==1||n.place[0][0].x!==100||Object.keys(n.colr[0]).join()!=="2"||n.wearBy.g.head||n.wearBy.g.body!=="tshirt"||n.ch.type!=="girlP"||n.tro.add!==4||n.g.zz||n.g.add.done.join()!=="3,3,0")fail("carga segura "+JSON.stringify(n).slice(0,300));

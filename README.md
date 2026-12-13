@@ -34,3 +34,6 @@ python3 tools/voces.py && python3 tools/build.py && node tools/test-gen.js
 ## Datos de la niña
 
 Todo se guarda solo en el aparato (almacenamiento del navegador e IndexedDB para la voz grabada). No se envía nada a ningún servidor. Desde la Zona de familia se puede guardar y cargar una copia en archivo.
+
+## Dibujos para pintar
+Las láminas de `dib/` son ilustraciones de [Openclipart](https://openclipart.org) (dominio público, CC0), normalizadas a 1600×1200 con líneas reforzadas para que el relleno no se escape; `dib/th/` son las miniaturas.
