@@ -25,6 +25,8 @@ for l in ("es", "ca", "en"):
     b = open(os.path.join(R, "voz", f"a-{l}.json"), "rb").read()
     name = f"a-{l}.{hashlib.sha1(b).hexdigest()[:10]}.json"
     open(os.path.join(R, name), "wb").write(b)
+    # copia con el nombre antiguo: la versión anterior guardada en las tablets la pide al abrirse por última vez
+    open(os.path.join(R, f"a-{l}.json"), "wb").write(b)
     vfile[l] = name
 
 marker = "const VFILE=/*VFILE*/{};"
