@@ -81,9 +81,23 @@ function toWav(buf){
   for(let i=0;i<n;i++){let v=m[a+i*step]*gain;v=Math.max(-1,Math.min(1,v));out.setInt16(44+i*2,Math.round(v*32767),true)}
   return out.buffer;
 }
-let MR=null,mrStream=null,mrChunks=[];
-async function recStart(){ensureAC();stopSay();mrStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});mrChunks=[];MR=new MediaRecorder(mrStream);MR.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};MR.start()}
-function recStop(){return new Promise(res=>{if(!MR)return res(null);const mr=MR;mr.onstop=async()=>{try{mrStream.getTracks().forEach(t=>t.stop())}catch(e){}const blob=new Blob(mrChunks,{type:mr.mimeType||"audio/mp4"});MR=null;try{const b=await decodeAB(await blob.arrayBuffer());res(b?toWav(b):null)}catch(e){res(null)}};try{mr.stop()}catch(e){res(null)}})}
+let MR=null,mrStream=null,mrChunks=[],mrT0=0,mrRaf=0,mrAn=null,mrSrc=null,mrAuto=0;
+/* El iPad necesita "play-and-record" para grabar; al terminar se vuelve a "playback" (voz con el interruptor de silencio). */
+const setSession=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+async function recStart(){
+  ensureAC();stopSay();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined")throw new Error("nomic");
+  setSession("play-and-record");
+  try{mrStream=await Promise.race([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),sleep(15000).then(()=>{throw new Error("timeout")})])}
+  catch(e){setSession("playback");throw e}
+  mrChunks=[];MR=new MediaRecorder(mrStream);MR.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};MR.start();mrT0=Date.now();
+  try{ensureAC();mrSrc=AC.createMediaStreamSource(mrStream);mrAn=AC.createAnalyser();mrAn.fftSize=512;mrSrc.connect(mrAn)}catch(e){mrAn=null}
+  clearTimeout(mrAuto);mrAuto=setTimeout(()=>{const b=document.querySelector('[data-a="recstop"]');if(b&&MR)b.click()},15000);
+}
+function recMeter(){cancelAnimationFrame(mrRaf);const bar=document.getElementById("recbar"),tm=document.getElementById("rectime");if(!MR||!bar)return;let pk=0;
+  if(mrAn){const d=new Uint8Array(mrAn.fftSize);mrAn.getByteTimeDomainData(d);for(const v of d){const a=Math.abs(v-128);if(a>pk)pk=a}}
+  bar.style.width=Math.min(100,pk/30*100)+"%";if(tm)tm.textContent=((Date.now()-mrT0)/1000).toFixed(0)+" s";mrRaf=requestAnimationFrame(recMeter)}
+function recStop(){return new Promise(res=>{clearTimeout(mrAuto);cancelAnimationFrame(mrRaf);try{if(mrSrc)mrSrc.disconnect()}catch(e){}mrSrc=null;mrAn=null;if(!MR){setSession("playback");return res(null)}const mr=MR;
+  mr.onstop=async()=>{try{mrStream.getTracks().forEach(t=>t.stop())}catch(e){}setSession("playback");const blob=new Blob(mrChunks,{type:mr.mimeType||"audio/mp4"});MR=null;try{const b=await decodeAB(await blob.arrayBuffer());res(b?(audible(b)?toWav(b):"quiet"):null)}catch(e){res(null)}};try{mr.stop()}catch(e){MR=null;setSession("playback");res(null)}})}
 async function playAB(ab){stopSay();const b=await decodeAB(ab.slice(0));if(!b)return;try{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);curSrc=s;s.start()}catch(e){}}
 let recLang=null,recIdx=0,recBusy=false;
 function recList(l){const spoken=new Set(allSpeech().filter(x=>x[1]===l).map(x=>String(x[0]))),seen=new Set(),out=[];const add=x=>{x=String(x);if(spoken.has(x)&&!seen.has(x)){seen.add(x);out.push(x)}};
@@ -93,14 +107,15 @@ function renderRec(msg){
   const cur=list[recIdx],has=RECMAP.has(recLang+fnv(cur));
   let h=`<div class="row"><button class="ic" data-a="panelback" aria-label="${t("close")}">${IC.back}</button><h1>${t("rec_title")}</h1><span class="sp"></span>${["ca","es","en"].map(l=>`<button class="pill ${recLang===l?"on":""}" data-a="reclang" data-v="${l}">${l==="ca"?"Català":l==="es"?"Castellano":"English"}</button>`).join("")}</div>
   <div class="st panel"><div class="row"><b>${t("rec_count",{n:done,m:n})}</b><div class="bar"><i style="width:${n?100*done/n:0}%"></i></div></div>
-  <div class="pnote">${t("rec_hint")}</div>
+  ${inFrame?`<div class="recframe"><b>${t("rec_frame")}</b><a class="big" href="https://jce119.github.io/club-peluches/" target="_blank" rel="noopener">${t("rec_open")}</a></div>`:""}
+  <details class="code" ${done?"":"open"}><summary>${t("rec_how")}</summary><ol class="steps"><li>${t("rec_s1")}</li><li>${t("rec_s2")}</li><li>${t("rec_s3")}</li><li>${t("rec_s4")}</li></ol></details>
   <div class="recbox"><div class="pnote">${recIdx+1} / ${n}${has?" · ✓":""}</div><div class="rectext">${esc(cur)}</div>
-  <div class="row" style="justify-content:center"><button class="big ${MR?"live":""}" data-a="${MR?"recstop":"recgo"}">${MR?"■ "+t("rec_stop"):"● "+t("rec_go")}</button>${has&&!MR?`<button class="pill" data-a="recplay">▶ ${t("rec_play")}</button><button class="pill" data-a="recdel">${t("rec_del")}</button>`:""}</div>
+  ${MR?`<div class="reclive"><span class="dot"></span><b>${t("rec_live")}</b><span id="rectime">0 s</span><div class="lvl"><i id="recbar"></i></div></div>`:""}<div class="row" style="justify-content:center"><button class="big ${MR?"live":""} ${inFrame?"off":""}" data-a="${MR?"recstop":"recgo"}">${MR?"■ "+t("rec_stop"):"● "+t("rec_go")}</button>${has&&!MR?`<button class="pill" data-a="recplay">▶ ${t("rec_play")}</button><button class="pill" data-a="recdel">${t("rec_del")}</button>`:""}</div>
   <div class="row" style="justify-content:center"><button class="pill" data-a="recprev">◀ ${t("rec_prev")}</button><button class="pill" data-a="recnext">${t("rec_next")} ▶</button><button class="pill" data-a="recpend">${t("rec_pend")}</button></div>
   <div class="pnote" id="recmsg">${msg?esc(msg):""}</div></div>
   <div class="pnote">${t("rec_local")}</div><div class="row">${inFrame?"":`<button class="pill" data-a="recexp">⬇︎ ${t("rec_export")}</button>`}<button class="pill" data-a="recimp">⬆︎ ${t("rec_import")}</button><input type="file" id="recfile" accept=".json,application/json" hidden></div><div class="pnote">${t("rec_share")}${inFrame?" "+t("p_iframe"):""}</div>
   <div class="reclist">${list.map((x,i)=>`<button class="recrow ${i===recIdx?"on":""}" data-a="recjump" data-v="${i}">${RECMAP.has(recLang+fnv(x))?"✓":"·"} ${esc(x)}</button>`).join("")}</div></div>`;
-  app.innerHTML=h;
+  app.innerHTML=h;if(MR)recMeter();
   const rf=document.getElementById("recfile");if(rf)rf.addEventListener("change",()=>{if(rf.files&&rf.files[0])recImport(rf.files[0])});
 }
 
@@ -596,7 +611,7 @@ app.addEventListener("click",e=>{
   else if(a==="char"){keepName();S.ch.type=v;save();renderStart();say([[t(v),S.lang]])}
   else if(a==="go"){keepName();save();renderHome(true)}
   else if(a==="start"){stopSay();renderStart()}
-  else if(a==="home"){stopSay();save();renderHome(false)}
+  else if(a==="home"){if(MR)recStop();stopSay();save();renderHome(false)}
   else if(a==="world")renderWorld(v);
   else if(a==="map"){stopSay();renderMap(v)}
   else if(a==="lvl"){const id=b.dataset.id,l=+v;if(isOpen(id,l))startLevel(id,l);else{SND.no();b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}}
@@ -630,8 +645,8 @@ app.addEventListener("click",e=>{
   else if(a==="recprev"){recIdx--;renderRec()}
   else if(a==="recnext"){recIdx++;renderRec()}
   else if(a==="recpend"){const L=recList(recLang),i=L.findIndex((x,k)=>k>recIdx&&!RECMAP.has(recLang+fnv(x))),i2=i<0?L.findIndex(x=>!RECMAP.has(recLang+fnv(x))):i;if(i2>=0)recIdx=i2;renderRec()}
-  else if(a==="recgo"){if(recBusy)return;recBusy=true;recStart().then(()=>{recBusy=false;renderRec()}).catch(()=>{recBusy=false;MR=null;renderRec(t("rec_mic"))})}
-  else if(a==="recstop"){if(recBusy)return;recBusy=true;const L=recList(recLang),k=recLang+fnv(L[recIdx]);recStop().then(ab=>{recBusy=false;if(ab){recPut(k,ab);renderRec(t("rec_ok"));playAB(ab)}else renderRec(t("rec_fail"))})}
+  else if(a==="recgo"){if(inFrame){renderRec(t("rec_frame")+" jce119.github.io/club-peluches");return}if(recBusy)return;recBusy=true;const m=document.getElementById("recmsg");if(m)m.textContent=t("rec_wait");recStart().then(()=>{recBusy=false;renderRec()}).catch(()=>{recBusy=false;MR=null;renderRec(t("rec_mic"))})}
+  else if(a==="recstop"){if(recBusy)return;recBusy=true;const L=recList(recLang),k=recLang+fnv(L[recIdx]);recStop().then(ab=>{recBusy=false;if(ab==="quiet")renderRec(t("rec_quiet"));else if(ab){recPut(k,ab);renderRec(t("rec_ok"));playAB(ab)}else renderRec(t("rec_fail"))})}
   else if(a==="recplay"){const L=recList(recLang),k=recLang+fnv(L[recIdx]);if(RECMAP.has(k))playAB(RECMAP.get(k))}
   else if(a==="recdel"){const L=recList(recLang);recDel(recLang+fnv(L[recIdx]));renderRec()}
   else if(a==="dest"){claimDest(b.dataset.id,+v)}

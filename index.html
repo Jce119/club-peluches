@@ -240,6 +240,11 @@ textarea{font:13px/1.3 ui-monospace,monospace;width:100%;border-radius:12px;bord
 .noc{color:#D6336C}
 details.code summary{cursor:pointer;font-family:var(--disp);font-size:18px;padding:6px 0}
 .pill.sm{min-height:40px;min-width:44px;padding:4px 12px;font-size:17px}
+.recframe{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;background:#FFF1B8;border-radius:20px;padding:14px}.recframe a{text-decoration:none}
+ol.steps{margin:6px 0 4px;padding-left:26px;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.reclive{display:flex;align-items:center;gap:10px;justify-content:center;font-family:var(--disp);font-size:20px}.reclive .dot{width:16px;height:16px;border-radius:50%;background:#E5484D;animation:pulse 1s infinite}
+.reclive .lvl{width:140px;height:14px;border-radius:8px;background:#EEE;overflow:hidden}.reclive .lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#30A46C,#FFC53D,#E5484D);transition:width .08s}
+.big.off{opacity:.45}
 </style>
 </head>
 <body>
@@ -319,7 +324,7 @@ rec_count:{es:"Grabadas {n} de {m}",ca:"Gravades {n} de {m}",en:"Recorded {n} of
 rec_prev:{es:"Anterior",ca:"Anterior",en:"Previous"},rec_next:{es:"Siguiente",ca:"Següent",en:"Next"},rec_pend:{es:"Siguiente sin grabar",ca:"Següent sense gravar",en:"Next not recorded"},
 rec_ok:{es:"Guardada. Escúchala y, si te gusta, pasa a la siguiente.",ca:"Desada. Escolta-la i, si t'agrada, passa a la següent.",en:"Saved. Listen and, if you like it, go to the next one."},
 rec_fail:{es:"No se ha podido guardar. Prueba otra vez.",ca:"No s'ha pogut desar. Torna-ho a provar.",en:"Could not save it. Try again."},
-rec_mic:{es:"No se puede usar el micrófono. Abre el juego desde jce119.github.io/club-peluches y permite el micrófono cuando lo pida.",ca:"No es pot fer servir el micròfon. Obre el joc des de jce119.github.io/club-peluches i permet el micròfon quan ho demani.",en:"The microphone can't be used. Open the game from jce119.github.io/club-peluches and allow the microphone when asked."},
+rec_mic:{es:"No se puede usar el micrófono. Revisa: 1) abre el juego en Safari o Chrome desde jce119.github.io/club-peluches; 2) cuando aparezca el aviso, toca Permitir; 3) si dijiste que no, en el iPad ve a Ajustes, Safari, Micrófono y elige Permitir (en Chrome: toca el candado junto a la dirección, Micrófono, Permitir) y vuelve a abrir el juego.",ca:"No es pot fer servir el micròfon. Revisa: 1) obre el joc a Safari o Chrome des de jce119.github.io/club-peluches; 2) quan surti l'avís, toca Permetre; 3) si vas dir que no, a l'iPad ves a Configuració, Safari, Micròfon i tria Permetre (a Chrome: toca el cadenat al costat de l'adreça, Micròfon, Permetre) i torna a obrir el joc.",en:"The microphone can't be used. Check: 1) open the game in Safari or Chrome at jce119.github.io/club-peluches; 2) when asked, tap Allow; 3) if you said no, on the iPad go to Settings, Safari, Microphone and choose Allow (in Chrome: tap the padlock next to the address, Microphone, Allow) and reopen the game."},
 rec_local:{es:"Las grabaciones se guardan solo en este aparato: grabadlas en la tablet donde juega ella.",ca:"Les gravacions es desen només en aquest aparell: graveu-les a la tauleta on juga ella.",en:"Recordings are saved on this device only: record them on the tablet she plays on."},
 corner:{es:"Mi rincón",ca:"El meu racó",en:"My corner"},coloring:{es:"Colorear",ca:"Pintar",en:"Colouring"},
 corner_info:{es:"Cada 4 niveles llegas a un destino 🎁: te da un sobre de pegatinas y abre paisajes y dibujos nuevos.",ca:"Cada 4 nivells arribes a una destinació 🎁: et dona un sobre d'adhesius i obre paisatges i dibuixos nous.",en:"Every 4 levels you reach a destination 🎁: it gives you a sticker pack and opens new scenes and drawings."},
@@ -358,6 +363,16 @@ p_iframe:{es:"Para guardar archivos, abre el juego desde jce119.github.io/club-p
 p_code:{es:"Copia en texto (alternativa)",ca:"Còpia en text (alternativa)",en:"Text copy (alternative)"},p_loaded:{es:"Copia cargada.",ca:"Còpia carregada.",en:"Copy loaded."},
 p_resetg:{es:"Reiniciar un juego: toca ↻ en su fila. Solo se vuelven a empezar sus niveles; monedas, ropa, pegatinas, trofeos y premios se mantienen.",ca:"Reiniciar un joc: toca ↻ a la seva fila. Només es tornen a començar els seus nivells; monedes, roba, adhesius, trofeus i premis es mantenen.",en:"Restart a game: tap ↻ on its row. Only its levels start again; coins, clothes, stickers, trophies and prizes are kept."},
 gdone:{es:"Juego reiniciado. Tus premios siguen contigo.",ca:"Joc reiniciat. Els teus premis continuen amb tu.",en:"Game restarted. Your prizes are still yours."},
+rec_how:{es:"Cómo grabar",ca:"Com gravar",en:"How to record"},
+rec_s1:{es:"Busca un sitio tranquilo y pon la tablet cerca, a un palmo de la boca.",ca:"Busca un lloc tranquil i posa la tauleta a prop, a un pam de la boca.",en:"Find a quiet place and hold the tablet close, about a hand away from your mouth."},
+rec_s2:{es:"Toca ● Grabar. La primera vez, el aparato pide permiso para el micrófono: toca Permitir.",ca:"Toca ● Gravar. La primera vegada, l'aparell demana permís per al micròfon: toca Permetre.",en:"Tap ● Record. The first time, the device asks for microphone permission: tap Allow."},
+rec_s3:{es:"Cuando veas el punto rojo y la barra moverse, lee la frase con voz tranquila y alegre.",ca:"Quan vegis el punt vermell i la barra moure's, llegeix la frase amb veu tranquil·la i alegre.",en:"When you see the red dot and the bar moving, read the phrase in a calm, happy voice."},
+rec_s4:{es:"Toca ■ Parar. La grabación suena sola: si te gusta, toca Siguiente; si no, vuelve a grabar.",ca:"Toca ■ Aturar. La gravació sona sola: si t'agrada, toca Següent; si no, torna a gravar.",en:"Tap ■ Stop. The recording plays back: if you like it, tap Next; if not, record it again."},
+rec_frame:{es:"Aquí, dentro de Claude, el navegador no deja usar el micrófono. Para grabar, abre el juego en Safari o Chrome:",ca:"Aquí, dins de Claude, el navegador no deixa fer servir el micròfon. Per gravar, obre el joc a Safari o Chrome:",en:"Here, inside Claude, the browser does not allow the microphone. To record, open the game in Safari or Chrome:"},
+rec_open:{es:"Abrir el juego para grabar",ca:"Obrir el joc per gravar",en:"Open the game to record"},
+rec_wait:{es:"Pidiendo permiso para el micrófono… Si aparece un aviso, toca Permitir.",ca:"Demanant permís per al micròfon… Si surt un avís, toca Permetre.",en:"Asking for microphone permission… If a message appears, tap Allow."},
+rec_live:{es:"Grabando",ca:"Gravant",en:"Recording"},
+rec_quiet:{es:"No se ha oído nada. Acerca la tablet, habla un poco más alto y vuelve a grabar.",ca:"No s'ha sentit res. Acosta la tauleta, parla una mica més fort i torna a gravar.",en:"Nothing was heard. Hold the tablet closer, speak a little louder and record again."},
 more_v:{es:"¡Y además, monedas!",ca:"I a més, monedes!",en:"And coins too!"}
 };
 for(const n of [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,100])T["q_ten"+n]={es:`¿Cuántos faltan para llegar a ${n}?`,ca:`Quants en falten per arribar a ${n}?`,en:`How many more to make ${n}?`};
@@ -931,9 +946,23 @@ function toWav(buf){
   for(let i=0;i<n;i++){let v=m[a+i*step]*gain;v=Math.max(-1,Math.min(1,v));out.setInt16(44+i*2,Math.round(v*32767),true)}
   return out.buffer;
 }
-let MR=null,mrStream=null,mrChunks=[];
-async function recStart(){ensureAC();stopSay();mrStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});mrChunks=[];MR=new MediaRecorder(mrStream);MR.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};MR.start()}
-function recStop(){return new Promise(res=>{if(!MR)return res(null);const mr=MR;mr.onstop=async()=>{try{mrStream.getTracks().forEach(t=>t.stop())}catch(e){}const blob=new Blob(mrChunks,{type:mr.mimeType||"audio/mp4"});MR=null;try{const b=await decodeAB(await blob.arrayBuffer());res(b?toWav(b):null)}catch(e){res(null)}};try{mr.stop()}catch(e){res(null)}})}
+let MR=null,mrStream=null,mrChunks=[],mrT0=0,mrRaf=0,mrAn=null,mrSrc=null,mrAuto=0;
+/* El iPad necesita "play-and-record" para grabar; al terminar se vuelve a "playback" (voz con el interruptor de silencio). */
+const setSession=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
+async function recStart(){
+  ensureAC();stopSay();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined")throw new Error("nomic");
+  setSession("play-and-record");
+  try{mrStream=await Promise.race([navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),sleep(15000).then(()=>{throw new Error("timeout")})])}
+  catch(e){setSession("playback");throw e}
+  mrChunks=[];MR=new MediaRecorder(mrStream);MR.ondataavailable=e=>{if(e.data&&e.data.size)mrChunks.push(e.data)};MR.start();mrT0=Date.now();
+  try{ensureAC();mrSrc=AC.createMediaStreamSource(mrStream);mrAn=AC.createAnalyser();mrAn.fftSize=512;mrSrc.connect(mrAn)}catch(e){mrAn=null}
+  clearTimeout(mrAuto);mrAuto=setTimeout(()=>{const b=document.querySelector('[data-a="recstop"]');if(b&&MR)b.click()},15000);
+}
+function recMeter(){cancelAnimationFrame(mrRaf);const bar=document.getElementById("recbar"),tm=document.getElementById("rectime");if(!MR||!bar)return;let pk=0;
+  if(mrAn){const d=new Uint8Array(mrAn.fftSize);mrAn.getByteTimeDomainData(d);for(const v of d){const a=Math.abs(v-128);if(a>pk)pk=a}}
+  bar.style.width=Math.min(100,pk/30*100)+"%";if(tm)tm.textContent=((Date.now()-mrT0)/1000).toFixed(0)+" s";mrRaf=requestAnimationFrame(recMeter)}
+function recStop(){return new Promise(res=>{clearTimeout(mrAuto);cancelAnimationFrame(mrRaf);try{if(mrSrc)mrSrc.disconnect()}catch(e){}mrSrc=null;mrAn=null;if(!MR){setSession("playback");return res(null)}const mr=MR;
+  mr.onstop=async()=>{try{mrStream.getTracks().forEach(t=>t.stop())}catch(e){}setSession("playback");const blob=new Blob(mrChunks,{type:mr.mimeType||"audio/mp4"});MR=null;try{const b=await decodeAB(await blob.arrayBuffer());res(b?(audible(b)?toWav(b):"quiet"):null)}catch(e){res(null)}};try{mr.stop()}catch(e){MR=null;setSession("playback");res(null)}})}
 async function playAB(ab){stopSay();const b=await decodeAB(ab.slice(0));if(!b)return;try{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);curSrc=s;s.start()}catch(e){}}
 let recLang=null,recIdx=0,recBusy=false;
 function recList(l){const spoken=new Set(allSpeech().filter(x=>x[1]===l).map(x=>String(x[0]))),seen=new Set(),out=[];const add=x=>{x=String(x);if(spoken.has(x)&&!seen.has(x)){seen.add(x);out.push(x)}};
@@ -943,14 +972,15 @@ function renderRec(msg){
   const cur=list[recIdx],has=RECMAP.has(recLang+fnv(cur));
   let h=`<div class="row"><button class="ic" data-a="panelback" aria-label="${t("close")}">${IC.back}</button><h1>${t("rec_title")}</h1><span class="sp"></span>${["ca","es","en"].map(l=>`<button class="pill ${recLang===l?"on":""}" data-a="reclang" data-v="${l}">${l==="ca"?"Català":l==="es"?"Castellano":"English"}</button>`).join("")}</div>
   <div class="st panel"><div class="row"><b>${t("rec_count",{n:done,m:n})}</b><div class="bar"><i style="width:${n?100*done/n:0}%"></i></div></div>
-  <div class="pnote">${t("rec_hint")}</div>
+  ${inFrame?`<div class="recframe"><b>${t("rec_frame")}</b><a class="big" href="https://jce119.github.io/club-peluches/" target="_blank" rel="noopener">${t("rec_open")}</a></div>`:""}
+  <details class="code" ${done?"":"open"}><summary>${t("rec_how")}</summary><ol class="steps"><li>${t("rec_s1")}</li><li>${t("rec_s2")}</li><li>${t("rec_s3")}</li><li>${t("rec_s4")}</li></ol></details>
   <div class="recbox"><div class="pnote">${recIdx+1} / ${n}${has?" · ✓":""}</div><div class="rectext">${esc(cur)}</div>
-  <div class="row" style="justify-content:center"><button class="big ${MR?"live":""}" data-a="${MR?"recstop":"recgo"}">${MR?"■ "+t("rec_stop"):"● "+t("rec_go")}</button>${has&&!MR?`<button class="pill" data-a="recplay">▶ ${t("rec_play")}</button><button class="pill" data-a="recdel">${t("rec_del")}</button>`:""}</div>
+  ${MR?`<div class="reclive"><span class="dot"></span><b>${t("rec_live")}</b><span id="rectime">0 s</span><div class="lvl"><i id="recbar"></i></div></div>`:""}<div class="row" style="justify-content:center"><button class="big ${MR?"live":""} ${inFrame?"off":""}" data-a="${MR?"recstop":"recgo"}">${MR?"■ "+t("rec_stop"):"● "+t("rec_go")}</button>${has&&!MR?`<button class="pill" data-a="recplay">▶ ${t("rec_play")}</button><button class="pill" data-a="recdel">${t("rec_del")}</button>`:""}</div>
   <div class="row" style="justify-content:center"><button class="pill" data-a="recprev">◀ ${t("rec_prev")}</button><button class="pill" data-a="recnext">${t("rec_next")} ▶</button><button class="pill" data-a="recpend">${t("rec_pend")}</button></div>
   <div class="pnote" id="recmsg">${msg?esc(msg):""}</div></div>
   <div class="pnote">${t("rec_local")}</div><div class="row">${inFrame?"":`<button class="pill" data-a="recexp">⬇︎ ${t("rec_export")}</button>`}<button class="pill" data-a="recimp">⬆︎ ${t("rec_import")}</button><input type="file" id="recfile" accept=".json,application/json" hidden></div><div class="pnote">${t("rec_share")}${inFrame?" "+t("p_iframe"):""}</div>
   <div class="reclist">${list.map((x,i)=>`<button class="recrow ${i===recIdx?"on":""}" data-a="recjump" data-v="${i}">${RECMAP.has(recLang+fnv(x))?"✓":"·"} ${esc(x)}</button>`).join("")}</div></div>`;
-  app.innerHTML=h;
+  app.innerHTML=h;if(MR)recMeter();
   const rf=document.getElementById("recfile");if(rf)rf.addEventListener("change",()=>{if(rf.files&&rf.files[0])recImport(rf.files[0])});
 }
 
@@ -1446,7 +1476,7 @@ app.addEventListener("click",e=>{
   else if(a==="char"){keepName();S.ch.type=v;save();renderStart();say([[t(v),S.lang]])}
   else if(a==="go"){keepName();save();renderHome(true)}
   else if(a==="start"){stopSay();renderStart()}
-  else if(a==="home"){stopSay();save();renderHome(false)}
+  else if(a==="home"){if(MR)recStop();stopSay();save();renderHome(false)}
   else if(a==="world")renderWorld(v);
   else if(a==="map"){stopSay();renderMap(v)}
   else if(a==="lvl"){const id=b.dataset.id,l=+v;if(isOpen(id,l))startLevel(id,l);else{SND.no();b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad")}}
@@ -1480,8 +1510,8 @@ app.addEventListener("click",e=>{
   else if(a==="recprev"){recIdx--;renderRec()}
   else if(a==="recnext"){recIdx++;renderRec()}
   else if(a==="recpend"){const L=recList(recLang),i=L.findIndex((x,k)=>k>recIdx&&!RECMAP.has(recLang+fnv(x))),i2=i<0?L.findIndex(x=>!RECMAP.has(recLang+fnv(x))):i;if(i2>=0)recIdx=i2;renderRec()}
-  else if(a==="recgo"){if(recBusy)return;recBusy=true;recStart().then(()=>{recBusy=false;renderRec()}).catch(()=>{recBusy=false;MR=null;renderRec(t("rec_mic"))})}
-  else if(a==="recstop"){if(recBusy)return;recBusy=true;const L=recList(recLang),k=recLang+fnv(L[recIdx]);recStop().then(ab=>{recBusy=false;if(ab){recPut(k,ab);renderRec(t("rec_ok"));playAB(ab)}else renderRec(t("rec_fail"))})}
+  else if(a==="recgo"){if(inFrame){renderRec(t("rec_frame")+" jce119.github.io/club-peluches");return}if(recBusy)return;recBusy=true;const m=document.getElementById("recmsg");if(m)m.textContent=t("rec_wait");recStart().then(()=>{recBusy=false;renderRec()}).catch(()=>{recBusy=false;MR=null;renderRec(t("rec_mic"))})}
+  else if(a==="recstop"){if(recBusy)return;recBusy=true;const L=recList(recLang),k=recLang+fnv(L[recIdx]);recStop().then(ab=>{recBusy=false;if(ab==="quiet")renderRec(t("rec_quiet"));else if(ab){recPut(k,ab);renderRec(t("rec_ok"));playAB(ab)}else renderRec(t("rec_fail"))})}
   else if(a==="recplay"){const L=recList(recLang),k=recLang+fnv(L[recIdx]);if(RECMAP.has(k))playAB(RECMAP.get(k))}
   else if(a==="recdel"){const L=recList(recLang);recDel(recLang+fnv(L[recIdx]));renderRec()}
   else if(a==="dest"){claimDest(b.dataset.id,+v)}
