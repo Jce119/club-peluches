@@ -94,6 +94,11 @@ input[type=text]{font:inherit;font-size:22px;padding:10px 16px;border-radius:16p
 .opt.gone{visibility:hidden}
 .trace{position:relative;width:min(100%,400px);aspect-ratio:1;border-radius:20px;background:#FBFAFF;border:3px solid rgba(43,35,80,.18);overflow:hidden}
 .trace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.sdk{display:grid;gap:6px;margin:0 auto;width:min(100%,360px)}.sdk.n3{grid-template-columns:repeat(3,1fr)}.sdk.n4{grid-template-columns:repeat(4,1fr)}
+.sdk span{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(30px,8vw,48px);background:#fff;border-radius:14px;box-shadow:inset 0 0 0 3px rgba(43,35,80,.12)}.sdk .q{background:var(--sun);font-family:var(--disp);font-weight:700;color:var(--ink)}
+.stage.hint .sdk .rc{background:#E8F3FF;box-shadow:inset 0 0 0 3px #3B82C4}
+.bal{width:min(100%,380px);height:auto;display:block;margin:0 auto}.bals{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.bals .bal{width:min(46%,260px)}
+.trp{position:relative;width:min(100%,calc((100vh - 300px)*1000/560));aspect-ratio:1000/560;margin:0 auto;border-radius:20px;background:#fff;border:3px solid rgba(43,35,80,.18);overflow:hidden}.trp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .note{font-size:16px;opacity:.75;text-align:center;min-height:1.3em}
 /* álbum y familia */
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px;padding:20px}
@@ -287,7 +292,7 @@ pick:{es:"Elige tu peluche",ca:"Tria el teu peluix",en:"Choose your plushie"},
 play:{es:"¡A jugar!",ca:"A jugar!",en:"Let's play!"},
 bear:{es:"Oso",ca:"Os",en:"Bear"},dog:{es:"Perro",ca:"Gos",en:"Dog"},cat:{es:"Gato",ca:"Gat",en:"Cat"},bunny:{es:"Conejo",ca:"Conill",en:"Bunny"},doll:{es:"Muñeca",ca:"Nina",en:"Doll"},me:{es:"Yo",ca:"Jo",en:"Me"},girlP:{es:"Yo en pijama",ca:"Jo en pijama",en:"Me in pyjamas"},dogP:{es:"Mi perro dormilón",ca:"El meu gos dormilega",en:"My sleepy dog"},duoP:{es:"Los dos en pijama",ca:"Tots dos en pijama",en:"Both in pyjamas"},girlL:{es:"Yo con patitas largas",ca:"Jo amb cametes llargues",en:"Me with long legs"},dogL:{es:"Mi perro patilargo",ca:"El meu gos camallarg",en:"My long-legged dog"},catP:{es:"Gatito dormilón",ca:"Gatet dormilega",en:"Sleepy kitten"},bunnyP:{es:"Conejita dormilona",ca:"Conilleta dormilega",en:"Sleepy bunny"},bearP:{es:"Osito dormilón",ca:"Osset dormilega",en:"Sleepy bear cub"},catL:{es:"Gatito patilargo",ca:"Gatet camallarg",en:"Long-legged kitten"},bunnyL:{es:"Conejita patilarga",ca:"Conilleta camallarga",en:"Long-legged bunny"},bearL:{es:"Osito patilargo",ca:"Osset camallarg",en:"Long-legged bear cub"},duoL:{es:"Los dos con patitas largas",ca:"Tots dos amb cametes llargues",en:"Both with long legs"},duo:{es:"Yo y mi perro",ca:"Jo i el meu gos",en:"Me and my dog"},
 skin:{es:"Piel",ca:"Pell",en:"Skin"},hair:{es:"Pelo",ca:"Cabell",en:"Hair"},style:{es:"Peinado",ca:"Pentinat",en:"Hairstyle"},dress:{es:"Vestido",ca:"Vestit",en:"Dress"},
-math:{es:"Números",ca:"Nombres",en:"Numbers"},read:{es:"Leer",ca:"Llegir",en:"Reading"},write:{es:"Escribir",ca:"Escriure",en:"Writing"},eng:{es:"Inglés",ca:"Anglès",en:"English"},
+math:{es:"Números",ca:"Nombres",en:"Numbers"},read:{es:"Leer",ca:"Llegir",en:"Reading"},write:{es:"Escribir",ca:"Escriure",en:"Writing"},eng:{es:"Inglés",ca:"Anglès",en:"English"},logic:{es:"Lógica",ca:"Lògica",en:"Logic"},sudo:{es:"Sudoku",ca:"Sudoku",en:"Sudoku"},odd:{es:"¿Cuál sobra?",ca:"Quin sobra?",en:"Odd one out"},bal:{es:"Balanzas",ca:"Balances",en:"Scales"},
 album:{es:"Pegatinas",ca:"Adhesius",en:"Stickers"},ward:{es:"Armario",ca:"Armari",en:"Wardrobe"},
 s_head:{es:"Cabeza",ca:"Cap",en:"Head"},s_eyes:{es:"Gafas",ca:"Ulleres",en:"Glasses"},s_neck:{es:"Cuello",ca:"Coll",en:"Neck"},s_body:{es:"Ropa",ca:"Roba",en:"Tops"},s_back:{es:"Espalda",ca:"Esquena",en:"Back"},s_hand:{es:"Mano",ca:"Mà",en:"Hand"},s_bottom:{es:"Faldas",ca:"Faldilles",en:"Skirts"},s_feet:{es:"Zapatos",ca:"Sabates",en:"Shoes"},s_pet:{es:"Mi perro",ca:"El meu gos",en:"My dog"},
 color:{es:"Color",ca:"Color",en:"Colour"},pattern:{es:"Estampado",ca:"Estampat",en:"Pattern"},outfits:{es:"Mis conjuntos",ca:"Els meus conjunts",en:"My outfits"},savehere:{es:"Guardar",ca:"Desar",en:"Save"},wearit:{es:"Ponerme",ca:"Posar-me",en:"Wear"},takeall:{es:"Quitar todo",ca:"Treure-ho tot",en:"Take all off"},wardempty:{es:"Tu armario está vacío: compra algo en la tienda.",ca:"El teu armari és buit: compra alguna cosa a la botiga.",en:"Your wardrobe is empty: buy something in the shop."},inward:{es:"¡{n} ya está en tu armario!",ca:"{n} ja és al teu armari!",en:"{n} is now in your wardrobe!"},s_hair:{es:"Pelo",ca:"Cabells",en:"Hair"},s_face:{es:"Cara",ca:"Cara",en:"Face"},s_wrist:{es:"Pulseras",ca:"Polseres",en:"Bracelets"},s_bag:{es:"Bolsos",ca:"Bosses",en:"Bags"},closet:{es:"Tienda y armario",ca:"Botiga i armari",en:"Shop and wardrobe"},takeoff:{es:"Quitar",ca:"Treure",en:"Take off"},puton:{es:"Poner",ca:"Posar",en:"Put on"},
@@ -295,7 +300,7 @@ hello:{es:"¡Hola! ¡Qué ganas de jugar contigo!",ca:"Hola! Quines ganes de jug
 count:{es:"Contar",ca:"Comptar",en:"Count"},add:{es:"Sumar",ca:"Sumar",en:"Add"},sub:{es:"Restar",ca:"Restar",en:"Take away"},cmp:{es:"Más o menos",ca:"Més o menys",en:"More or fewer"},ten:{es:"¿Cuántos faltan?",ca:"Quants en falten?",en:"How many more?"},
 pat:{es:"Series",ca:"Sèries",en:"Patterns"},line:{es:"La rana",ca:"La granota",en:"Frog line"},money:{es:"Monedas",ca:"Monedes",en:"Money"},clock:{es:"El reloj",ca:"El rellotge",en:"The clock"},
 first:{es:"Letras",ca:"Lletres",en:"Letters"},readw:{es:"Leo palabras",ca:"Llegeixo paraules",en:"I read words"},syl:{es:"Sílabas",ca:"Síl·labes",en:"Word pieces"},
-trace:{es:"Repasar",ca:"Resseguir",en:"Trace"},spell:{es:"Escribo palabras",ca:"Escric paraules",en:"I write words"},
+trace:{es:"Repasar",ca:"Resseguir",en:"Trace"},lig:{es:"Letra ligada",ca:"Lletra lligada",en:"Joined letters"},ligp:{es:"Palabras en ligada",ca:"Paraules en lligada",en:"Joined words"},may:{es:"Mayúsculas",ca:"Majúscules",en:"Capital letters"},spell:{es:"Escribo palabras",ca:"Escric paraules",en:"I write words"},
 listen:{es:"Escucha",ca:"Escolta",en:"Listen"},
 q_count:{es:"¿Cuántos hay?",ca:"Quants n'hi ha?",en:"How many are there?"},
 q_series:{es:"¿Qué número falta?",ca:"Quin nombre falta?",en:"Which number is missing?"},
@@ -316,6 +321,18 @@ q_read:{es:"Lee la palabra y toca el dibujo.",ca:"Llegeix la paraula i toca el d
 q_pick:{es:"¿Qué palabra es?",ca:"Quina paraula és?",en:"Which word is it?"},
 q_syl:{es:"Ordena los trozos para formar la palabra.",ca:"Ordena els trossos per formar la paraula.",en:"Put the letters in order to make the word."},
 q_spell:{es:"Escribe la palabra.",ca:"Escriu la paraula.",en:"Spell the word."},
+q_sudo:{es:"¿Qué dibujo va en el interrogante? No se puede repetir en su fila ni en su columna.",ca:"Quin dibuix va a l'interrogant? No es pot repetir a la seva fila ni a la seva columna.",en:"Which picture goes in the question mark? It can't repeat in its row or its column."},
+q_odd:{es:"¿Cuál sobra? Busca el que no es del mismo grupo.",ca:"Quin sobra? Busca el que no és del mateix grup.",en:"Which one doesn't belong? Find the one from a different group."},
+q_heavy:{es:"Mira la balanza. ¿Qué pesa más?",ca:"Mira la balança. Què pesa més?",en:"Look at the scale. Which is heavier?"},q_light:{es:"Mira la balanza. ¿Qué pesa menos?",ca:"Mira la balança. Què pesa menys?",en:"Look at the scale. Which is lighter?"},
+q_heavy3:{es:"Mira las dos balanzas. ¿Cuál pesa más de todos?",ca:"Mira les dues balances. Quin pesa més de tots?",en:"Look at both scales. Which is the heaviest of all?"},q_light3:{es:"Mira las dos balanzas. ¿Cuál pesa menos de todos?",ca:"Mira les dues balances. Quin pesa menys de tots?",en:"Look at both scales. Which is the lightest of all?"},
+q_lig:{es:"Escribe la letra ligada. Empieza en el punto verde y sigue las flechas.",ca:"Escriu la lletra lligada. Comença al punt verd i segueix les fletxes.",en:"Write the joined letter. Start at the green dot and follow the arrows."},
+q_ligf:{es:"Ahora sin flechas. Empieza en el punto verde.",ca:"Ara sense fletxes. Comença al punt verd.",en:"Now without arrows. Start at the green dot."},
+q_ligs:{es:"Escribe la sílaba en letra ligada, sin levantar el lápiz.",ca:"Escriu la síl·laba en lletra lligada, sense aixecar el llapis.",en:"Write the syllable in joined letters without lifting your pencil."},
+q_ligw:{es:"Escribe la palabra en letra ligada.",ca:"Escriu la paraula en lletra lligada.",en:"Write the word in joined letters."},
+q_may:{es:"Escribe la mayúscula. Empieza en el punto verde y sigue las flechas.",ca:"Escriu la majúscula. Comença al punt verd i segueix les fletxes.",en:"Write the capital letter. Start at the green dot and follow the arrows."},
+q_mayf:{es:"Escribe la mayúscula sin flechas. Empieza en el punto verde.",ca:"Escriu la majúscula sense fletxes. Comença al punt verd.",en:"Write the capital letter without arrows. Start at the green dot."},
+q_mayw:{es:"Escribe la palabra en mayúsculas.",ca:"Escriu la paraula en majúscules.",en:"Write the word in capital letters."},
+tr_start:{es:"Empieza en el punto verde.",ca:"Comença al punt verd.",en:"Start at the green dot."},tr_path:{es:"Sigue el camino, sin salirte.",ca:"Segueix el camí, sense sortir-te'n.",en:"Follow the path and stay inside."},tr_demo:{es:"Ver cómo se hace",ca:"Veure com es fa",en:"Show me how"},
 q_trace:{es:"Repasa la letra con el dedo.",ca:"Ressegueix la lletra amb el dit.",en:"Trace the letter with your finger."},
 q_traceN:{es:"Repasa el número con el dedo.",ca:"Ressegueix el nombre amb el dit.",en:"Trace the number with your finger."},
 q_traceW:{es:"Repasa la palabra con el dedo.",ca:"Ressegueix la paraula amb el dit.",en:"Trace the word with your finger."},
@@ -416,7 +433,7 @@ dib_v:{es:"¡Tienes un dibujo nuevo para pintar!",ca:"Tens un dibuix nou per pin
 more_v:{es:"¡Y además, monedas!",ca:"I a més, monedes!",en:"And coins too!"}
 };
 for(const n of [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,100])T["q_ten"+n]={es:`¿Cuántos faltan para llegar a ${n}?`,ca:`Quants en falten per arribar a ${n}?`,en:`How many more to make ${n}?`};
-const VOZ=["dib_v","paint_v","coll_done_v","sobre_v","tro_v","daily_v","dest_v","hello","girlP","dogP","duoP","girlL","dogL","duoL","catP","bunnyP","bearP","catL","bunnyL","bearL","bear","dog","cat","bunny","doll","me","duo","math","read","write","eng","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest","shop_v","need_v","bought_v"];
+const VOZ=["tr_start","tr_path","dib_v","paint_v","coll_done_v","sobre_v","tro_v","daily_v","dest_v","hello","girlP","dogP","duoP","girlL","dogL","duoL","catP","bunnyP","bearP","catL","bunnyL","bearL","bear","dog","cat","bunny","doll","me","duo","math","read","write","eng","logic","album","ward","oops","hintc","inside","lvl_pass","gift","lvl_fail","rest","shop_v","need_v","bought_v"];
 const PRAISE={es:["¡Genial!","¡Toma ya!","¡Eres crack!","¡Súper!","¡Así se hace!","¡Brutal!","¡Qué máquina!","¡Bravo!","¡Lo has clavado!","¡Chócala!","¡Fantástico!","¡Qué bien lo haces!","¡Eres una estrella!","¡Perfecto!","¡Sigue así!","¡Increíble!"],ca:["Genial!","Molt bé!","Ets crac!","Súper!","Així es fa!","Brutal!","Quina màquina!","Bravo!","L'has clavat!","Xoca-la!","Fantàstic!","Que bé que ho fas!","Ets una estrella!","Perfecte!","Continua així!","Increïble!"],en:["Awesome!","Yes!","You rock!","Super!","Way to go!","Amazing!","Brilliant!","Bravo!","Nailed it!","High five!","Fantastic!","You are so good at this!","You are a star!","Perfect!","Keep it up!","Incredible!"]};
 const W=[["🌞","sol","sol","sun"],["🌙","lu-na","llu-na","moon"],["🏠","ca-sa","ca-sa","house"],["🐱","ga-to","gat","cat"],["🐶","pe-rro","gos","dog"],["🐻","o-so","os","bear"],["🐟","pez","peix","fish"],["🦆","pa-to","à-nec","duck"],["🍎","man-za-na","po-ma","apple"],["🍌","plá-ta-no","plà-tan","banana"],["🥛","le-che","llet","milk"],["🍞","pan","pa","bread"],["🌳","ár-bol","ar-bre","tree"],["🌸","flor","flor","flower"],["⭐","es-tre-lla","es-tre-lla","star"],["🚗","co-che","cot-xe","car"],["🚂","tren","tren","train"],["⚽","pe-lo-ta","pi-lo-ta","ball"],["📕","li-bro","lli-bre","book"],["🪑","si-lla","ca-di-ra","chair"],["🛏️","ca-ma","llit","bed"],["👟","za-pa-to","sa-ba-ta","shoe"],["🐮","va-ca","va-ca","cow"],["🐴","ca-ba-llo","ca-vall","horse"],["🐭","ra-tón","ra-to-lí","mouse"],["🐸","ra-na","gra-no-ta","frog"],["🦋","ma-ri-po-sa","pa-pa-llo-na","butterfly"],["🐝","a-be-ja","a-be-lla","bee"],["☂️","pa-ra-guas","pa-rai-gua","umbrella"],["🎈","glo-bo","glo-bus","balloon"],["🍓","fre-sa","ma-dui-xa","strawberry"],["🧀","que-so","for-mat-ge","cheese"],["🥚","hue-vo","ou","egg"],["✋","ma-no","mà","hand"],["👁️","o-jo","ull","eye"],["🦷","dien-te","dent","tooth"],["🔑","lla-ve","clau","key"],["🚪","puer-ta","por-ta","door"],["🕐","re-loj","re-llot-ge","clock"],["🎁","re-ga-lo","re-gal","present"],["🐘","e-le-fan-te","e-le-fant","elephant"],["🦁","le-ón","lle-ó","lion"],["🐵","mo-no","mi-co","monkey"],["🍐","pe-ra","pe-ra","pear"],["🍇","u-va","ra-ïm","grapes"],["🚲","bi-ci","bi-ci","bike"],["⛵","bar-co","vai-xell","boat"],["✈️","a-vión","a-vi-ó","plane"],["🌧️","llu-via","plu-ja","rain"]].map(a=>({e:a[0],es:a[1],ca:a[2],en:a[3]}));
 const COL=[["red","#E5484D"],["blue","#3B82F6"],["green","#30A46C"],["yellow","#FFD23F"],["orange","#F76B15"],["pink","#FF7EB6"],["purple","#8E4EC6"],["black","#1F1F1F"],["white","#FFFFFF"],["brown","#8B5E3C"]];
@@ -444,12 +461,12 @@ const COLL=[
  {n:{es:"Comida rica",ca:"Menjar bo",en:"Yummy food"},s:["🍕","🍔","🌭","🥨","🧇","🍿","🥐","🥯","🌮","🍝"],x:"xfood"}
 ];
 const STICK=COLL.flatMap(c=>c.s);
-const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["trace","spell"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","e_num","e_col","e_anim","e_house","e_food","e_clo","e_body"]}};
-const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",listen:"♪",e_num:"one 1",e_col:"red",e_anim:"🐱 cat",e_house:"🏠",e_food:"🍎",e_clo:"👕",e_body:"✋"};
-const TIERS={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:3,first:4,readw:5,syl:4,trace:4,spell:5,listen:4,e_num:6,e_col:4,e_anim:5,e_house:5,e_food:5,e_clo:5,e_body:5};
+const WORLDS={math:{c:"var(--violet)",gl:"1 2 3",g:["count","add","sub","cmp","ten","pat","line","money","clock"]},read:{c:"var(--pink)",gl:"A b c",g:["first","readw","syl"]},write:{c:"var(--teal)",gl:"a ✎",g:["lig","ligp","may","spell","trace"]},logic:{c:"#3B82C4",gl:"🧩",g:["sudo","odd","bal"]},eng:{c:"var(--amber)",gl:"Hi!",g:["listen","e_num","e_col","e_anim","e_house","e_food","e_clo","e_body"]}};
+const GL={count:"1 2 3",add:"2 + 1",sub:"5 − 2",cmp:"< >",ten:"7 + ?",pat:"● ■ ●",line:"0 — 10",money:"2 €",clock:"3:00",first:"S__",readw:"sol",syl:"ca·sa",trace:"a",spell:"_ _ _",lig:"ℓ a",ligp:"sol",may:"A B",sudo:"🍎 ?",odd:"🍎 🚗",bal:"⚖️",listen:"♪",e_num:"one 1",e_col:"red",e_anim:"🐱 cat",e_house:"🏠",e_food:"🍎",e_clo:"👕",e_body:"✋"};
+const TIERS={count:11,add:20,sub:16,cmp:7,ten:11,pat:5,line:5,money:5,clock:3,first:4,readw:5,syl:4,trace:4,spell:5,lig:6,ligp:4,may:6,sudo:4,odd:3,bal:4,listen:4,e_num:6,e_col:4,e_anim:5,e_house:5,e_food:5,e_clo:5,e_body:5};
 const PER=id=>TIERS[id]>=10?2:3;const MAXL={};for(const k in TIERS)MAXL[k]=TIERS[k]*PER(k);
 const tierOf=(id,l)=>Math.min(TIERS[id],Math.ceil(l/PER(id)));
-const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,listen:15,e_num:15,e_col:15,e_anim:15,e_house:15,e_food:15,e_clo:15,e_body:15};
+const LEN={count:20,add:20,sub:20,cmp:20,ten:20,pat:20,line:20,money:20,clock:20,first:15,readw:15,syl:12,spell:12,trace:10,lig:10,ligp:8,may:10,sudo:15,odd:15,bal:15,listen:15,e_num:15,e_col:15,e_anim:15,e_house:15,e_food:15,e_clo:15,e_body:15};
 const lenOf=id=>Math.max(5,Math.round(LEN[id]*S.per/20));
 const CHARS=["girlP","duoP","dogP","catP","bunnyP","bearP","girlL","duoL","dogL","catL","bunnyL","bearL"];
 
@@ -905,7 +922,7 @@ const parts=(w,l)=>l==="en"?[...w.en]:w[l].split("-");
 const base=ch=>ch.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));if(l==="en"){for(let n=1;n<=100;n++)add(n);COL.forEach(c=>add(c[0]));for(const k in EV)EV[k].forEach(a=>add(a[1]))}}return out}
+function allSpeech(){const out=[];for(const l of ["es","ca","en"]){const add=x=>out.push([String(x),l]);for(const k in T)if(k.startsWith("q_")||VOZ.includes(k))add(T[k][l]);PRAISE[l].forEach(add);W.forEach(w=>add(txt(w,l)));if(l!=="en")for(const c of "mpslntdbr")for(const v of "aeiou")add(c+v);if(l==="en"){for(let n=1;n<=100;n++)add(n);COL.forEach(c=>add(c[0]));for(const k in EV)EV[k].forEach(a=>add(a[1]))}}return out}
 const IC={back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg>',
 spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
@@ -934,7 +951,7 @@ const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
 if("speechSynthesis" in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
 const CODE={es:"es-ES",ca:"ca-ES",en:"en-GB"};
 function voiceFor(l){const c=voices.filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(l));if(!c.length)return null;const sc=v=>(/premium|enhanced|mejorad|millorad|siri|google|natural/i.test(v.name)?4:0)+(v.lang.replace("_","-")===CODE[l]?2:0);return c.sort((a,b)=>sc(b)-sc(a))[0]}
-const VFILE={"es": "a-es.8dcebe585c.json", "ca": "a-ca.c5e276456e.json", "en": "a-en.d3e6a65d8b.json"};
+const VFILE={"es": "a-es.4be785d666.json", "ca": "a-ca.57f095bc71.json", "en": "a-en.83396921d4.json"};
 const CLIPS={},BUF=new Map();let sayTok=0,curSrc=null;
 function loadClips(l){
   if(CLIPS[l])return CLIPS[l].p;const o={d:null,p:null};CLIPS[l]=o;
@@ -1859,13 +1876,15 @@ function nextItem(){
   if(it.vis)h+=`<div class="vis">${it.vis}</div>`;
   if(it.kind==="order"){
     h+=`<div class="slots">${it.pieces.map(p=>`<span class="slot">${it.ghost?esc(cs(p)):""}</span>`).join("")}</div><div class="opts">${shuffle([...it.pieces,...it.extra]).map(p=>`<button class="opt" data-a="piece" data-v="${esc(p)}">${esc(cs(p))}</button>`).join("")}</div>`;
+  }else if(it.kind==="path"){
+    h+=`<div class="trp ${it.lig?"lig":""}"><canvas id="tp0" width="1000" height="560"></canvas><canvas id="tp1" width="1000" height="560"></canvas></div><div class="note" id="note"></div>${it.mode<2?`<button class="pill" data-a="tdemo">👀 ${t("tr_demo")}</button>`:""}`;
   }else if(it.kind==="trace"){
     h+=`<div class="trace"><canvas id="cv0" width="400" height="400"></canvas><canvas id="cv1" width="400" height="400"></canvas></div><div class="note" id="note"></div><button class="pill" data-a="clr">${t("clear")}</button>`;
   }else{
     h+=`<div class="opts${it.opts.length===6?" six":""}">${it.opts.map((o,i)=>`<button class="opt ${o.c||""}" data-a="opt" data-i="${i}">${o.h}</button>`).join("")}</div>`;
   }
   app.innerHTML=h+"</div>";G.pos=0;
-  if(it.kind==="trace")setupTrace(it.glyph);
+  TP=null;if(it.kind==="trace")setupTrace(it.glyph);if(it.kind==="path")setupPath(it);
   say(full?it.say:(it.short||[]));
 }
 function good(el){
@@ -1934,6 +1953,142 @@ function checkTrace(){
   else if(n)n.textContent=r.cover>.35?t("more"):"";
 }
 
+/* Trazos de letra ligada (modelo escolar español de Playwrite España, OFL) y de mayúsculas de palo. Unidades: altura de la x = 100, línea base y=0, y hacia abajo. a = avance, b = trazos del cuerpo en orden, e = puntos, tildes, acentos y palito de la t (se hacen al final). */
+const LIGD={"a":{"a":116,"b":[[85,-87,76,-89,71,-91,62,-93,50,-94,45,-93,37,-90,29,-82,26,-79,23,-72,20,-64,20,-61,20,-58,20,-37,23,-25,28,-16,34,-10,43,-7,50,-7,57,-7,66,-11,70,-14,76,-21,85,-25,85,-87,85,-25,87,-12,88,-9,91,-7,96,-6,105,-7,108,-9,111,-12]],"e":[]},"b":{"a":124,"b":[[-9,-6,-1,-8,4,-10,12,-16,19,-23,23,-29,29,-31,31,-33,31,-49,33,-58,30,-60,30,-158,31,-170,34,-180,36,-183,40,-186,45,-187,49,-187,53,-186,57,-183,59,-181,61,-173,62,-159,60,-132,57,-113,53,-93,47,-74,42,-63,33,-58,31,-49,30,-32,33,-30,35,-22,39,-16,45,-10,50,-7,59,-6,69,-7,76,-9,83,-13,89,-20,95,-29,99,-40,101,-52,102,-73,100,-73,100,-75,99,-84,97,-88,91,-95,88,-97,85,-98,78,-96,74,-93,73,-87,74,-82,79,-77,84,-74,91,-73,102,-73,103,-74,109,-74,113,-76,124,-82]],"e":[]},"c":{"a":97,"b":[[81,-82,72,-90,62,-93,47,-93,37,-90,30,-84,25,-77,23,-73,20,-61,19,-45,20,-32,26,-20,33,-12,41,-8,52,-6,56,-6,65,-7,74,-12,78,-14,84,-21]],"e":[]},"d":{"a":117,"b":[[86,-87,75,-89,73,-91,63,-93,50,-94,40,-91,33,-87,29,-82,25,-77,22,-71,20,-64,19,-52,19,-43,20,-32,23,-25,27,-18,33,-12,40,-8,43,-7,50,-7,57,-7,65,-10,72,-15,76,-21,85,-25,86,-185,85,-27,86,-22,86,-17,88,-10,93,-7,97,-6,105,-7,108,-9,111,-12]],"e":[]},"e":{"a":83,"b":[[-9,-6,2,-7,12,-10,26,-17,30,-20,33,-21,45,-32,53,-41,56,-47,60,-56,62,-64,62,-73,61,-80,59,-86,53,-91,47,-93,38,-94,32,-93,28,-91,25,-87,19,-78,18,-73,17,-59,18,-47,21,-38,27,-27,27,-23,30,-20,33,-20,35,-18,36,-16,41,-12,47,-8,55,-7,62,-7,69,-9,76,-13,85,-21]],"e":[]},"f":{"a":75,"b":[[-10,-6,-1,-8,5,-11,13,-16,20,-24,30,-27,30,-28,31,-46,33,-55,31,-58,31,-166,33,-174,35,-180,39,-185,43,-187,49,-187,53,-186,55,-185,59,-181,61,-176,62,-168,62,-146,61,-141,61,-131,59,-123,58,-114,53,-93,51,-87,50,-81,42,-61,41,-60,33,-56,31,-46,31,-30,30,-28,31,-27,31,-5,30,6,31,52,29,67,27,73,22,81,16,86,10,87,1,87,-2,85,-7,79,-9,72,-9,60,-7,47,0,35,7,24,20,10,30,7,31,-5,41,-8,52,-16,62,-23,63,-24]],"e":[]},"g":{"a":116,"b":[[85,-87,74,-89,69,-92,60,-94,50,-94,45,-93,37,-90,32,-86,26,-79,22,-71,20,-58,19,-43,20,-32,24,-22,28,-16,31,-13,38,-8,47,-7,57,-7,63,-9,67,-12,72,-16,75,-21,85,-25,85,-87,85,51,83,65,81,72,76,79,71,84,65,87,53,87,48,86,44,83,41,80,39,77,37,67,39,53,45,41,52,32,63,22,73,14,78,13,85,11,85,2,97,0,107,-6,112,-8]],"e":[]},"h":{"a":126,"b":[[-11,-6,-3,-8,3,-12,8,-17,13,-25,20,-38,29,-43,30,-48,30,-66,32,-73,40,-77,47,-87,49,-90,51,-102,56,-118,61,-140,61,-148,62,-152,62,-168,61,-176,58,-182,53,-186,46,-187,41,-186,36,-182,33,-175,31,-165,30,-74,32,-73,32,-72,30,-66,30,-48,29,-45,29,-43,30,-42,30,-9,30,-42,29,-43,29,-45,30,-48,30,-66,32,-73,41,-78,46,-85,49,-90,49,-92,49,-91,50,-90,68,-94,75,-94,80,-93,84,-91,89,-87,93,-80,95,-69,95,-21,96,-14,98,-11,101,-7,104,-7,113,-7,119,-10]],"e":[]},"i":{"a":56,"b":[[25,-92,25,-21,26,-14,27,-11,30,-8,33,-7,43,-7,47,-9,50,-12]],"e":[]},"j":{"a":59,"b":[[29,-92,29,55,27,67,26,73,22,80,18,84,12,87,3,87,-3,85,-7,80,-10,75,-11,66,-8,51,-3,38,4,28,17,15,29,11,29,2,40,0,54,-9]],"e":[]},"k":{"a":105,"b":[[-11,-6,-3,-8,3,-12,8,-17,14,-26,20,-38,29,-43,30,-48,30,-64,32,-70,33,-72,41,-75,47,-85,49,-87,48,-88,49,-97,51,-101,56,-117,61,-140,61,-148,62,-152,62,-168,61,-176,58,-183,53,-186,46,-187,40,-186,36,-182,33,-175,31,-165,30,-73,32,-71,30,-64,30,-48,29,-45,29,-43,30,-42,30,-9,30,-42,29,-43,29,-45,30,-48,30,-64,32,-70,33,-72,41,-75,49,-87,56,-88,62,-92,70,-93,74,-93,78,-93,83,-88,84,-86,85,-77,84,-73,81,-67,77,-62,67,-56,58,-52,49,-50,46,-47,42,-48,46,-47,47,-41,58,-27,68,-16,76,-9,84,-7,94,-7,99,-10,105,-15]],"e":[]},"l":{"a":73,"b":[[-9,-6,-1,-8,4,-10,12,-16,20,-25,29,-28,30,-29,30,-47,33,-57,33,-58,30,-60,31,-166,32,-174,34,-180,37,-184,40,-186,45,-187,52,-187,55,-185,59,-181,60,-176,61,-173,62,-161,60,-132,55,-103,47,-74,42,-63,33,-58,32,-56,30,-47,30,-32,29,-28,30,-27,31,-14,32,-11,36,-7,39,-7,48,-7,53,-9,55,-12]],"e":[]},"m":{"a":184,"b":[[-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,10,-93,19,-93,22,-91,26,-87,28,-81,29,-74,30,-73,30,-8,30,-73,38,-77,41,-82,47,-87,53,-92,63,-94,71,-94,75,-93,81,-91,87,-84,90,-79,90,-76,92,-74,92,-8,92,-74,99,-78,108,-87,114,-91,125,-94,133,-94,138,-93,144,-90,148,-86,152,-79,153,-73,153,-21,154,-14,156,-11,159,-7,162,-7,167,-7,174,-8,179,-12]],"e":[]},"n":{"a":125,"b":[[-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,7,-93,16,-93,22,-92,26,-87,28,-81,29,-74,30,-73,30,-8,30,-73,38,-77,40,-80,46,-86,52,-90,55,-92,65,-94,73,-94,81,-92,86,-89,89,-85,92,-79,93,-73,94,-21,95,-14,96,-12,99,-8,101,-7,107,-7,115,-8,117,-10,120,-13]],"e":[]},"ñ":{"a":125,"b":[[-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,7,-93,16,-93,22,-92,26,-87,28,-81,29,-74,30,-73,30,-8,30,-73,38,-77,40,-80,46,-86,52,-90,55,-92,65,-94,73,-94,81,-92,86,-89,89,-85,92,-79,93,-73,94,-21,95,-14,96,-12,99,-8,101,-7,107,-7,115,-8,117,-10,120,-13]],"e":[[90,-145,88,-137,86,-134,83,-132,79,-131,73,-131,69,-133,55,-143,50,-145,45,-145,41,-144,38,-141,36,-137,34,-131,35,-130]]},"o":{"a":110,"b":[[36,-80,35,-80,27,-78,24,-73,21,-67,20,-61,19,-53,19,-46,20,-35,25,-23,28,-19,35,-12,44,-7,53,-6,57,-6,66,-7,71,-10,76,-13,81,-18,85,-25,88,-33,90,-44,90,-56,88,-65,88,-69,87,-71,86,-71,83,-68,64,-65,56,-65,47,-67,42,-69,38,-73,37,-79,36,-80,36,-81,39,-87,42,-91,50,-93,58,-94,66,-93,71,-90,76,-87,81,-81,83,-78,84,-74,86,-72,90,-75,95,-77,107,-86]],"e":[]},"p":{"a":118,"b":[[26,-93,26,-75,27,-75,26,-71,26,85,26,-71,27,-75,35,-79,42,-87,47,-89,54,-93,61,-94,69,-94,75,-93,80,-90,86,-84,89,-77,90,-70,90,-53,89,-51,88,-45,86,-32,85,-26,86,-16,87,-13,92,-8,98,-7,108,-7,112,-9,115,-12]],"e":[]},"q":{"a":120,"b":[[79,-89,75,-89,73,-91,63,-93,50,-94,41,-92,33,-87,27,-80,22,-71,20,-58,19,-43,20,-32,23,-25,27,-18,33,-12,35,-10,43,-7,50,-7,58,-7,68,-12,74,-18,76,-21,85,-25,86,-87,79,-89,86,-87,86,86]],"e":[]},"r":{"a":106,"b":[[-10,-6,0,-8,3,-11,10,-19,16,-31,21,-47,25,-73,25,-82,26,-85,26,-88,22,-98,22,-100,22,-98,26,-88,26,-85,38,-86,51,-90,62,-92,70,-91,75,-87,77,-77,77,-61,75,-31,75,-18,76,-12,80,-8,83,-7,93,-7,95,-8,100,-12]],"e":[]},"s":{"a":102,"b":[[-10,-6,-2,-8,5,-12,10,-18,17,-29,21,-38,27,-53,33,-75,37,-78,36,-93,40,-100,36,-93,37,-78,42,-76,49,-69,68,-55,73,-50,77,-46,80,-40,81,-28,80,-22,78,-15,73,-10,66,-7,61,-6,50,-6,41,-8,33,-12]],"e":[]},"t":{"a":72,"b":[[30,-132,30,-26,31,-17,33,-12,36,-8,42,-7,47,-7,54,-8,59,-11,63,-15]],"e":[[10,-90,59,-90]]},"u":{"a":120,"b":[[25,-91,25,-29,27,-20,30,-14,33,-12,39,-8,45,-7,54,-7,62,-8,69,-11,73,-14,79,-22,88,-26,88,-91,88,-26,89,-25,89,-14,91,-10,94,-7,98,-6,101,-6,109,-8,114,-12]],"e":[]},"v":{"a":112,"b":[[1,-89,-1,-87,-4,-81,-4,-79,-5,-74,-5,-72,-5,-74,-4,-79,-4,-81,-1,-87,3,-91,7,-93,16,-93,22,-92,26,-87,28,-81,29,-73,29,-40,30,-33,32,-23,35,-17,40,-11,46,-8,54,-6,63,-7,72,-9,74,-11,81,-18,86,-27,88,-35,90,-43,90,-73,88,-74,87,-83,84,-90,80,-95,76,-97,69,-97,67,-96,64,-94,63,-93,62,-87,64,-81,67,-78,70,-76,77,-73,91,-73,92,-74,100,-75,112,-81,113,-83,114,-85]],"e":[]},"w":{"a":165,"b":[[2,-89,0,-87,-3,-81,-4,-72,-3,-80,0,-87,4,-91,7,-93,11,-93,20,-93,24,-91,27,-87,29,-81,30,-73,30,-38,31,-30,33,-19,36,-13,40,-9,43,-7,48,-6,56,-6,61,-7,69,-10,74,-15,79,-22,86,-26,86,-91,85,-27,88,-23,89,-19,91,-15,96,-9,100,-7,107,-6,120,-7,128,-12,133,-17,138,-25,140,-32,142,-41,143,-54,143,-73,141,-74,140,-83,139,-87,135,-93,132,-96,129,-97,122,-97,120,-96,117,-94,116,-93,115,-87,117,-80,122,-76,130,-73,141,-73,143,-73,145,-74,153,-75,158,-77,166,-82]],"e":[]},"x":{"a":119,"b":[[16,-68,17,-69,20,-80,24,-87,29,-92,31,-93,37,-94,43,-94,50,-92,56,-86,60,-78,62,-71,66,-68,66,-62,65,-34,61,-32,59,-30,56,-21,53,-15,49,-11,42,-7,37,-6,30,-7,26,-8,22,-11,18,-16,15,-20],[113,-73,114,-75,110,-85,108,-88,103,-93,100,-94,93,-94,87,-93,84,-91,77,-83,73,-77,73,-73,66,-68,65,-34,69,-31,72,-22,77,-13,82,-9,88,-7,94,-6,100,-7,104,-8,112,-15,114,-20]],"e":[]},"y":{"a":119,"b":[[25,-92,25,-35,26,-26,27,-20,29,-16,33,-12,39,-8,45,-7,54,-7,64,-9,69,-11,73,-15,79,-22,88,-26,88,-92,88,51,87,62,85,70,82,76,79,80,73,84,67,87,57,87,53,86,48,84,43,78,41,73,40,66,41,57,43,52,46,45,51,36,54,32,65,22,77,13,88,11,88,3,100,0,109,-6,115,-8]],"e":[]},"z":{"a":92,"b":[[19,-90,69,-91,71,-90,77,-92,70,-90,68,-80,25,-20,23,-11,24,-10,78,-9]],"e":[]},"á":{"a":116,"b":[[85,-87,76,-89,71,-91,62,-93,50,-94,45,-93,37,-90,29,-82,26,-79,23,-72,20,-64,20,-61,20,-58,20,-37,23,-25,28,-16,34,-10,43,-7,50,-7,57,-7,66,-11,70,-14,76,-21,85,-25,85,-87,85,-25,87,-12,88,-9,91,-7,96,-6,105,-7,108,-9,111,-12]],"e":[[71,-153,49,-124]]},"à":{"a":116,"b":[[85,-87,76,-89,71,-91,62,-93,50,-94,45,-93,37,-90,29,-82,26,-79,23,-72,20,-64,20,-61,20,-58,20,-37,23,-25,28,-16,34,-10,43,-7,50,-7,57,-7,66,-11,70,-14,76,-21,85,-25,85,-87,85,-25,87,-12,88,-9,91,-7,96,-6,105,-7,108,-9,111,-12]],"e":[[43,-154,42,-152,63,-124]]},"é":{"a":83,"b":[[-9,-6,2,-7,12,-10,26,-17,30,-20,33,-21,45,-32,53,-41,56,-47,60,-56,62,-64,62,-73,61,-80,59,-86,53,-91,47,-93,38,-94,32,-93,28,-91,25,-87,19,-78,18,-73,17,-59,18,-47,21,-38,27,-27,27,-23,30,-20,33,-20,35,-18,36,-16,41,-12,47,-8,55,-7,62,-7,69,-9,76,-13,85,-21]],"e":[[54,-153,33,-124]]},"è":{"a":83,"b":[[-9,-6,2,-7,12,-10,26,-17,30,-20,33,-21,45,-32,53,-41,56,-47,60,-56,62,-64,62,-73,61,-80,59,-86,53,-91,47,-93,38,-94,32,-93,28,-91,25,-87,19,-78,18,-73,17,-59,18,-47,21,-38,27,-27,27,-23,30,-20,33,-20,35,-18,36,-16,41,-12,47,-8,55,-7,62,-7,69,-9,76,-13,85,-21]],"e":[[27,-154,26,-152,47,-124]]},"í":{"a":56,"b":[[25,-91,25,-21,26,-14,27,-11,30,-8,33,-7,43,-7,47,-9,50,-12]],"e":[[40,-153,18,-124]]},"ï":{"a":56,"b":[[25,-91,25,-21,26,-14,27,-11,30,-8,33,-7,43,-7,47,-9,50,-12]],"e":[]},"ó":{"a":110,"b":[[70,-91,66,-93,58,-94,48,-93,42,-91,39,-87,36,-80,28,-78,26,-76,21,-67,20,-61,19,-53,20,-41,22,-29,28,-19,35,-12,40,-9,48,-7,57,-6,66,-7,74,-12,81,-18,85,-24,88,-32,90,-44,90,-56,88,-65,88,-69,86,-71,84,-74,83,-78,79,-84,74,-88,70,-91,74,-88,79,-84,82,-80,84,-74,86,-72,90,-75,93,-76,98,-79,109,-87,95,-77,90,-75,83,-68,64,-65,52,-65,47,-67,42,-69,38,-73,37,-79,36,-80]],"e":[[69,-153,47,-124]]},"ò":{"a":110,"b":[[70,-91,66,-93,58,-94,48,-93,42,-91,39,-87,36,-80,28,-78,26,-76,21,-67,20,-61,19,-53,20,-41,22,-29,28,-19,35,-12,40,-9,48,-7,57,-6,66,-7,74,-12,81,-18,85,-24,88,-32,90,-44,90,-56,88,-65,88,-69,86,-71,84,-74,83,-78,79,-84,74,-88,70,-91,74,-88,79,-84,82,-80,84,-74,86,-72,90,-75,93,-76,98,-79,109,-87,95,-77,90,-75,83,-68,64,-65,52,-65,47,-67,42,-69,38,-73,37,-79,36,-80]],"e":[[41,-154,41,-152,62,-124]]},"ú":{"a":120,"b":[[25,-91,25,-29,27,-20,30,-14,33,-12,39,-8,45,-7,54,-7,62,-8,69,-11,73,-14,79,-22,88,-26,88,-91,88,-26,89,-25,89,-14,91,-10,94,-7,98,-6,101,-6,109,-8,114,-12]],"e":[[71,-153,49,-124]]},"ü":{"a":120,"b":[[25,-91,25,-29,27,-20,30,-14,33,-12,39,-8,45,-7,54,-7,62,-8,69,-11,73,-14,79,-22,88,-26,88,-91,88,-26,89,-25,89,-14,91,-10,94,-7,98,-6,101,-6,109,-8,114,-12]],"e":[]}};
+const MAYD={"A":{"a":100,"b":[[50,-140,5,0],[50,-140,95,0],[24,-48,76,-48]],"e":[]},"B":{"a":88,"b":[[10,-140,10,0],[10,-140,45,-140,45,-140,52,-139,59,-137,65,-134,70,-129,74,-123,77,-117,79,-110,79,-102,77,-95,74,-89,70,-83,65,-78,59,-75,52,-73,45,-72,14,-72,52,-72,52,-72,59,-71,67,-69,73,-65,79,-60,83,-54,86,-47,88,-40,88,-32,86,-25,83,-18,79,-12,73,-7,67,-3,59,-1,52,0,10,0]],"e":[]},"C":{"a":96,"b":[[94,-113,87,-124,78,-132,68,-138,58,-140,48,-139,38,-135,29,-128,21,-118,15,-106,10,-92,8,-78,8,-62,10,-48,15,-34,21,-22,29,-12,38,-5,48,-1,58,0,68,-2,78,-8,87,-16,94,-27]],"e":[]},"D":{"a":94,"b":[[10,-140,10,0],[10,-140,36,-140,36,-140,46,-138,56,-134,65,-127,73,-117,79,-105,84,-92,86,-77,86,-63,84,-48,79,-35,73,-23,65,-13,56,-6,46,-2,36,0,10,0]],"e":[]},"E":{"a":78,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70],[10,0,70,0]],"e":[]},"F":{"a":76,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70]],"e":[]},"G":{"a":104,"b":[[94,-113,87,-124,79,-132,69,-137,59,-140,49,-139,40,-136,31,-129,23,-120,16,-109,11,-96,9,-82,8,-68,9,-53,13,-39,18,-27,25,-16,33,-8,43,-3,53,0,63,-1,72,-4,81,-11,89,-20,96,-31,101,-44,103,-58,66,-58]],"e":[]},"H":{"a":96,"b":[[10,-140,10,0],[86,-140,86,0],[10,-70,86,-70]],"e":[]},"I":{"a":20,"b":[[10,-140,10,0]],"e":[]},"J":{"a":72,"b":[[62,-140,62,-34,62,-34,61,-28,60,-22,57,-16,53,-12,49,-8,44,-5,39,-4,33,-4,28,-5,23,-8,19,-12,15,-16,12,-22,11,-28,10,-34]],"e":[]},"K":{"a":86,"b":[[10,-140,10,0],[80,-140,12,-70,82,0]],"e":[]},"L":{"a":74,"b":[[10,-140,10,0,70,0]],"e":[]},"M":{"a":112,"b":[[10,-140,10,0],[10,-140,56,-58,102,-140,102,0]],"e":[]},"N":{"a":96,"b":[[10,-140,10,0],[10,-140,86,0,86,-140]],"e":[]},"Ñ":{"a":96,"b":[[10,-140,10,0],[10,-140,86,0,86,-140]],"e":[[24,-166,29,-171,33,-174,38,-174,42,-171,47,-166,52,-161,56,-158,61,-158,65,-161,70,-166]]},"O":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140]],"e":[]},"P":{"a":84,"b":[[10,-140,10,0],[10,-140,44,-140,44,-140,51,-139,58,-137,64,-134,69,-129,73,-123,76,-117,78,-110,78,-102,76,-95,73,-89,69,-83,64,-78,58,-75,51,-73,44,-72,10,-72]],"e":[]},"Q":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140],[60,-34,100,6]],"e":[]},"R":{"a":88,"b":[[10,-140,10,0],[10,-140,44,-140,44,-140,51,-139,58,-137,64,-134,69,-129,73,-123,76,-117,78,-110,78,-102,76,-95,73,-89,69,-83,64,-78,58,-75,51,-73,44,-72,12,-72,84,0]],"e":[]},"S":{"a":84,"b":[[76,-118,73,-124,68,-130,62,-135,56,-138,48,-140,41,-140,34,-138,27,-135,21,-131,16,-126,13,-119,11,-112,10,-105,11,-97,14,-90,18,-84,23,-79,30,-75,37,-73,44,-72,44,-72,52,-71,59,-69,66,-65,71,-60,76,-53,79,-46,80,-39,80,-31,78,-24,74,-17,70,-11,64,-6,57,-2,49,0,42,0,34,-1,27,-4,21,-9,15,-14,11,-21]],"e":[]},"T":{"a":92,"b":[[6,-140,86,-140],[46,-140,46,0]],"e":[]},"U":{"a":92,"b":[[10,-140,10,-42,10,-42,11,-33,13,-25,17,-17,22,-11,28,-6,35,-2,42,0,50,0,57,-2,64,-6,70,-11,75,-17,79,-25,81,-33,82,-42,82,-140]],"e":[]},"V":{"a":96,"b":[[6,-140,48,0,90,-140]],"e":[]},"W":{"a":136,"b":[[6,-140,36,0,68,-118,100,0,130,-140]],"e":[]},"X":{"a":90,"b":[[10,-140,82,0],[82,-140,10,0]],"e":[]},"Y":{"a":92,"b":[[6,-140,46,-70],[86,-140,46,-70,46,0]],"e":[]},"Z":{"a":90,"b":[[10,-140,82,-140,10,0,84,0]],"e":[]},"Á":{"a":100,"b":[[50,-140,5,0],[50,-140,95,0],[24,-48,76,-48]],"e":[[59,-182,43,-160]]},"É":{"a":78,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70],[10,0,70,0]],"e":[[48,-182,32,-160]]},"Í":{"a":20,"b":[[10,-140,10,0]],"e":[[19,-182,3,-160]]},"Ó":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140]],"e":[[61,-182,45,-160]]},"Ú":{"a":92,"b":[[10,-140,10,-42,10,-42,11,-33,13,-25,17,-17,22,-11,28,-6,35,-2,42,0,50,0,57,-2,64,-6,70,-11,75,-17,79,-25,81,-33,82,-42,82,-140]],"e":[[55,-182,39,-160]]},"À":{"a":100,"b":[[50,-140,5,0],[50,-140,95,0],[24,-48,76,-48]],"e":[[41,-182,57,-160]]},"È":{"a":78,"b":[[10,-140,10,0],[10,-140,70,-140],[10,-70,60,-70],[10,0,70,0]],"e":[[30,-182,46,-160]]},"Ò":{"a":104,"b":[[52,-140,42,-138,33,-134,25,-127,18,-117,12,-105,8,-92,6,-77,6,-63,8,-48,12,-35,18,-23,25,-13,33,-6,42,-2,52,0,62,-2,71,-6,79,-13,86,-23,92,-35,96,-48,98,-63,98,-77,96,-92,92,-105,86,-117,79,-127,71,-134,62,-138,52,-140]],"e":[[43,-182,59,-160]]},"Ü":{"a":92,"b":[[10,-140,10,-42,10,-42,11,-33,13,-25,17,-17,22,-11,28,-6,35,-2,42,0,50,0,57,-2,64,-6,70,-11,75,-17,79,-25,81,-33,82,-42,82,-140]],"e":[[32,-166,32,-165],[60,-166,60,-165]]},"Ï":{"a":20,"b":[[10,-140,10,0]],"e":[[-4,-166,-4,-165],[24,-166,24,-165]]}};
+/* ---------- escribir con trazos: mayúsculas de palo y letra ligada ----------
+   Cada ejercicio es una lista de trazos (en unidades: altura de la x = 100). El dedo o el lápiz tiene que empezar en el
+   punto verde y avanzar por el camino en su orden: el progreso solo avanza hacia delante, así que la dirección cuenta. */
+const SYLC="mpslntdbr",SYLV="aeiou";
+function pathPts(a){const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o}
+function bboxOf(ss){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const s of ss)for(const [x,y] of s){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return{x0,x1,y0,y1}}
+const pUnit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return[dx/n,dy/n]};
+/* palabra en ligada: letras seguidas, unidas con una curva de enlace (de la salida de una a la entrada de la siguiente) */
+function composeLig(word){
+  const out=[],ext=[];let run=null,x=0;
+  for(const ch of word){const g=LIGD[ch];if(!g)return null;const body=g.b.map(pathPts),bb=bboxOf(body),ox=(run?Math.max(run[run.length-1][0]+12,x+4):0)-bb.x0;
+    const mv=s=>s.map(([a,b])=>[a+ox,b]);
+    body.forEach((s0,k)=>{const s=mv(s0);
+      if(k===0&&run){const p0=run[run.length-1],p3=s[0],d0=pUnit(run[Math.max(0,run.length-3)],p0);let d3=pUnit(s[0],s[Math.min(2,s.length-1)]);if(d3[1]>.5)d3=[.25,-.97];
+        const k2=Math.hypot(p3[0]-p0[0],p3[1]-p0[1])*.45,p1=[p0[0]+d0[0]*k2,p0[1]+d0[1]*k2],p2=[p3[0]-d3[0]*k2,p3[1]-d3[1]*k2];
+        for(let i=1;i<=12;i++){const t=i/12,u=1-t;run.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]])}
+        run.push(...s.slice(1))}
+      else{if(run)out.push(run);run=s.slice()}});
+    g.e.forEach(s=>ext.push(mv(pathPts(s))));x=bb.x1+ox}
+  if(run)out.push(run);return out.concat(ext)}
+/* mayúsculas: letra a letra, con su orden de trazos */
+function composeMay(word){const out=[];let x=0;for(const ch of word){const g=MAYD[ch];if(!g)return null;for(const s of g.b.concat(g.e))out.push(pathPts(s).map(([a,b])=>[a+x,b]));x+=g.a+24}return out}
+const ligOK=w=>[...w].every(c=>LIGD[c]),mayOK=w=>[...w].every(c=>MAYD[c]);
+const L_T=["iuetl","caodgq","nmñprs","bvwfhk","jyzx"];
+const M_T=["ILTEFH","AVWMNKXYZ","OCGQSJU","DPBRÑ"];
+function trWords(L,mn,mx,up){return W.map(w=>txt(w,L)).map(s=>up?s.toUpperCase():s.toLowerCase()).filter(s=>s.length>=mn&&s.length<=mx&&(up?mayOK(s):ligOK(s)))}
+Object.assign(GEN,{
+lig(l){const L=S.lang,acc={es:"áéíóú",ca:"àèéíòóú",en:""}[L];
+  const pool=l<=5?L_T[Math.min(l,5)-1]+(l>1&&Math.random()<.3?L_T[l-2]:"")+(l===5?L_T.join("")+acc:""):L_T.join("")+acc;
+  const c=pick([...pool]),mode=l<=4?0:l===5?1:2;
+  return{kind:"path",...Q(mode?"q_ligf":"q_lig"),key:"lg"+c+mode,lig:1,strokes:composeLig(c),mode,one:1}},
+ligp(l){const L=S.lang;
+  if(l===1&&L!=="en"){const s=pick([...SYLC])+pick([...SYLV]);return{kind:"path",...Q("q_ligs"),key:"ls"+s,lig:1,strokes:composeLig(s),mode:0,after:[[s,L]]}}
+  const [mn,mx]=[[2,3],[2,4],[4,6],[3,7]][l-1],ws=trWords(L,mn,mx,false),w=pick(ws.length?ws:["mamá"]);
+  return{kind:"path",...Q(l===4?"q_ligf":"q_ligw"),key:"lw"+w,lig:1,strokes:composeLig(w),mode:l===4?1:0,after:[[w,L]]}},
+may(l){const L=S.lang;
+  if(l<=5){const c=pick([...(l<=4?M_T[l-1]+(l>1&&Math.random()<.3?M_T[l-2]:""):M_T.join(""))]);return{kind:"path",...Q(l===5?"q_mayf":"q_may"),key:"my"+c+l,strokes:composeMay(c),mode:l===5?1:0,one:1}}
+  const ws=trWords(L,2,5,true),w=pick(ws.length?ws:["SOL"]);
+  return{kind:"path",...Q("q_mayw"),key:"mw"+w,strokes:composeMay(w),mode:0,after:[[w.toLowerCase(),L]]}}
+});
+let TP=null;
+function setupPath(it){
+  const c0=document.getElementById("tp0"),c1=document.getElementById("tp1");if(!c0||!c1)return;
+  const CW=1000,CH=560,ss=it.strokes,bb=bboxOf(ss),lig=!!it.lig;
+  const top=Math.min(lig?-195:-200,bb.y0-14),bot=Math.max(lig?95:40,bb.y1+14),wU=bb.x1-bb.x0+90,sc=Math.min(CW/wU,CH/(bot-top),2.4);
+  const ox=(CW-(bb.x1-bb.x0)*sc)/2-bb.x0*sc,oy=(CH-(bot-top)*sc)/2-top*sc,X=x=>ox+x*sc,Y=y=>oy+y*sc;
+  const tol=30,step=4;
+  const cps=ss.map(s=>{const o=[s[0]];for(let i=1;i<s.length;i++){const a=s[i-1],b=s[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=1;k<=n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o});
+  TP={it,c1,cps,si:0,pi:0,offs:0,said:false,down:false,ink:[],cur:null,off:false,demo:0,X,Y,sc};
+  const x0=c0.getContext("2d");x0.clearRect(0,0,CW,CH);x0.lineCap=x0.lineJoin="round";
+  /* pauta escolar */
+  const ln=(y,c,w,d)=>{x0.setLineDash(d||[]);x0.strokeStyle=c;x0.lineWidth=w;x0.beginPath();x0.moveTo(0,Y(y));x0.lineTo(CW,Y(y));x0.stroke();x0.setLineDash([])};
+  if(lig){x0.fillStyle="#F3F0FF";x0.fillRect(0,Y(-100),CW,Y(0)-Y(-100));ln(-187,"#C9DDF6",2);ln(87,"#C9DDF6",2);ln(-100,"#B7A7F2",2,[10,8]);ln(0,"#8E7CF0",3)}
+  else{x0.fillStyle="#F3F0FF";x0.fillRect(0,Y(-140),CW,Y(0)-Y(-140));ln(-140,"#B7A7F2",2);ln(-70,"#D5CBF8",2,[10,8]);ln(0,"#8E7CF0",3)}
+  const path=(ctx,s)=>{ctx.beginPath();s.forEach(([a,b],i)=>i?ctx.lineTo(X(a),Y(b)):ctx.moveTo(X(a),Y(b)))};
+  const faint=it.mode===2;
+  for(const s of ss){x0.globalAlpha=faint?.45:1;x0.strokeStyle="#E4DCFF";x0.lineWidth=44*sc;path(x0,s);x0.stroke();if(s.length<3||Math.hypot(s[s.length-1][0]-s[0][0],s[s.length-1][1]-s[0][1])<6){x0.fillStyle="#E4DCFF";x0.beginPath();x0.arc(X(s[0][0]),Y(s[0][1]),22*sc,0,7);x0.fill()}x0.globalAlpha=1}
+  if(!faint)for(const s of ss){x0.strokeStyle="#A792F5";x0.lineWidth=Math.max(2,5*sc);x0.setLineDash([2,Math.max(7,12*sc)]);path(x0,s);x0.stroke();x0.setLineDash([])}
+  if(it.mode===0)cps.forEach(cp=>{let acc=0;for(let i=1;i<cp.length-4;i++){acc+=step;if(acc>=62&&i>6){acc=0;const a=cp[i-3],b=cp[Math.min(cp.length-1,i+3)],[dx,dy]=pUnit(a,b),p=cp[i],s2=9*sc;
+    x0.fillStyle="#7A5CFA";x0.beginPath();x0.moveTo(X(p[0])+dx*s2*1.2,Y(p[1])+dy*s2*1.2);x0.lineTo(X(p[0])-dx*s2-dy*s2,Y(p[1])-dy*s2+dx*s2);x0.lineTo(X(p[0])-dx*s2+dy*s2,Y(p[1])-dy*s2-dx*s2);x0.fill()}}});
+  if(it.mode<2&&it.one)ss.forEach((s,k)=>{if(k===0)return;x0.fillStyle="#9C90C8";x0.font=`700 ${Math.round(22*sc)}px Fredoka,sans-serif`;x0.textAlign="center";x0.fillText(k+1,X(s[0][0])-16*sc,Y(s[0][1])-14*sc)});
+  drawTP();
+  const pos=e=>{const r=c1.getBoundingClientRect();return[((e.clientX-r.left)*CW/r.width-ox)/sc,((e.clientY-r.top)*CH/r.height-oy)/sc]};
+  const near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  let pen=false,pid=null,last=null;
+  c1.addEventListener("pointerdown",e=>{if(!TP||G.lock||pid!==null)return;if(e.pointerType==="touch"&&pen)return;e.preventDefault();TP.demo++;
+    const p=pos(e),cp=TP.cps[TP.si];if(!cp)return;
+    if(near(p,cp[TP.pi])>tol*1.5){note("tr_start");TP.pulse=Date.now();drawTP();return}
+    pid=e.pointerId;if(e.pointerType==="pen")pen=true;try{c1.setPointerCapture(pid)}catch(_){ }
+    TP.down=true;TP.off=false;TP.cur=[p];TP.ink.push(TP.cur);last=p;note("");
+    if(cp.length<=3){TP.pi=cp.length-1;finishStroke()}drawTP()});
+  c1.addEventListener("pointermove",e=>{if(e.pointerId!==pid||!TP||!TP.down)return;e.preventDefault();
+    for(const ev of (e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const p=pos(ev),n=Math.max(1,Math.ceil(near(p,last)/6));
+      for(let k=1;k<=n;k++){const q=[last[0]+(p[0]-last[0])*k/n,last[1]+(p[1]-last[1])*k/n];advance(q)}last=p;TP.cur.push(p)}
+    drawTP()});
+  const up=e=>{if(e.pointerId!==pid)return;pid=null;if(e.pointerType==="pen")setTimeout(()=>{pen=false},800);if(!TP)return;TP.down=false;TP.cur=null;drawTP()};
+  c1.addEventListener("pointerup",up);c1.addEventListener("pointercancel",up);
+  function advance(q){const cp=TP.cps[TP.si];if(!cp||!TP.down)return;
+    while(TP.pi+1<cp.length&&near(q,cp[TP.pi+1])<tol)TP.pi++;
+    let d=1e9;for(let i=TP.pi;i<Math.min(cp.length,TP.pi+18);i++)d=Math.min(d,near(q,cp[i]));
+    if(d>tol*1.9&&!TP.off){TP.off=true;TP.offs++;SND.no();note("tr_path");if(!TP.said){TP.said=true;say([[t("tr_path"),S.lang]])}}
+    if(TP.pi>=cp.length-2)finishStroke()}
+  function finishStroke(){TP.si++;TP.pi=0;TP.down=false;if(TP.si>=TP.cps.length){G.tries=TP.offs>1?1:0;drawTP();good(c1)}else{SND.tap();drawTP()}}
+  function note(k){const n=document.getElementById("note");if(n)n.textContent=k?t(k):""}
+  if(it.mode===0&&G.i<G.i0+2)setTimeout(()=>demoPath(),600);
+}
+function drawTP(){if(!TP)return;const {c1,cps,X,Y,sc}=TP,x=c1.getContext("2d");x.clearRect(0,0,1000,560);x.lineCap=x.lineJoin="round";
+  x.strokeStyle="#FF5D8F";x.lineWidth=20*sc;
+  cps.forEach((cp,k)=>{const end=k<TP.si?cp.length-1:k===TP.si?TP.pi:-1;if(end<1&&!(k<TP.si))return;x.beginPath();for(let i=0;i<=end;i++)i?x.lineTo(X(cp[i][0]),Y(cp[i][1])):x.moveTo(X(cp[i][0]),Y(cp[i][1]));if(cp.length<=3){x.fillStyle="#FF5D8F";x.arc(X(cp[0][0]),Y(cp[0][1]),12*sc,0,7);x.fill()}else x.stroke()});
+  x.lineWidth=Math.max(3,6*sc);for(const s of TP.ink.slice(-3)){x.strokeStyle=s===TP.cur&&TP.off?"rgba(229,72,77,.75)":"rgba(43,35,80,.28)";x.beginPath();s.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke()}
+  const cp=cps[TP.si];if(cp){const p=cp[TP.pi],pl=TP.pulse&&Date.now()-TP.pulse<900;x.fillStyle="#2FA46B";x.beginPath();x.arc(X(p[0]),Y(p[1]),(pl?26:19)*sc,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(X(p[0]),Y(p[1]),7*sc,0,7);x.fill();if(pl)setTimeout(drawTP,950)}}
+function demoPath(){if(!TP||G.lock)return;const my=++TP.demo,{c1,cps,X,Y,sc}=TP,x=c1.getContext("2d");let si=0,i=0;
+  const tick=()=>{if(!TP||TP.demo!==my||view!=="game")return;drawTP();
+    for(let k=0;k<=si;k++){const cp=cps[k],end=k<si?cp.length-1:i;x.strokeStyle="rgba(122,92,250,.55)";x.lineWidth=12*sc;x.beginPath();for(let j=0;j<=end;j++)j?x.lineTo(X(cp[j][0]),Y(cp[j][1])):x.moveTo(X(cp[j][0]),Y(cp[j][1]));x.stroke()}
+    const p=cps[si][Math.min(i,cps[si].length-1)];x.font=`${Math.round(46*sc)}px sans-serif`;x.textAlign="left";x.fillText("✏️",X(p[0])-6*sc,Y(p[1])-4*sc);
+    i+=3;if(i>=cps[si].length){si++;i=0;if(si>=cps.length){setTimeout(()=>{if(TP&&TP.demo===my)drawTP()},500);return}setTimeout(()=>requestAnimationFrame(tick),250);return}requestAnimationFrame(tick)};
+  tick()}
+
+
+/* ---------- lógica: sudoku con dibujos, ¿cuál sobra?, balanzas ---------- */
+const SDK_SETS=[["🍎","🍌","🍇","🍓"],["🐶","🐱","🐰","🐻"],["🔴","🔷","⭐","💚"],["🚗","🚲","✈️","🚂"],["🌸","🌻","🍄","🌵"]];
+/* grupos para ¿cuál sobra?: [grupo grande, subgrupo, dibujos] */
+const ODD=[["ani","granja",["🐄","🐖","🐑","🐓","🐴","🐐"]],["ani","mar",["🐟","🐙","🐬","🦀","🐳","🦈"]],["ani","vuelan",["🦋","🐝","🐦","🦅","🦉","🐞"]],
+ ["com","fruta",["🍎","🍌","🍇","🍓","🍐","🍊"]],["com","verdura",["🥕","🥦","🌽","🥒","🍆","🧅"]],["com","dulce",["🍰","🍩","🍪","🍭","🍫","🧁"]],
+ ["tra","tierra",["🚗","🚌","🚲","🚂","🛵","🚜"]],["tra","aire",["✈️","🚁","🚀","🎈","🪂","🛸"]],["tra","agua",["🚢","⛵","🚤","🛶","⛴️","🚣"]],
+ ["cos","ropa",["👕","👖","👗","🧦","🧥","👟"]],["cos","música",["🎸","🥁","🎺","🎻","🎹","🎷"]],["cos","deporte",["⚽","🏀","🎾","🏐","🏈","🏓"]]];
+const BAL_IT=["🍎","🍐","🍊","🍋","🍉","🍇","🥥","🍍"];
+function latin(n){const sh=shuffle([...Array(n).keys()]),rs=shuffle([...Array(n).keys()]),cl=shuffle([...Array(n).keys()]);return rs.map(r=>cl.map(c=>sh[(r+c)%n]))}
+function balSVG(l,r,tilt){/* tilt: 1 = baja la izquierda (pesa más), -1 = baja la derecha, 0 = igual */
+  const a=-tilt*11,rad=a*Math.PI/180,lx=110-80*Math.cos(rad),ly=52-80*Math.sin(rad),rx=110+80*Math.cos(rad),ry=52+80*Math.sin(rad);
+  const pan=(x,y,e)=>`<line x1="${x}" y1="${y}" x2="${x-26}" y2="${y+36}" stroke="#8A7FB0" stroke-width="2"/><line x1="${x}" y1="${y}" x2="${x+26}" y2="${y+36}" stroke="#8A7FB0" stroke-width="2"/><path d="M${x-32} ${y+36}h64a32 12 0 0 1 -64 0z" fill="#C9BEF5" stroke="#7A5CFA" stroke-width="2"/><text x="${x}" y="${y+31}" font-size="${e.length>2?20:30}" text-anchor="middle">${e}</text>`;
+  return `<svg class="bal" viewBox="0 0 220 140"><path d="M110 56L92 128h36z" fill="#B7A7F2"/><rect x="70" y="126" width="80" height="8" rx="4" fill="#7A5CFA"/><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="#2B2350" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="52" r="6" fill="#2B2350"/>${pan(lx,ly,l)}${pan(rx,ry,r)}</svg>`}
+Object.assign(GEN,{
+sudo(l){const n=l<=2?3:4,set=shuffle(pick(SDK_SETS)).slice(0,n);let g,ar,ac,blank;
+  for(let k=0;k<200;k++){g=latin(n);ar=R(0,n-1);ac=R(0,n-1);blank=new Set([ar*n+ac]);const extra=l===1?0:l===2?2:l===3?3:6;
+    const cand=shuffle([...Array(n*n).keys()].filter(i=>i!==ar*n+ac));for(const i of cand.slice(0,extra))blank.add(i);
+    const known=new Set();for(let i=0;i<n;i++){if(!blank.has(ar*n+i))known.add(g[ar][i]);if(!blank.has(i*n+ac))known.add(g[i][ac])}
+    const rowFull=[...Array(n).keys()].every(i=>i===ac||!blank.has(ar*n+i));
+    if(known.size===n-1&&(l===1?rowFull:!rowFull)){g.ok=1;break}}
+  const cells=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++){const i=r*n+c,rc=(r===ar||c===ac)&&!(r===ar&&c===ac);cells.push(i===ar*n+ac?`<span class="q">?</span>`:`<span class="${rc?"rc":""}">${blank.has(i)?"":set[g[r][c]]}</span>`)}
+  const ans=set[g[ar][ac]];return{...Q("q_sudo"),det:!!g.ok,key:"sd"+cells.join("").length+ar+ac+ans,vis:`<div class="sdk n${n}">${cells.join("")}</div>`,opts:shuffle(set).map(e=>({h:e,v:e,c:"pic2"})),ans,hint:1}},
+odd(l){let A,B;
+  if(l<=2){const tops=shuffle([...new Set(ODD.map(o=>o[0]))]);A=pick(ODD.filter(o=>o[0]===tops[0]));B=pick(ODD.filter(o=>o[0]===tops[1]))}
+  else{const top=pick(["ani","com","tra","cos"]),sub=shuffle(ODD.filter(o=>o[0]===top));A=sub[0];B=sub[1]}
+  const k=l===1?3:4,same=shuffle(A[2]).slice(0,k),odd=pick(B[2]);
+  return{...Q("q_odd"),key:"od"+same.join("")+odd,vis:"",opts:shuffle([...same,odd]).map(e=>({h:e,v:e,c:"pic2"})),ans:odd}},
+bal(l){const L=S.lang;
+  if(l<=2){const [a,b]=shuffle(BAL_IT).slice(0,2),heavyLeft=Math.random()<.5,more=l===1||Math.random()<.5,hv=heavyLeft?a:b,lt=heavyLeft?b:a;
+    return{...Q(more?"q_heavy":"q_light"),key:"bl"+a+b+heavyLeft+more,vis:balSVG(a,b,heavyLeft?1:-1),opts:shuffle([a,b]).map(e=>({h:e,v:e,c:"pic2"})),ans:more?hv:lt}}
+  const [x,y,z]=shuffle(BAL_IT).slice(0,3),/* x > y > z */more=l===3||Math.random()<.5;
+  const b1=Math.random()<.5?balSVG(x,y,1):balSVG(y,x,-1),b2=Math.random()<.5?balSVG(y,z,1):balSVG(z,y,-1),bs=shuffle([b1,b2]);
+  return{...Q(more?"q_heavy3":"q_light3"),key:"bt"+x+y+z+more,vis:`<div class="bals">${bs.join("")}</div>`,opts:shuffle([x,y,z]).map(e=>({h:e,v:e,c:"pic2"})),ans:more?x:z}}
+});
 /* ---------- eventos ---------- */
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;ensureAC();
@@ -1999,6 +2154,7 @@ app.addEventListener("click",e=>{
   else if(a==="recexp"){recExport()}
   else if(a==="recimp"){const inp=document.getElementById("recfile");if(inp)inp.click()}
   else if(a==="resetgame"){if(!TIERS[v]||!arm("g"+v,b))return;S.g[v]={};delete S.dest[v];save();if(view==="panel")renderPanel(t("gdone"));else renderMap(v)}
+  else if(a==="tdemo"){demoPath()}
   else if(a==="clr"){if(TR&&G&&!G.lock){TR.c1.getContext("2d").clearRect(0,0,400,400);TR.warned=false;const n=document.getElementById("note");if(n)n.textContent=""}}
   else if(a==="opt"){if(!G||G.lock||b.classList.contains("bad"))return;const o=G.item.opts[+b.dataset.i];if(o.v===G.item.ans){b.classList.add("good");good(b)}else bad(b)}
   else if(a==="piece"){if(!G||G.lock)return;const it=G.item;if(v===it.pieces[G.pos]){const s=document.querySelectorAll(".slot")[G.pos];s.textContent=cs(v);s.classList.add("f");b.classList.add("gone");G.pos++;SND.tap();if(G.pos===it.pieces.length)good(s)}else bad(b)}

@@ -17,6 +17,7 @@ for(const L of ["es","ca","en"]){S.lang=L;for(const up of [true,false]){S.up=up;
    if(!it.text||!it.say||!it.say.length||!it.key)fail("texto "+id+l);chk(it.say);chk(it.short);chk(it.after);
    if(it.kind==="order"){if(!it.pieces.length||it.extra.some(x=>it.pieces.includes(x)))fail("orden "+id+l)}
    else if(it.kind==="trace"){if(!it.glyph)fail("trazo "+id)}
+   else if(it.kind==="path"){if(!Array.isArray(it.strokes)||!it.strokes.length||it.strokes.some(st=>!st.length||st.some(p=>!isFinite(p[0])||!isFinite(p[1]))))fail("trazos "+id+l+" "+it.key)}
    else{const m=it.opts.filter(o=>o.v===it.ans).length,u=new Set(it.opts.map(o=>o.v)).size,uh=new Set(it.opts.map(o=>o.h)).size;
     if(m!==1||u!==it.opts.length||uh!==it.opts.length)fail("opciones "+id+" nivel "+l+" "+JSON.stringify(it.opts.map(o=>o.v))+" resp "+it.ans)}
   }}
@@ -30,6 +31,8 @@ for(let l=1;l<=TIERS.sub;l++)for(let k=0;k<300;k++){const it=GEN.sub(l);const m=
 for(const g of ["add","sub"])for(let l=1;l<=TIERS[g];l++)for(let k=0;k<300;k++){const it=GEN[g](l);const m=it.vis.match(/(\\d+) [+−] (\\d+) = \\?/);if(m){const a=+m[1],b=+m[2];if(g==="add"&&(a%10)+(b%10)>9&&a>10&&b>=10)fail("llevada "+a+"+"+b);if(g==="sub"&&a>20&&(a%10)<(b%10))fail("llevada "+a+"-"+b)}}
 for(let l=1;l<=TIERS.line;l++)for(let k=0;k<300;k++){const it=GEN.line(l);const mx=+it.key.slice(2).split("_")[0];if(mx>20||it.opts.some(o=>o.v<0||o.v>mx))fail("recta "+l)}
 for(let l=1;l<=TIERS.money;l++)for(let k=0;k<300;k++)if(GEN.money(l).ans>20)fail("dinero");
+for(let l=1;l<=2;l++)for(let k=0;k<300;k++){const it=GEN.bal(l),tx=[...it.vis.matchAll(/y="([\\d.]+)" font-size="\\d+" text-anchor="middle">([^<]+)</g)].map(m=>[m[2],+m[1]]);if(tx.length!==2)fail("balanza");const low=tx[0][1]>tx[1][1]?tx[0][0]:tx[1][0],high=low===tx[0][0]?tx[1][0]:tx[0][0];if(it.ans!==(it.text===T.q_heavy[S.lang]?low:high))fail("balanza al revés")}
+for(let l=1;l<=TIERS.sudo;l++)for(let k=0;k<300;k++)if(!GEN.sudo(l).det)fail("sudoku "+l);
 for(let k=0;k<300;k++){if(GEN.e_num(1).opts.some(o=>o.v<1||o.v>5))fail("e_num1");if(GEN.e_num(5).opts.some(o=>o.v<10||o.v>100))fail("e_num5")}
 for(const id in TIERS)if(tierOf(id,MAXL[id])!==TIERS[id]||tierOf(id,1)!==1)fail("tramos "+id);
 if(COLL.length!==12||COLL.some(c=>c.s.length!==10||!ITEM[c.x]||!ITEM[c.x].ex)||new Set(STICK).size!==120)fail("colecciones");
