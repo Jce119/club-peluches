@@ -559,10 +559,10 @@ return {plush,kindOf,STATIC_DEFS,GQ,CH};
 })();
 /* ---------- estado ---------- */
 const KEY="clubpeluches.v1";
-const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:0,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[]});
+const DEF=()=>({lang:"es",up:true,voice:true,snd:true,name:"",limit:0,unlockAll:false,coins:500,gift500:true,per:10,v7:true,r11:true,r14:true,dest:{},unl:0,place:{},colr:{},v4:true,ch:{type:"girlP"},wearBy:{g:{},p:{}},col:{},own:[],g:{},st:[]});
 function norm(r){const s=Object.assign(DEF(),r);s.ch=Object.assign(DEF().ch,r.ch||{});if(!CHARS.includes(s.ch.type))s.ch.type={duo:"duoP",dog:"dogP",cat:"catP",bunny:"bunnyP",bear:"bearP"}[s.ch.type]||"girlP";if(!Array.isArray(s.st))s.st=[];if(!Array.isArray(s.own))s.own=[];if(!s.col||typeof s.col!=="object")s.col={};if(!r.wearBy||!r.wearBy.g||!r.wearBy.p){const o=(r.wear&&typeof r.wear==="object")?r.wear:{};s.wearBy={g:{},p:{}};for(const k in o){const it=ITEM[o[k]];if(it){if(it.who!=="p")s.wearBy.g[k]=o[k];if(it.who!=="g")s.wearBy.p[k]=o[k]}}}delete s.wear;for(const kk of ["g","p"]){const m=s.wearBy[kk],n={};for(const sl in m){const it=ITEM[m[sl]];if(it)n[it.slot]=it.id}s.wearBy[kk]=n}s.own=s.own.filter(id=>ITEM[id]);if(!s.g||typeof s.g!=="object")s.g={};
   const old=[null,"bow","party","flower","crown"][s.ch.acc|0];if(old){if(!s.own.includes(old))s.own.push(old)}delete s.ch.acc;
-  if(!["es","ca","en"].includes(s.lang))s.lang="es";s.coins=Math.max(0,+s.coins||0);if(!r.r11){s.g={};s.r11=true}if(!r.r14){s.g={};s.r14=true}for(const k of ["dest","place","colr"])if(!s[k]||typeof s[k]!=="object")s[k]={};s.unl=Math.max(0,+s.unl||0);if(!r.v7){s.per=10;s.v7=true;for(const k in s.g)if(s.g[k])s.g[k].cur=null}if(![10,15,20].includes(s.per))s.per=10;return s}
+  if(!["es","ca","en"].includes(s.lang))s.lang="es";s.coins=Math.max(0,+s.coins||0);if(!r.r11){s.g={};s.r11=true}if(!r.r14){s.g={};s.r14=true}if(!r.gift500){s.coins=(+s.coins||0)+500;s.gift500=true}for(const k of ["dest","place","colr"])if(!s[k]||typeof s[k]!=="object")s[k]={};s.unl=Math.max(0,+s.unl||0);if(!r.v7){s.per=10;s.v7=true;for(const k in s.g)if(s.g[k])s.g[k].cur=null}if(![10,15,20].includes(s.per))s.per=10;return s}
 let S=DEF();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=norm(r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
