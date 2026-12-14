@@ -646,10 +646,19 @@ const oldFills=pid=>{if(pid[0]!=="c")return "";const i=+pid.slice(1),f=S.colr[i]
 /* miniatura: lo pintado debajo y el dibujo encima "multiplicado" (el blanco del dibujo deja ver la pintura) */
 const cthumb=pid=>{const u=PDB.urls.get(pid),o=u?"":oldFills(pid);return `<div class="cth">${u?`<img src="${u}" alt="">`:o?`<div class="cfill">${o}</div>`:""}<div class="cart">${cpageArt(pid,1)}</div></div>`};
 /* dibujos pintados: se guardan como imagen en el aparato (IndexedDB), no en la copia de seguridad */
-const PDB={db:null,urls:new Map()};
-function pdbOpen(){return new Promise(res=>{try{const r=indexedDB.open("clubpeluches-dibujos",1);r.onupgradeneeded=()=>{try{r.result.createObjectStore("p")}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
-async function pdbInit(){PDB.db=await pdbOpen();if(!PDB.db)return;try{const rq=PDB.db.transaction("p","readonly").objectStore("p").openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){if(c.value instanceof Blob)PDB.urls.set(c.key,URL.createObjectURL(c.value));c.continue()}else if(view==="corner")renderCorner()}}catch(e){}}
-function pdbPut(k,blob){const old=PDB.urls.get(k);if(old)try{URL.revokeObjectURL(old)}catch(e){}if(blob)PDB.urls.set(k,URL.createObjectURL(blob));else PDB.urls.delete(k);try{const st=PDB.db.transaction("p","readwrite").objectStore("p");blob?st.put(blob,k):st.delete(k)}catch(e){}}
+/* dibujos pintados: IndexedDB "clubpeluches-dibujos". Se guardan como datos binarios ({t:tipo,d:ArrayBuffer}) y no como Blob:
+   Safari/iPad (WebKit) rechaza guardar Blob ("Error preparing Blob/File data") y el dibujo se perdía sin avisar.
+   PDB.cv guarda el último lienzo de cada dibujo en esta sesión, para no depender de que la escritura haya terminado. */
+const PDB={db:null,urls:new Map(),cv:new Map(),ready:null,warned:false};
+function pdbOpen(){return new Promise(res=>{try{const r=indexedDB.open("clubpeluches-dibujos",1);r.onupgradeneeded=()=>{try{r.result.createObjectStore("p")}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+function pdbInit(){return PDB.ready=PDB.ready||(async()=>{PDB.db=await pdbOpen();if(!PDB.db)return;await new Promise(done=>{try{const rq=PDB.db.transaction("p","readonly").objectStore("p").openCursor();
+  rq.onsuccess=()=>{const c=rq.result;if(!c){done();return}const v=c.value;let bl=null;if(v instanceof Blob)bl=v;else if(v&&v.d instanceof ArrayBuffer)bl=new Blob([v.d],{type:v.t||"image/png"});if(bl&&!PDB.urls.has(c.key))PDB.urls.set(c.key,URL.createObjectURL(bl));c.continue()};rq.onerror=()=>done()}catch(e){done()}});
+  if(view==="corner")renderCorner();else if(view==="paint")renderPaint()})()}
+function blobAB(b){return b.arrayBuffer?b.arrayBuffer():new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsArrayBuffer(b)})}
+function pdbFail(){if(PDB.warned)return;PDB.warned=true;const d=document.createElement("div");d.className="toast";d.textContent=t("save_fail");document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}
+function pdbPut(k,blob){const old=PDB.urls.get(k);if(old)try{URL.revokeObjectURL(old)}catch(e){}if(blob)PDB.urls.set(k,URL.createObjectURL(blob));else{PDB.urls.delete(k);PDB.cv.delete(k)}
+  const write=v=>{try{const tx=PDB.db.transaction("p","readwrite"),st=tx.objectStore("p");v?st.put(v,k):st.delete(k);tx.onerror=tx.onabort=()=>pdbFail()}catch(e){pdbFail()}};
+  (PDB.ready||Promise.resolve()).then(()=>{if(!PDB.db){pdbFail();return}if(!blob){write(null);return}blobAB(blob).then(ab=>write({t:blob.type||"image/png",d:ab}),()=>pdbFail())})}
 const PW=1600,PH=1200,CTOOLS=[["fill","🪣","t_fill"],["pencil","✏️","t_pencil"],["marker","🖍️","t_marker"],["eraser","🧽","t_eraser"]];
 const CSZ={pencil:[4,9,16,26],marker:[14,26,44,70],eraser:[18,40,80,140]};
 /* brillantina: color base con destellos, como una baldosa de 128 px que se repite (siempre igual, así relleno y trazo encajan) */
@@ -705,8 +714,9 @@ function setupPaint(i){
   const cv=document.getElementById("pc");if(!cv)return;const x=cv.getContext("2d");x.lineCap="round";x.lineJoin="round";
   const cin=document.getElementById("cin"),wrap=document.getElementById("cwrap");
   const cp=CP={i,cv,x,wall:null,undo:[],dirty:false,st:0,pid:null,pen:false,last:null,mid:null,down:null,zm:null,z:1,tx:0,ty:0};
-  const u=PDB.urls.get(i),o=u?null:oldFills(i);
-  if(u||o){const im=new Image();im.onload=()=>{if(CP===cp)x.drawImage(im,0,0,PW,PH)};im.src=u||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(o))}
+  const under=src=>{if(CP!==cp)return;x.save();x.globalCompositeOperation="destination-over";x.drawImage(src,0,0,PW,PH);x.restore()};
+  (PDB.ready||Promise.resolve()).then(()=>{if(CP!==cp)return;const live=PDB.cv.get(i);if(live&&live!==cp.cv){under(live);return}
+    const u=PDB.urls.get(i),o=u?null:oldFills(i);if(u||o){const im=new Image();im.onload=()=>under(im);im.src=u||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(o))}});
   const art=new Image();art.onload=()=>{if(CP!==cp)return;const c=document.createElement("canvas");c.width=PW;c.height=PH;const cx=c.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,PW,PH);cx.drawImage(art,0,0,PW,PH);
     const d=cx.getImageData(0,0,PW,PH).data,w=new Uint8Array(PW*PH);for(let p=0,j=0;j<w.length;j++,p+=4)if(d[p]+d[p+1]+d[p+2]<540)w[j]=1;cp.wall=w};
   art.src=PG(i).img?`dib/${i.slice(1)}.png`:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cpageArt(i));
@@ -749,10 +759,10 @@ function setupPaint(i){
     cp.last=null;cp.down=null;cp.zm=null;x.globalCompositeOperation="source-over"};
   cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   function pushUndo(){try{cp.undo.push(x.getImageData(0,0,PW,PH));if(cp.undo.length>6)cp.undo.shift()}catch(e){}}
-  function dirty(){cp.dirty=true;clearTimeout(cp.st);cp.st=setTimeout(()=>savePaint(cp),700)}
+  function dirty(){cp.dirty=true;clearTimeout(cp.st);cp.st=setTimeout(()=>savePaint(cp),400)}
   cp.dirtyFn=dirty;
 }
-function savePaint(cp){if(!cp||!cp.dirty)return;cp.dirty=false;clearTimeout(cp.st);try{cp.cv.toBlob(b=>{if(!b)return;pdbPut(cp.i,b);if(view==="corner"||view==="paint"){const y=window.scrollY;view==="paint"?renderPaint():renderCorner();window.scrollTo(0,y)}},"image/png")}catch(e){}}
+function savePaint(cp){if(!cp||!cp.dirty)return;cp.dirty=false;clearTimeout(cp.st);PDB.cv.set(cp.i,cp.cv);try{cp.cv.toBlob(b=>{if(!b)return;pdbPut(cp.i,b);if(view==="corner"||view==="paint"){const y=window.scrollY;view==="paint"?renderPaint():renderCorner();window.scrollTo(0,y)}},"image/png")}catch(e){}}
 function leaveCPage(){if(CP){savePaint(CP);CP=null}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CP)savePaint(CP)});
 /* zona: la cierran las líneas del dibujo; incluye 3 px bajo la línea para que no queden halos blancos */
